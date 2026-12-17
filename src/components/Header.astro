@@ -1,0 +1,156 @@
+---
+import { Icon } from "astro-icon/components";
+import Logo from "./Logo.astro";
+import {
+  WHATSAPP_MESSAGES,
+  business,
+  content,
+  whatsappUrl,
+} from "../data/site";
+
+const heroWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.hero);
+---
+
+<header class="sticky top-0 z-50 bg-papel text-tinta">
+  <div class="bg-tinta text-papel">
+    <div class="container-site flex h-8 items-center justify-between gap-4">
+      <span class="micro truncate text-papel/85 max-[359px]:hidden">
+        <span class="sm:hidden">OnlyFacturas</span>
+        <span class="hidden sm:inline">{content.topbar.left}</span>
+      </span>
+      <span class="micro hidden text-papel/65 md:block"
+        >{content.topbar.center}</span
+      >
+      <span class="micro shrink-0 text-bermellon max-[359px]:ml-auto"
+        >{content.topbar.right}</span
+      >
+    </div>
+  </div>
+
+  <div class="border-b border-tinta/25 bg-papel">
+    <div
+      class="container-site flex h-16 items-center justify-between gap-5 max-[359px]:gap-2 lg:h-[4.5rem]"
+    >
+      <Logo />
+
+      <nav
+        aria-label="Navegación principal"
+        class="hidden items-center gap-7 lg:flex xl:gap-9"
+      >
+        {
+          content.nav.map((item) => (
+            <a
+              href={item.href}
+              class="group inline-flex items-baseline gap-1.5 text-[0.82rem] font-medium text-tinta/80 transition-colors duration-200 hover:text-tinta"
+            >
+              <span class="micro text-[0.58rem] text-bermellon-tinta">
+                {item.index}
+              </span>
+              <span class="border-b border-transparent pb-0.5 transition-colors duration-200 group-hover:border-tinta">
+                {item.label}
+              </span>
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-2.5 max-[359px]:gap-1">
+        <a
+          href={heroWhatsApp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-stamp btn-stamp--sm hidden sm:inline-flex"
+        >
+          {content.header.cta}
+          <Icon name="lucide:arrow-up-right" size={15} aria-hidden="true" />
+        </a>
+
+        <details id="mobile-menu" class="lg:hidden">
+          <summary
+            class="micro flex h-11 cursor-pointer items-center gap-2 border border-tinta/40 px-3 text-tinta transition-colors duration-200 hover:bg-tinta hover:text-papel max-[359px]:gap-1.5 max-[359px]:px-2.5"
+            aria-label={content.header.menuLabel}
+          >
+            <span class="menu-icon-open">Menú</span>
+            <Icon
+              name="lucide:menu"
+              size={18}
+              class="menu-icon-open"
+              aria-hidden="true"
+            />
+            <span class="menu-icon-close">Cerrar</span>
+            <Icon
+              name="lucide:x"
+              size={18}
+              class="menu-icon-close"
+              aria-hidden="true"
+            />
+          </summary>
+
+          <div
+            class="absolute inset-x-0 top-full z-40 h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain bg-tinta text-papel"
+            data-lenis-prevent
+          >
+            <div class="container-site flex min-h-full flex-col py-8">
+              <p class="micro text-bermellon">Navegación</p>
+              <nav
+                aria-label="Navegación móvil"
+                class="mt-5 flex flex-col"
+              >
+                {
+                  content.nav.map((item) => (
+                    <a
+                      href={item.href}
+                      class="group flex items-baseline gap-4 border-b border-papel/15 py-4 font-display text-[2.5rem] font-semibold leading-none tracking-[-0.035em] text-papel transition-colors duration-200 hover:text-bermellon"
+                    >
+                      <span class="micro text-[0.65rem] text-bermellon">
+                        {item.index}
+                      </span>
+                      <span>{item.label}</span>
+                      <Icon
+                        name="lucide:arrow-up-right"
+                        size={22}
+                        class="ml-auto self-center opacity-50 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ))
+                }
+              </nav>
+
+              <div class="mt-auto pt-10">
+                <p class="max-w-sm text-sm leading-relaxed text-papel/70">
+                  ¿Preguntas? Escríbenos y te responde una persona de
+                  OnlyFacturas.
+                </p>
+                <a
+                  href={heroWhatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-stamp btn-stamp--lift-paper mt-5 w-full"
+                >
+                  <Icon
+                    name="ph:whatsapp-logo"
+                    size={18}
+                    aria-hidden="true"
+                  />
+                  Pedir informes por WhatsApp
+                </a>
+                <div
+                  class="micro mt-5 flex flex-wrap items-center justify-between gap-3 text-papel/65"
+                >
+                  <a
+                    href={`tel:${business.phones[0].tel}`}
+                    class="transition-colors duration-200 hover:text-bermellon"
+                  >
+                    {business.phones[0].label}
+                  </a>
+                  <span>Pelileo, Tungurahua</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>

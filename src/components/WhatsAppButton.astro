@@ -1,0 +1,21 @@
+---
+import { Icon } from "astro-icon/components";
+import { whatsappUrl } from "../data/site";
+---
+
+<a
+  href={whatsappUrl()}
+  target="_blank"
+  rel="noopener noreferrer"
+  title="Escríbenos por WhatsApp"
+  class="wa-float group fixed bottom-5 right-5 z-50 inline-flex h-12 w-12 items-center justify-center border border-tinta bg-papel text-tinta shadow-[4px_4px_0_var(--color-tinta)] transition-[transform,box-shadow,background-color] duration-200 ease-out hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-bermellon hover:shadow-[2px_2px_0_var(--color-tinta)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none focus-visible:bg-bermellon sm:bottom-6 sm:right-1 lg:bottom-8"
+>
+  <span class="sr-only">Escríbenos por WhatsApp</span>
+  <Icon name="ph:whatsapp-logo" size={22} aria-hidden="true" />
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 translate-x-2 items-center whitespace-nowrap border border-tinta bg-papel px-3 py-2 text-[0.65rem] font-bold uppercase leading-none tracking-[0.14em] text-tinta opacity-0 shadow-[3px_3px_0_var(--color-tinta)] transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:flex"
+  >
+    ¿Facturamos?
+  </span>
+</a>

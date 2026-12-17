@@ -1,0 +1,79 @@
+---
+interface Props {
+  top: string;
+  main: string;
+  ring: string;
+  class?: string;
+  stamp?: string;
+}
+
+const { top, main, ring, class: className = "", stamp } = Astro.props;
+const uid = `sello-${main.toLowerCase().replace(/[^a-z0-9]/g, "")}-${top.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+---
+
+<svg
+  viewBox="0 0 220 220"
+  class:list={["block h-auto w-full overflow-visible", className]}
+  data-stamp={stamp}
+  role="img"
+  aria-label={`Sello: ${top} ${main}`}
+>
+  <defs>
+    <path
+      id={uid}
+      d="M110,110 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"></path>
+  </defs>
+
+  <g fill="none" stroke="currentColor">
+    <circle cx="110" cy="110" r="104" stroke-width="5"></circle>
+    <circle
+      cx="110"
+      cy="110"
+      r="95"
+      stroke-width="1.5"
+      stroke-dasharray="2 4"
+      opacity="0.7"></circle>
+  </g>
+
+  <text
+    fill="currentColor"
+    class="font-sans"
+    font-size="11.2"
+    font-weight="700"
+    letter-spacing="2.5"
+  >
+    <textPath href={`#${uid}`} startOffset="0">{ring}</textPath>
+  </text>
+
+  <text
+    x="110"
+    y="98"
+    text-anchor="middle"
+    fill="currentColor"
+    class="font-sans"
+    font-size="10.5"
+    font-weight="700"
+    letter-spacing="3.2">{top}</text
+  >
+
+  <text
+    x="110"
+    y="126"
+    text-anchor="middle"
+    fill="currentColor"
+    class="font-display"
+    font-size="26"
+    font-weight="800"
+    letter-spacing="-0.9">{main}</text
+  >
+
+  <g
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    stroke-linecap="square"
+    transform="translate(110 145)"
+  >
+    <path d="M-10 0H10M0 -10V10M-7 -7 7 7M7 -7 -7 7"></path>
+  </g>
+</svg>

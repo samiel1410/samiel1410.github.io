@@ -1,0 +1,107 @@
+---
+import { Icon } from "astro-icon/components";
+import { WHATSAPP_MESSAGES, content, whatsappUrl } from "../data/site";
+
+const { faq } = content;
+const helpWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.help);
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+const faqJson = JSON.stringify(faqSchema).replace(/</g, "\\u003c");
+---
+
+<section
+  id="faq"
+  class="relative isolate overflow-hidden bg-papel text-tinta"
+>
+  <div class="container-site relative py-20 sm:py-28 lg:py-36">
+    <div class="grid grid-cols-12 gap-x-6 gap-y-10 lg:gap-x-8">
+      <div class="col-span-12 lg:col-span-4">
+        <div class="lg:sticky lg:top-32">
+          <div class="flex items-center gap-3">
+            <span class="h-px w-8 bg-bermellon"></span>
+            <span class="micro text-bermellon-tinta">{faq.index}</span>
+          </div>
+
+          <div data-wipe="slow">
+            <h2
+              class="mt-5 font-display text-[clamp(2.7rem,4.5vw,4.4rem)] font-semibold leading-[0.95] tracking-[-0.046em]"
+            >
+              <span class="block">{faq.title.lead}</span>
+              <span class="block font-medium italic">{faq.title.italic}</span
+              >
+            </h2>
+          </div>
+
+          <p class="mt-5 max-w-sm text-[0.94rem] leading-[1.72] text-tinta/72">
+            {faq.description}
+          </p>
+
+          <a
+            href={helpWhatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-stamp mt-7"
+          >
+            <Icon name="ph:whatsapp-logo" size={17} aria-hidden="true" />
+            {faq.helpLabel}
+          </a>
+
+          <p
+            class="micro mt-6 flex items-center gap-2.5 text-[0.55rem] text-tinta/72"
+          >
+            <span class="inline-block h-1.5 w-1.5 rotate-45 bg-bermellon"></span>
+            Respuesta directa, sin formularios
+          </p>
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-8 xl:pl-8">
+        <div class="border-t border-tinta/30 pr-14 lg:pr-2">
+          {
+            faq.items.map((item, index) => (
+              <details
+                name="faq"
+                open={index === 0}
+                class="faq-item group border-b border-tinta/20"
+              >
+                <summary class="flex items-start gap-4 py-5 sm:gap-6 sm:py-6">
+                  <span class="micro mt-[0.55rem] shrink-0 text-[0.6rem] text-bermellon-tinta">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span class="flex-1 font-display text-[clamp(1.32rem,2.1vw,1.9rem)] font-medium leading-[1.16] tracking-[-0.025em] text-tinta transition-colors duration-200 group-hover:text-bermellon-tinta">
+                    {item.question}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="faq-cross relative mt-0.5 grid h-9 w-9 shrink-0 place-items-center border border-tinta/60 text-tinta transition-colors duration-300 group-hover:border-bermellon-tinta group-open:border-bermellon group-open:bg-bermellon group-open:text-tinta"
+                  >
+                    <span class="absolute h-px w-3.5 bg-current" />
+                    <span class="absolute h-3.5 w-px bg-current" />
+                  </span>
+                </summary>
+                <div class="pb-6 pl-[2.05rem] pr-1 sm:pl-[3.1rem] sm:pr-14">
+                  <p class="max-w-[44rem] text-[0.93rem] leading-[1.76] text-tinta/78">
+                    {item.answer}
+                  </p>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/ld+json" set:html={faqJson} />
+</section>

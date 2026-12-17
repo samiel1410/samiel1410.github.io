@@ -1,0 +1,158 @@
+---
+import { Icon } from "astro-icon/components";
+import Mark from "./Mark.astro";
+import { business, content } from "../data/site";
+
+const { socialProof } = content;
+---
+
+<section
+  id="confianza"
+  class="relative isolate overflow-hidden bg-tinta text-papel"
+>
+  <div
+    aria-hidden="true"
+    class="blueprint-paper pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(to_top,#000_20%,transparent_100%)]"
+  >
+  </div>
+  <Mark
+    class="pointer-events-none absolute -right-28 top-16 -z-10 h-[30rem] w-[30rem] text-papel/[0.045] sm:-right-20 lg:h-[40rem] lg:w-[40rem]"
+  />
+
+  <div class="container-site relative py-24 sm:py-32 lg:py-44">
+    <div class="flex items-center gap-3">
+      <span class="h-px w-8 bg-bermellon"></span>
+      <span class="micro text-bermellon">{socialProof.index}</span>
+      <span class="h-px flex-1 bg-papel/15"></span>
+    </div>
+
+    <div class="mt-10 grid grid-cols-12 gap-x-6 gap-y-12 lg:mt-14">
+      <div class="col-span-12 lg:col-span-8">
+        <div data-wipe="slow">
+          <p class="micro text-papel/65">{socialProof.kicker}</p>
+
+          <figure class="mt-5">
+            <blockquote
+              class="font-display text-[clamp(3.2rem,7.3vw,7.35rem)] font-medium italic leading-[0.9] tracking-[-0.048em] text-papel"
+            >
+              <span class="block"
+                ><span class="text-bermellon" aria-hidden="true">«</span
+                >Fácil</span
+              >
+              <span class="block pl-[0.1em] sm:pl-[0.16em]">y seguro</span>
+              <span class="block"
+                >para usar.<span class="text-bermellon" aria-hidden="true"
+                  >»</span
+                ></span
+              >
+            </blockquote>
+
+            <figcaption
+              class="mt-9 flex max-w-3xl flex-wrap items-end gap-x-5 gap-y-4 border-t border-papel/20 pt-5"
+            >
+              <span class="hidden h-9 w-1 shrink-0 bg-bermellon sm:block"
+              ></span>
+              <div>
+                <p
+                  class="font-display text-[1.28rem] font-semibold leading-tight tracking-[-0.02em] text-papel"
+                >
+                  {socialProof.author}
+                </p>
+                <p class="micro mt-1.5 text-[0.58rem] text-papel/65">
+                  {socialProof.role} · {socialProof.date}
+                </p>
+              </div>
+              <a
+                href={business.facebookReviews}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link text-papel transition-colors duration-200 hover:text-bermellon sm:ml-auto"
+              >
+                {socialProof.sourceLabel}
+                <Icon
+                  name="lucide:arrow-up-right"
+                  size={15}
+                  aria-hidden="true"
+                />
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="col-span-12 self-end lg:col-span-4 lg:border-l lg:border-papel/15 lg:pl-7">
+        <div data-wipe>
+          <p
+            class="font-display text-[clamp(1.65rem,2.5vw,2.15rem)] font-medium italic leading-[1.14] tracking-[-0.025em] text-papel/85"
+          >
+            Lo dijo una cooperativa de transporte. No un influencer.
+          </p>
+          <p class="micro mt-5 text-[0.58rem] text-papel/65">
+            Recomendación verificable en la sección de opiniones de Facebook.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      data-wipe
+      class="mt-16 grid grid-cols-1 gap-y-9 border-t border-papel/20 pt-8 sm:grid-cols-12 sm:gap-x-6 sm:gap-y-0 lg:mt-20"
+    >
+      {
+        socialProof.stats.map((stat, index) => (
+          <div
+            class:list={[
+              "sm:col-span-4 sm:flex sm:items-start sm:gap-5",
+              index === 1
+                ? "border-t border-papel/15 pt-8 sm:border-t-0 sm:border-l sm:border-papel/15 sm:pl-7 sm:pt-0"
+                : "",
+            ]}
+          >
+            <span
+              data-count={stat.value}
+              aria-label={String(stat.value)}
+              class="block font-display text-[clamp(5rem,9.4vw,9.2rem)] font-semibold leading-[0.74] tracking-[-0.065em] text-bermellon"
+            >
+              {stat.value}
+            </span>
+            <span class="micro mt-3 block max-w-[10.5rem] text-[0.6rem] leading-[1.65] tracking-[0.12em] text-papel/65 sm:mt-1">
+              {stat.label}
+            </span>
+          </div>
+        ))
+      }
+
+      <div
+        class="flex flex-col justify-between gap-6 border-t border-papel/15 pt-8 sm:col-span-4 sm:border-t-0 sm:border-l sm:border-papel/15 sm:pl-7 sm:pt-0"
+      >
+        <p class="max-w-[18rem] text-[0.82rem] leading-[1.68] text-papel/65">
+          {socialProof.statNote}
+        </p>
+        <div class="micro flex items-center gap-2.5 text-papel/65">
+          <Mark class="h-3 w-3 text-bermellon" />
+          Cifras públicas / 17 · 12 · 2026
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-papel/15 pt-6"
+    >
+      <span class="micro mr-2 text-bermellon"
+        >{socialProof.communityLabel}</span
+      >
+      {
+        socialProof.community.map((item, index) => (
+          <span class="inline-flex items-center gap-3 font-display text-[1.08rem] italic leading-tight text-papel/80">
+            {item}
+            {index < socialProof.community.length - 1 && (
+              <span class="text-bermellon" aria-hidden="true">
+                /
+              </span>
+            )}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>

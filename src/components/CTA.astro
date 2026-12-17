@@ -1,0 +1,109 @@
+---
+import { Icon } from "astro-icon/components";
+import Mark from "./Mark.astro";
+import {
+  WHATSAPP_MESSAGES,
+  business,
+  content,
+  whatsappUrl,
+} from "../data/site";
+
+const { finalCta } = content;
+const contactWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.hero);
+---
+
+<section
+  id="contacto"
+  class="relative isolate overflow-hidden bg-bermellon text-tinta"
+>
+  <div
+    aria-hidden="true"
+    class="blueprint pointer-events-none absolute inset-0 -z-20 opacity-60 [mask-image:linear-gradient(to_left,#000_10%,transparent_85%)]"
+  >
+  </div>
+
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-32 top-1/2 -z-10 h-[26rem] w-[26rem] -translate-y-1/2 opacity-[0.13] sm:-right-28 lg:right-[-8rem] lg:h-[46rem] lg:w-[46rem]"
+  >
+    <div data-cta-mark class="h-full w-full origin-center text-tinta">
+      <Mark class="h-full w-full" />
+    </div>
+  </div>
+
+  <div class="container-site relative py-20 sm:py-28 lg:py-36">
+    <div class="flex items-center gap-3">
+      <span class="h-px w-8 bg-tinta"></span>
+      <span class="micro text-tinta">{finalCta.index}</span>
+    </div>
+
+    <div class="mt-6 max-w-[76rem] sm:mt-8">
+      <h2
+        data-split-final
+        class="font-display text-[clamp(2.4rem,11.4vw,4.25rem)] font-semibold leading-[0.9] tracking-[-0.052em] text-tinta sm:text-[clamp(3.6rem,6.6vw,7.1rem)]"
+      >
+        {finalCta.title.lead}<span class="block font-medium italic"
+          >{finalCta.title.italic}</span
+        >
+      </h2>
+    </div>
+
+    <p
+      class="mt-7 max-w-[35rem] text-[1rem] leading-[1.72] text-tinta sm:mt-9 sm:text-[1.05rem]"
+    >
+      {finalCta.description}
+    </p>
+
+    <div
+      class="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8"
+    >
+      <a
+        href={contactWhatsApp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-stamp btn-stamp--ink btn-stamp--lg"
+      >
+        <Icon name="ph:whatsapp-logo" size={20} aria-hidden="true" />
+        {finalCta.primaryCta}
+      </a>
+      <a
+        href={finalCta.phoneHref}
+        class="text-link text-tinta hover:decoration-2"
+      >
+        <Icon name="lucide:phone" size={16} aria-hidden="true" />
+        {finalCta.secondaryCta}
+      </a>
+    </div>
+
+    <div
+      class="mt-5 flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-3 border-t border-tinta/25 pt-5"
+    >
+      <span class="micro text-[0.58rem] font-bold tracking-[0.11em] text-tinta"
+        >o al correo</span
+      >
+      <a
+        href={`mailto:${business.email}`}
+        class="text-link text-tinta hover:decoration-2"
+      >
+        <Icon name="lucide:mail" size={15} aria-hidden="true" />
+        {finalCta.emailLabel}
+      </a>
+    </div>
+
+    <ul
+      class="mt-9 flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-3 border-t border-tinta/25 pt-5"
+    >
+      {
+        finalCta.meta.map((item) => (
+          <li class="micro flex items-center gap-2.5 text-[0.58rem] font-bold tracking-[0.12em] text-tinta">
+            <span
+              aria-hidden="true"
+              class="inline-block h-1.5 w-1.5 rotate-45 bg-tinta"
+            />
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

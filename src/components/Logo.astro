@@ -1,0 +1,32 @@
+---
+import Mark from "./Mark.astro";
+
+interface Props {
+  class?: string;
+  tone?: "ink" | "paper";
+}
+
+const { class: className = "", tone = "ink" } = Astro.props;
+---
+
+<a
+  href="#inicio"
+  class:list={["group inline-flex items-center gap-2.5 max-[359px]:gap-2", className]}
+  aria-label="OnlyFacturas — ir al inicio"
+>
+  <span
+    class="grid h-9 w-9 shrink-0 place-items-center bg-bermellon text-tinta max-[359px]:h-8 max-[359px]:w-8 sm:h-10 sm:w-10"
+  >
+    <Mark
+      class="h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-45 max-[359px]:h-4 max-[359px]:w-4"
+    />
+  </span>
+  <span
+    class:list={[
+      "font-display text-[1.55rem] font-bold leading-none tracking-[-0.035em] max-[359px]:text-[1.3rem] sm:text-[1.7rem]",
+      tone === "ink" ? "text-tinta" : "text-papel",
+    ]}
+  >
+    Only<span class="font-medium italic">Facturas</span>
+  </span>
+</a>

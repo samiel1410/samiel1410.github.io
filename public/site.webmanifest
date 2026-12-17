@@ -1,0 +1,24 @@
+{
+  "name": "OnlyFacturas — Facturación Electrónica",
+  "short_name": "OnlyFacturas",
+  "description": "Factura desde el celular, sin instalar nada. Planes desde $6,99 + IVA y firma electrónica certificada en menos de 10 minutos.",
+  "lang": "es-EC",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D2A21",
+  "theme_color": "#0D2A21",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
