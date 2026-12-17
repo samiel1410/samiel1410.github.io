@@ -20,78 +20,86 @@ const faqSchema = {
 const faqJson = JSON.stringify(faqSchema).replace(/</g, "\\u003c");
 ---
 
-<section
-  id="faq"
-  class="relative isolate overflow-hidden bg-papel text-tinta"
->
-  <div class="container-site relative py-20 sm:py-28 lg:py-36">
+<section id="faq" class="relative bg-verde-suave py-20 sm:py-28 lg:py-32">
+  <div class="container-site">
     <div class="grid grid-cols-12 gap-x-6 gap-y-10 lg:gap-x-8">
       <div class="col-span-12 lg:col-span-4">
-        <div class="lg:sticky lg:top-32">
-          <div class="flex items-center gap-3">
-            <span class="h-px w-8 bg-bermellon"></span>
-            <span class="micro text-bermellon-tinta">{faq.index}</span>
-          </div>
+        <div class="lg:sticky lg:top-28">
+          <p
+            data-reveal
+            class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[0.8rem] font-bold leading-none text-verde-oscuro shadow-soft"
+          >
+            <Icon
+              name="ph:chat-circle-dots-fill"
+              size={16}
+              class="text-verde-medio"
+              aria-hidden="true"
+            />
+            {faq.index}
+          </p>
 
-          <div data-wipe="slow">
-            <h2
-              class="mt-5 font-display text-[clamp(2.7rem,4.5vw,4.4rem)] font-semibold leading-[0.95] tracking-[-0.046em]"
+          <h2
+            data-reveal
+            style="--reveal-delay: 0.06s"
+            class="mt-5 font-display text-[clamp(2.15rem,3.5vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-verde-oscuro"
+          >
+            {faq.title.lead}<span class="block text-verde-medio"
+              >{faq.title.italic}</span
             >
-              <span class="block">{faq.title.lead}</span>
-              <span class="block font-medium italic">{faq.title.italic}</span
-              >
-            </h2>
-          </div>
+          </h2>
 
-          <p class="mt-5 max-w-sm text-[0.94rem] leading-[1.72] text-tinta/72">
+          <p
+            data-reveal
+            style="--reveal-delay: 0.12s"
+            class="mt-5 max-w-sm text-[0.96rem] leading-[1.72] text-texto-suave"
+          >
             {faq.description}
           </p>
 
-          <a
-            href={helpWhatsApp}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-stamp mt-7"
-          >
-            <Icon name="ph:whatsapp-logo" size={17} aria-hidden="true" />
-            {faq.helpLabel}
-          </a>
-
-          <p
-            class="micro mt-6 flex items-center gap-2.5 text-[0.55rem] text-tinta/72"
-          >
-            <span class="inline-block h-1.5 w-1.5 rotate-45 bg-bermellon"></span>
-            Respuesta directa, sin formularios
-          </p>
+          <div data-reveal style="--reveal-delay: 0.18s" class="mt-7">
+            <a
+              href={helpWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-contorno"
+            >
+              <Icon
+                name="ph:whatsapp-logo-fill"
+                size={19}
+                class="text-verde-medio"
+                aria-hidden="true"
+              />
+              {faq.helpLabel}
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="col-span-12 lg:col-span-8 xl:pl-8">
-        <div class="border-t border-tinta/30 pr-14 lg:pr-2">
+      <div class="col-span-12 lg:col-span-8">
+        <div class="space-y-3 sm:space-y-4">
           {
             faq.items.map((item, index) => (
               <details
                 name="faq"
                 open={index === 0}
-                class="faq-item group border-b border-tinta/20"
+                data-reveal
+                style={`--reveal-delay: ${0.05 + index * 0.04}s`}
+                class="faq-item group rounded-[1.5rem] bg-white shadow-soft ring-1 ring-verde-oscuro/[0.04]"
               >
-                <summary class="flex items-start gap-4 py-5 sm:gap-6 sm:py-6">
-                  <span class="micro mt-[0.55rem] shrink-0 text-[0.6rem] text-bermellon-tinta">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span class="flex-1 font-display text-[clamp(1.32rem,2.1vw,1.9rem)] font-medium leading-[1.16] tracking-[-0.025em] text-tinta transition-colors duration-200 group-hover:text-bermellon-tinta">
+                <summary class="flex items-start gap-3.5 rounded-[1.5rem] p-5 pr-16 sm:gap-4 sm:p-6 sm:pr-20 lg:pr-6">
+                  <span class="flex-1 font-display text-[clamp(1.1rem,1.8vw,1.32rem)] font-bold leading-[1.28] tracking-[-0.025em] text-verde-oscuro">
                     {item.question}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    class="faq-cross relative mt-0.5 grid h-9 w-9 shrink-0 place-items-center border border-tinta/60 text-tinta transition-colors duration-300 group-hover:border-bermellon-tinta group-open:border-bermellon group-open:bg-bermellon group-open:text-tinta"
-                  >
-                    <span class="absolute h-px w-3.5 bg-current" />
-                    <span class="absolute h-3.5 w-px bg-current" />
+                  <span class="faq-icon grid h-9 w-9 shrink-0 place-items-center rounded-full bg-verde-suave text-verde-medio">
+                    <Icon
+                      name="ph:plus-bold"
+                      size={15}
+                      aria-hidden="true"
+                    />
                   </span>
                 </summary>
-                <div class="pb-6 pl-[2.05rem] pr-1 sm:pl-[3.1rem] sm:pr-14">
-                  <p class="max-w-[44rem] text-[0.93rem] leading-[1.76] text-tinta/78">
+                <div class="pb-5 pl-5 pr-16 sm:pb-6 sm:pl-6 sm:pr-20 lg:pr-16">
+                  <p class="max-w-[44rem] text-[0.94rem] leading-[1.74] text-texto-suave">
                     {item.answer}
                   </p>
                 </div>

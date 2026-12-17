@@ -1,8 +1,7 @@
 ---
 import { SEO } from "astro-seo";
-import frauncesNormalUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
-import frauncesItalicUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url";
-import plexSansUrl from "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url";
+import outfitUrl from "@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url";
+import jakartaUrl from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -99,25 +98,18 @@ const jsonLd = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0D2A21" />
+    <meta name="theme-color" content="#0B3D2E" />
     <meta name="color-scheme" content="light" />
     <link
       rel="preload"
-      href={frauncesNormalUrl}
+      href={outfitUrl}
       as="font"
       type="font/woff2"
       crossorigin="anonymous"
     />
     <link
       rel="preload"
-      href={frauncesItalicUrl}
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href={plexSansUrl}
+      href={jakartaUrl}
       as="font"
       type="font/woff2"
       crossorigin="anonymous"
@@ -206,10 +198,10 @@ const jsonLd = [
     }
   </head>
 
-  <body class="min-h-screen bg-papel text-tinta">
+  <body class="min-h-screen bg-fondo text-texto">
     <a
       href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-tinta focus:px-5 focus:py-3 focus:font-sans focus:text-[0.72rem] focus:font-bold focus:uppercase focus:tracking-[0.14em] focus:text-papel focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-bermellon"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-verde-oscuro focus:px-5 focus:py-3 focus:text-[0.86rem] focus:font-bold focus:text-white focus:shadow-lift focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white"
     >
       Saltar al contenido
     </a>
@@ -245,17 +237,16 @@ const jsonLd = [
       });
 
       async function initMotion() {
-        const [{ gsap }, { ScrollTrigger }, { SplitText }, { default: Lenis }] =
+        const [{ gsap }, { ScrollTrigger }, { default: Lenis }] =
           await Promise.all([
             import("gsap"),
             import("gsap/ScrollTrigger"),
-            import("gsap/SplitText"),
             import("lenis"),
           ]);
 
-        gsap.registerPlugin(ScrollTrigger, SplitText);
+        gsap.registerPlugin(ScrollTrigger);
 
-        // Un solo reloj: Lenis alimenta el scroll suave y GSAP mueve el ticker.
+        // Un solo reloj: Lenis alimenta ScrollTrigger y el ticker mueve Lenis.
         const lenis = new Lenis({
           autoRaf: false,
           duration: 1.05,
@@ -272,6 +263,18 @@ const jsonLd = [
         });
         gsap.ticker.lagSmoothing(0);
 
+        // El botón flotante aparece tras el primer gesto de scroll en móvil.
+        const waFloat = document.querySelector<HTMLElement>(".wa-float");
+        const syncWaVisibility = () => {
+          waFloat?.classList.toggle(
+            "is-tucked",
+            window.scrollY < 420 &&
+              window.matchMedia("(max-width: 767px)").matches,
+          );
+        };
+        window.addEventListener("scroll", syncWaVisibility, { passive: true });
+        syncWaVisibility();
+
         // Enlaces internos: scroll suave, foco accesible y cierre del menú móvil.
         document
           .querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
@@ -285,251 +288,74 @@ const jsonLd = [
 
               event.preventDefault();
               closeMenu();
-              lenis.scrollTo(target, { duration: 1.15 });
+              lenis.scrollTo(target, { duration: 1.05 });
               history.replaceState(null, "", hash);
               target.setAttribute("tabindex", "-1");
               target.focus({ preventScroll: true });
             });
           });
 
-        const heroTitle = document.querySelector<HTMLElement>(
-          "[data-hero-title]",
-        );
-        const heroSheet = document.querySelector<HTMLElement>(
-          "[data-hero-sheet]",
-        );
-        const heroStamp = document.querySelector<HTMLElement>(
-          '[data-stamp="hero"]',
-        );
-        const heroReveals = gsap.utils.toArray<HTMLElement>(
-          "[data-hero-reveal]",
-        );
-
-        // -------------------------------------------------------------------
-        // HERO 1 · SplitText: cada palabra sube desde su propia línea enmascarada.
-        // autoSplit vuelve a partir el titular al cambiar de tamaño; solo se
-        // reproduce una vez (heroPlayed evita repetir la entrada en cada resize).
-        // -------------------------------------------------------------------
-        if (heroTitle) {
-          let heroPlayed = false;
-
-          SplitText.create(heroTitle, {
-            type: "lines,words",
-            mask: "lines",
-            linesClass: "split-line",
-            wordsClass: "split-word",
-            autoSplit: true,
-            onSplit(self) {
-              gsap.set(heroTitle, { opacity: 1 });
-              if (heroPlayed) {
-                gsap.set(self.words, { yPercent: 0, rotate: 0, opacity: 1 });
-                return;
-              }
-              heroPlayed = true;
-              return gsap.from(self.words, {
-                yPercent: 118,
-                rotate: 3,
-                duration: 0.95,
-                ease: "power4.out",
-                stagger: 0.05,
-                delay: 0.08,
-              });
-            },
+        // Flotación muy suave del mockup y sus tarjetas.
+        const phone = document.querySelector<HTMLElement>("[data-phone]");
+        if (phone) {
+          gsap.to(phone, {
+            y: -7,
+            duration: 4.8,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            delay: 0.9,
           });
         }
 
-        // -------------------------------------------------------------------
-        // HERO 2 · La factura entra como papel que se desliza sobre la mesa,
-        // el sello cae encima y la hoja acusa el golpe.
-        // -------------------------------------------------------------------
-        const heroTl = gsap.timeline({ delay: 0.04 });
+        gsap.utils
+          .toArray<HTMLElement>("[data-float]")
+          .forEach((card, index) => {
+            gsap.to(card, {
+              y: index % 2 === 0 ? -6 : 6,
+              duration: 4.2 + index * 0.5,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+              delay: 1.2 + index * 0.25,
+            });
+          });
 
-        if (heroSheet) {
-          const isDesktop = window.matchMedia("(min-width: 1280px)").matches;
-          heroTl.fromTo(
-            heroSheet,
-            isDesktop
-              ? { xPercent: 9, yPercent: 5, rotate: 6 }
-              : { y: 42, rotate: 4 },
-            {
-              xPercent: 0,
-              yPercent: 0,
-              y: 0,
-              rotate: 0,
-              opacity: 1,
-              duration: isDesktop ? 1.15 : 1.05,
-              ease: "power4.out",
-            },
-            0.08,
-          );
-        }
-
-        if (heroReveals.length) {
-          heroTl.fromTo(
-            heroReveals,
-            { x: -18, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              duration: 0.65,
-              ease: "power3.out",
-              stagger: 0.07,
-            },
-            0.24,
-          );
-        }
-
-        if (heroStamp) {
-          heroTl.fromTo(
-            heroStamp,
-            { scale: 2.6, rotate: -26, opacity: 0 },
-            {
-              scale: 1,
-              rotate: 0,
-              opacity: 1,
-              duration: 0.46,
-              ease: "back.out(2.2)",
-            },
-            1.04,
-          );
-        }
-
-        if (heroSheet) {
-          heroTl.to(
-            heroSheet,
-            { keyframes: { y: [0, 6, 0] }, duration: 0.3, ease: "power2.out" },
-            1.12,
-          );
-        }
-
-        // -------------------------------------------------------------------
-        // REVELADOS AL SCROLL · comprobantes que se imprimen de izquierda a
-        // derecha. Cada grupo entra escalonado y con duración propia.
-        // -------------------------------------------------------------------
-        const releaseClip = (element: Element) => {
-          element.classList.add("is-revealed");
-          gsap.set(element, { clearProps: "clipPath" });
-        };
-
-        const wipes = gsap.utils.toArray<HTMLElement>("[data-wipe]");
-        if (wipes.length) {
-          gsap.set(wipes, { clipPath: "inset(0% 100% 0% 0%)" });
-          ScrollTrigger.batch(wipes, {
+        // Revelados al scroll: entrada suave y escalonada, una sola vez.
+        const revealEls = gsap.utils.toArray<HTMLElement>("[data-reveal]");
+        if (revealEls.length) {
+          gsap.set(revealEls, { opacity: 0, y: 26 });
+          ScrollTrigger.batch(revealEls, {
             start: "top 88%",
-            interval: 0.1,
-            batchMax: 3,
+            interval: 0.08,
+            batchMax: 6,
             once: true,
             onEnter: (batch) => {
               batch.forEach((element, index) => {
                 const node = element as HTMLElement;
                 if (node.classList.contains("is-revealed")) return;
-                const mode = node.dataset.wipe;
-                const slow = mode === "slow";
+                const custom = Number.parseFloat(
+                  getComputedStyle(node).getPropertyValue("--reveal-delay") ||
+                    "0",
+                );
                 gsap.to(node, {
-                  clipPath: "inset(0% 0% 0% 0%)",
-                  duration: slow ? 1.3 : mode === "fast" ? 0.65 : 0.95,
-                  ease: slow ? "power3.inOut" : "power3.out",
-                  delay: index * 0.08,
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.7,
+                  ease: "power3.out",
+                  delay: Math.min(0.4, (Number.isFinite(custom) ? custom : 0) + index * 0.04),
                   overwrite: true,
-                  onComplete: () => releaseClip(node),
+                  onComplete: () => {
+                    node.classList.add("is-revealed");
+                    gsap.set(node, { clearProps: "opacity,transform" });
+                  },
                 });
               });
             },
           });
         }
 
-        // -------------------------------------------------------------------
-        // SECCIÓN CLAVE · PLANES
-        // El plan mensual se imprime de izquierda a derecha; la firma cae de
-        // arriba abajo, sus vigencias se numeran y el sello se estampa al final.
-        // -------------------------------------------------------------------
-        const planes = document.querySelector<HTMLElement>("#planes");
-        const monthly = planes?.querySelector<HTMLElement>(
-          '[data-print="monthly"]',
-        );
-        const signature = planes?.querySelector<HTMLElement>(
-          '[data-print="signature"]',
-        );
-        const planStamp = planes?.querySelector<HTMLElement>(
-          '[data-stamp="plan"]',
-        );
-        const planRows = planes
-          ? gsap.utils.toArray<HTMLElement>("[data-print-row]", planes)
-          : [];
-
-        if (planes && monthly && signature) {
-          gsap.set(monthly, { clipPath: "inset(0% 100% 0% 0%)" });
-          gsap.set(signature, { clipPath: "inset(0% 0% 100% 0%)" });
-          if (planRows.length) gsap.set(planRows, { opacity: 0, x: -14 });
-
-          const plansTl = gsap.timeline({
-            defaults: { ease: "power3.out" },
-            scrollTrigger: {
-              trigger: planes,
-              start: "top 68%",
-              once: true,
-            },
-          });
-
-          plansTl.to(
-            monthly,
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              duration: 0.95,
-              ease: "power3.inOut",
-              onComplete: () => releaseClip(monthly),
-            },
-            0,
-          );
-          plansTl.to(
-            signature,
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              duration: 0.95,
-              ease: "power3.inOut",
-              onComplete: () => releaseClip(signature),
-            },
-            0.14,
-          );
-
-          if (planRows.length) {
-            plansTl.to(
-              planRows,
-              {
-                opacity: 1,
-                x: 0,
-                duration: 0.5,
-                stagger: 0.06,
-                ease: "power2.out",
-              },
-              0.52,
-            );
-          }
-
-          if (planStamp) {
-            plansTl.fromTo(
-              planStamp,
-              { scale: 2.4, rotate: -22, opacity: 0 },
-              {
-                scale: 1,
-                rotate: 0,
-                opacity: 1,
-                duration: 0.5,
-                ease: "back.out(2.2)",
-              },
-              1.12,
-            );
-            plansTl.to(
-              signature,
-              { keyframes: { y: [0, 4, 0] }, duration: 0.28, ease: "power2.out" },
-              1.58,
-            );
-          }
-        }
-
-        // -------------------------------------------------------------------
-        // CIFRAS REALES · 707 seguidores y 60 veces compartido.
-        // -------------------------------------------------------------------
+        // Cifras reales: 707 seguidores y 60 veces compartida.
         gsap.utils
           .toArray<HTMLElement>("[data-count]")
           .forEach((counter) => {
@@ -544,8 +370,9 @@ const jsonLd = [
                 const state = { value: 0 };
                 gsap.to(state, {
                   value: target,
-                  duration: 1.6,
-                  ease: "power3.out",
+                  duration: 1.5,
+                  ease: "power2.out",
+                  delay: 0.15,
                   onUpdate: () => {
                     counter.textContent = String(Math.round(state.value));
                   },
@@ -557,61 +384,6 @@ const jsonLd = [
               },
             });
           });
-
-        // -------------------------------------------------------------------
-        // CTA FINAL · SplitText enmascarado que se activa al entrar en pantalla.
-        // -------------------------------------------------------------------
-        const finalTitle = document.querySelector<HTMLElement>(
-          "[data-split-final]",
-        );
-        if (finalTitle) {
-          let finalPlayed = false;
-
-          SplitText.create(finalTitle, {
-            type: "lines,words",
-            mask: "lines",
-            linesClass: "split-line",
-            wordsClass: "split-word",
-            autoSplit: true,
-            onSplit(self) {
-              gsap.set(finalTitle, { opacity: 1 });
-              if (finalPlayed) {
-                gsap.set(self.words, { yPercent: 0, opacity: 1 });
-                return;
-              }
-              gsap.set(self.words, { yPercent: 115, opacity: 1 });
-              return gsap.to(self.words, {
-                yPercent: 0,
-                duration: 0.85,
-                ease: "power3.out",
-                stagger: 0.035,
-                scrollTrigger: {
-                  trigger: finalTitle,
-                  start: "top 82%",
-                  once: true,
-                  onEnter: () => {
-                    finalPlayed = true;
-                  },
-                },
-              });
-            },
-          });
-        }
-
-        // El asterisco del CTA gira con el scroll (scrub) como cierre de marca.
-        const ctaMark = document.querySelector<HTMLElement>("[data-cta-mark]");
-        if (ctaMark) {
-          gsap.to(ctaMark, {
-            rotate: 135,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#contacto",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.6,
-            },
-          });
-        }
 
         await document.fonts?.ready;
         ScrollTrigger.refresh();
@@ -628,23 +400,16 @@ const jsonLd = [
           root.classList.remove("motion");
           document
             .querySelectorAll<HTMLElement>(
-              "[data-hero-reveal], [data-hero-title], [data-hero-sheet], [data-stamp], [data-print-row], [data-print], [data-wipe], [data-split-final], [data-cta-mark], .split-line, .split-word",
+              "[data-reveal], [data-phone], [data-float]",
             )
             .forEach((element) => {
-              [
-                "opacity",
-                "transform",
-                "translate",
-                "rotate",
-                "scale",
-                "clip-path",
-                "will-change",
-              ].forEach((property) => element.style.removeProperty(property));
+              element.style.removeProperty("opacity");
+              element.style.removeProperty("transform");
+              element.style.removeProperty("translate");
+              element.style.removeProperty("rotate");
+              element.style.removeProperty("scale");
+              element.style.removeProperty("will-change");
             });
-          document.querySelectorAll<HTMLElement>(".split-line").forEach((line) => {
-            line.style.removeProperty("overflow");
-            line.style.removeProperty("display");
-          });
           document.querySelectorAll<HTMLElement>("[data-count]").forEach((counter) => {
             if (counter.dataset.count) counter.textContent = counter.dataset.count;
           });

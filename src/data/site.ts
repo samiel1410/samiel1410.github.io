@@ -54,7 +54,7 @@ export const business = {
   email: "info@onlyfacturas.com",
   address: {
     street: "Galo Plaza y Juan Melo",
-    reference: "Diagonal a la Cooperativa de Transporte El Dorado",
+    reference: "diagonal a la Cooperativa de Transporte El Dorado",
     city: "Pelileo",
     province: "Tungurahua",
     country: "Ecuador",
@@ -79,27 +79,22 @@ export const seo = {
     "Facturación electrónica fácil y 100% en la nube desde $6,99 + IVA/mes. Firma electrónica en menos de 10 minutos.",
   ogImage: "/og-image.jpg",
   ogImageAlt:
-    "Portada de OnlyFacturas: La factura que no te roba la mañana. Facturación electrónica desde $6,99 + IVA al mes.",
+    "OnlyFacturas: factura desde el celular, sin instalar nada. Desde $6,99 + IVA al mes.",
 } as const;
 
 export const content = {
-  topbar: {
-    left: "OnlyFacturas · Facturación electrónica",
-    center: "Pelileo, Tungurahua — Ecuador",
-    right: "Planes desde $6,99 + IVA",
-  },
   nav: [
-    { label: "Lo que hace", href: "#beneficios", index: "01" },
-    { label: "Precios", href: "#planes", index: "02" },
-    { label: "La prueba", href: "#confianza", index: "03" },
-    { label: "Dudas", href: "#faq", index: "04" },
+    { label: "Lo que hace", href: "#beneficios" },
+    { label: "Precios", href: "#planes" },
+    { label: "La prueba", href: "#confianza" },
+    { label: "Dudas", href: "#faq" },
   ],
   header: {
     cta: "Pedir informes",
     menuLabel: "Abrir menú de navegación",
   },
   hero: {
-    index: "N.º 001 / Facturación electrónica · Ecuador",
+    index: "Facturación electrónica · Ecuador",
     title: {
       line1: "La factura",
       lineItalic: "que no te roba",
@@ -109,15 +104,9 @@ export const content = {
       "Emite facturas, notas de crédito, retenciones, liquidaciones de compras y guías de remisión desde el celular, la tablet o la computadora. Sin instalar nada.",
     primaryCta: "Pedir informes por WhatsApp",
     secondaryCta: "Ver precios",
-    stamp: {
-      top: "CERO",
-      main: "PAPELEO",
-      ring: "ONLYFACTURAS · OPTIMIZA TU TIEMPO · ECUADOR ·",
-    },
     invoice: {
-      placeholder: "PLACEHOLDER · REEMPLAZAR POR CAPTURA REAL",
-      heading: "Comprobante de beneficios",
-      number: "N.º 001-001-0000001",
+      placeholder: "Vista previa · se reemplazará por captura real",
+      heading: "Emitir factura",
       clientLabel: "Para",
       client: "Tu negocio",
       dateLabel: "Fecha",
@@ -133,28 +122,21 @@ export const content = {
       totalLabel: "Desde",
       total: "$6,99",
       totalSuffix: "+ IVA / mes",
-      footerLeft: "Pago: todas las tarjetas",
-      footerRight: "100% en la nube",
-      barcodeText: "001 001 0000001 2026",
     },
     ledger: [
       {
-        index: "01",
         title: "5 comprobantes",
         text: "Facturas, notas de crédito, retenciones, liquidaciones y guías.",
       },
       {
-        index: "02",
         title: "4 pantallas",
         text: "Android, iOS, Windows y web. Elige desde dónde facturar.",
       },
       {
-        index: "03",
         title: "100% en la nube",
         text: "Sin instalar nada. Tus documentos, disponibles cuando los necesites.",
       },
       {
-        index: "04",
         title: "Desde $6,99 + IVA",
         text: "Plan mensual. Aceptamos todas las tarjetas.",
       },
@@ -168,7 +150,7 @@ export const content = {
     ],
   },
   benefits: {
-    index: "01 / Lo que hace",
+    index: "Todo en una sola app",
     title: {
       lead: "Todo lo que facturas, ",
       italic: "desde el mismo bolsillo.",
@@ -177,45 +159,38 @@ export const content = {
       "Cinco tipos de comprobantes, reportes de ventas e inventario y tu firma electrónica. Sin instalar nada: entras desde Android, iOS, Windows o el navegador.",
     rows: [
       {
-        n: "01",
         title: "Facturas electrónicas",
         text: "Ilimitadas. Las emites desde el celular, la tablet o la computadora.",
         tag: "Ilimitadas",
       },
       {
-        n: "02",
         title: "Notas de crédito",
         text: "Para ajustar o anular una operación sin pelear con el sistema.",
         tag: "Ajustes",
       },
       {
-        n: "03",
         title: "Retenciones",
         text: "Genera tus comprobantes de retención cuando tu negocio los necesita.",
         tag: "Tributario",
       },
       {
-        n: "04",
         title: "Liquidaciones de compras",
         text: "Cuando compras a alguien que no factura, el documento sale del mismo sistema.",
         tag: "Compras",
       },
       {
-        n: "05",
         title: "Guías de remisión",
         text: "Mueve tu mercadería con el comprobante que corresponde, sin otro programa.",
         tag: "Logística",
       },
       {
-        n: "06",
         title: "Firma electrónica",
         text: "Certificada y lista en menos de 10 minutos. Para persona natural o representante legal de empresa.",
         tag: "En línea",
       },
     ],
     aside: {
-      label: "Ficha técnica",
-      code: "OF / 01",
+      label: "Todo en un solo sistema",
       bigNumber: "5",
       bigLabel: "tipos de comprobantes electrónicos en un solo sistema.",
       facts: [
@@ -239,29 +214,28 @@ export const content = {
       cta: "Ver precios",
     },
     devices: {
-      label: "Dispositivos / Elige tu pantalla",
+      label: "Elige tu pantalla",
       note: "Sin instalar nada. Entra desde donde estés.",
       words: ["Android", "iOS", "Windows", "Web"],
     },
     audience: {
-      index: "02 / Para quién",
+      index: "Para quién es",
+      description:
+        "Vendas en mostrador, muevas carga o prestes servicios profesionales: factura sin complicarte desde donde estés.",
       title: {
         lead: "Si vendes algo, ",
         italic: "esto es para ti.",
       },
       rows: [
         {
-          n: "A",
           title: "Comercios y tiendas",
           text: "Factura en el mostrador o desde el móvil y mantén tus ventas organizadas.",
         },
         {
-          n: "B",
           title: "Camionetas y transporte",
           text: "Facturación electrónica para camionetas y descuentos especiales para cooperativas de transporte.",
         },
         {
-          n: "C",
           title: "Profesionales y pymes",
           text: "Emite tus comprobantes y gestiona tu negocio desde cualquier lugar.",
         },
@@ -272,7 +246,7 @@ export const content = {
     },
   },
   socialProof: {
-    index: "03 / La prueba",
+    index: "En números",
     kicker: "Recomendación pública · Facebook",
     quote: "Fácil y seguro para usar.",
     author: "Cooperativa Transportes Flota Pelileo",
@@ -301,7 +275,7 @@ export const content = {
     ],
   },
   pricing: {
-    index: "04 / Precios",
+    index: "Precios claros",
     title: {
       lead: "Dos precios. ",
       italic: "Cero letra chica.",
@@ -310,7 +284,7 @@ export const content = {
       "El plan mensual arranca en $6,99 + IVA. La firma electrónica, en $21 + IVA al año. Si algo no queda claro, te lo decimos por WhatsApp antes de que pagues.",
     monthly: {
       anchor: "plan-facturacion",
-      label: "Plan 01 — Mensual",
+      label: "Plan mensual",
       name: "Facturación electrónica ilimitada.",
       summary:
         "Para el negocio que factura todos los días y no quiere pelear con el sistema.",
@@ -331,7 +305,7 @@ export const content = {
     },
     signature: {
       anchor: "plan-firma",
-      label: "Plan 02 — Firma electrónica",
+      label: "Firma electrónica",
       badge: "Lista en menos de 10 minutos",
       name: "Firma electrónica certificada.",
       summary:
@@ -378,29 +352,21 @@ export const content = {
       footnote:
         "¿Son 5 personas o más? Hay descuento especial en firmas electrónicas.",
       cta: "Solicitar mi firma",
-      stamp: {
-        top: "SIN",
-        main: "SORPRESAS",
-        ring: "PRECIO CLARO · ONLYFACTURAS · ECUADOR ·",
-      },
     },
     extras: [
       {
-        key: "A",
         title: "¿Cooperativa de transporte?",
         text: "Hay descuentos especiales para cooperativas y facturación electrónica para camionetas.",
         cta: "Consultar descuento",
         message: WHATSAPP_MESSAGES.transport,
       },
       {
-        key: "B",
         title: "¿Son 5 o más firmas?",
         text: "Descuento especial en firmas electrónicas para grupos de 5 personas.",
         cta: "Consultar por mi grupo",
         message: WHATSAPP_MESSAGES.group,
       },
       {
-        key: "C",
         title: "¿Cómo pagas?",
         text: "Aceptamos todas las tarjetas de crédito:",
         cta: null,
@@ -419,7 +385,7 @@ export const content = {
       "Precios de referencia en USD + IVA, según la información publicada por OnlyFacturas en Facebook. Confirma tarifas, alcance y condiciones vigentes por WhatsApp.",
   },
   faq: {
-    index: "05 / Dudas",
+    index: "Preguntas frecuentes",
     title: {
       lead: "Lo que conviene saber ",
       italic: "antes de pagar.",
@@ -470,7 +436,7 @@ export const content = {
     ],
   },
   finalCta: {
-    index: "06 / Empieza",
+    index: "Empieza hoy",
     title: {
       lead: "Deja de perseguir facturas. ",
       italic: "Empieza a emitirlas.",

@@ -1,281 +1,502 @@
 ---
 import { Icon } from "astro-icon/components";
-import Mark from "./Mark.astro";
-import Stamp from "./Stamp.astro";
 import { WHATSAPP_MESSAGES, content, whatsappUrl } from "../data/site";
 
 const { hero } = content;
-const heroWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.hero);
 const { invoice } = hero;
+const heroWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.hero);
+
+const rowIcons = [
+  "ph:receipt-fill",
+  "ph:note-pencil-fill",
+  "ph:file-text-fill",
+  "ph:clipboard-text-fill",
+  "ph:truck-fill",
+];
+
+const highlightIcons = [
+  "ph:receipt-fill",
+  "ph:devices-fill",
+  "ph:cloud-check-fill",
+  "ph:coins-fill",
+];
+
+const highlightStyles = [
+  "bg-verde-suave text-verde-medio",
+  "bg-[#EAF4FF] text-[#2573B8]",
+  "bg-menta text-verde-oscuro",
+  "bg-tomate-suave text-tomate-texto",
+];
 ---
 
 <section
   id="inicio"
-  class="relative isolate overflow-hidden bg-tinta text-papel"
+  class="relative isolate overflow-hidden bg-fondo pb-12 pt-9 sm:pb-16 sm:pt-12 lg:pt-16 xl:pb-20"
 >
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-36 -top-32 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(14,143,90,0.18),rgba(14,143,90,0)_68%)]"
+    >
+    </div>
+    <div
+      class="absolute -right-28 top-10 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(240,80,45,0.13),rgba(240,80,45,0)_68%)] sm:-right-20 sm:h-[38rem] sm:w-[38rem]"
+    >
+    </div>
+    <div
+      class="absolute bottom-[-12rem] left-[28%] h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(14,143,90,0.10),rgba(14,143,90,0)_70%)]"
+    >
+    </div>
+  </div>
   <div
     aria-hidden="true"
-    class="blueprint-paper pointer-events-none absolute inset-0 -z-10 opacity-80 [mask-image:linear-gradient(to_bottom,#000_35%,transparent_100%)]"
+    class="pointer-events-none absolute right-0 top-0 -z-10 hidden h-[36rem] w-[36rem] opacity-70 lg:block"
+    style="background-image: radial-gradient(rgba(14,143,90,.22) 1.3px, transparent 1.3px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%); mask-image: radial-gradient(closest-side, #000 35%, transparent 100%);"
   >
   </div>
 
   <div class="container-site relative">
     <div
-      class="grid grid-cols-12 gap-x-6 pb-24 pt-10 sm:pt-14 xl:gap-x-8 xl:pb-12 xl:pt-16"
+      class="grid grid-cols-12 items-center gap-x-6 gap-y-14 lg:gap-x-4 xl:gap-x-8"
     >
-      <div class="col-span-12 xl:col-span-8 xl:pr-4">
-        <div class="flex items-center gap-3" data-hero-reveal>
-          <Mark class="h-3.5 w-3.5 shrink-0 text-bermellon" />
-          <span class="micro text-papel/70">{hero.index}</span>
-          <span class="hidden h-px flex-1 bg-papel/20 sm:block"></span>
-        </div>
+      <!-- Columna de texto -->
+      <div class="col-span-12 lg:col-span-7 xl:col-span-7">
+        <p
+          class="hero-in inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[0.8rem] font-bold leading-none text-verde-oscuro shadow-soft ring-1 ring-verde-oscuro/5"
+          style="--hero-delay: 0.04s"
+        >
+          <Icon
+            name="ph:sparkle-fill"
+            size={15}
+            class="text-verde"
+            aria-hidden="true"
+          />
+          {hero.index}
+        </p>
 
         <h1
-          data-hero-title
-          class="mt-6 font-display text-[clamp(3rem,15vw,4.35rem)] font-semibold leading-[0.88] tracking-[-0.05em] text-papel sm:mt-8 sm:text-[clamp(4rem,10.5vw,5.9rem)] xl:text-[clamp(5.75rem,8.5vw,8.55rem)]"
+          class="mt-6 font-display text-[clamp(2.55rem,11.8vw,4.5rem)] font-extrabold leading-[0.97] tracking-[-0.048em] text-verde-oscuro sm:mt-7 sm:text-[clamp(3.8rem,8.8vw,5.4rem)] lg:text-[clamp(3.4rem,5.9vw,4.9rem)]"
         >
-          <span class="block">{hero.title.line1}</span>
-          <span class="block pl-[0.02em] font-medium italic text-bermellon"
-            >{hero.title.lineItalic}</span
+          <span class="hero-in block" style="--hero-delay: 0.1s"
+            >{hero.title.line1}</span
           >
-          <span class="block">{hero.title.line3}</span>
+          <span
+            class="hero-in block text-verde"
+            style="--hero-delay: 0.18s">{hero.title.lineItalic}</span
+          >
+          <span class="hero-in block" style="--hero-delay: 0.26s"
+            >{hero.title.line3}</span
+          >
         </h1>
 
         <p
-          class="mt-7 max-w-[35rem] text-[0.97rem] leading-[1.72] text-papel/80 sm:text-[1.05rem]"
+          class="hero-in mt-6 max-w-[34rem] text-[1.02rem] leading-[1.72] text-texto-suave sm:mt-7 sm:text-[1.08rem]"
+          style="--hero-delay: 0.34s"
         >
           {hero.description}
         </p>
 
         <div
-          data-hero-reveal
-          class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5"
+          class="hero-in mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+          style="--hero-delay: 0.42s"
         >
           <a
             href={heroWhatsApp}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-stamp btn-stamp--lg btn-stamp--lift-paper"
+            class="btn-tomate w-full sm:w-auto"
           >
-            <Icon name="ph:whatsapp-logo" size={19} aria-hidden="true" />
-            {hero.primaryCta}
-          </a>
-          <a
-            href="#planes"
-            class="text-link text-papel transition-colors duration-200 hover:text-bermellon"
-          >
-            {hero.secondaryCta}
             <Icon
-              name="lucide:arrow-down"
-              size={15}
+              name="ph:whatsapp-logo-fill"
+              size={22}
               aria-hidden="true"
             />
+            {hero.primaryCta}
+          </a>
+          <a href="#planes" class="btn-contorno w-full sm:w-auto">
+            <Icon
+              name="lucide:arrow-down"
+              size={18}
+              class="text-verde-medio"
+              aria-hidden="true"
+            />
+            {hero.secondaryCta}
           </a>
         </div>
+
+        <ul
+          class="hero-in mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[0.84rem] font-semibold text-texto-suave sm:mt-9"
+          style="--hero-delay: 0.5s"
+        >
+          <li class="inline-flex items-center gap-2">
+            <Icon
+              name="ph:check-circle-fill"
+              size={17}
+              class="text-verde"
+              aria-hidden="true"
+            />
+            Sin instalar nada
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <Icon
+              name="ph:check-circle-fill"
+              size={17}
+              class="text-verde"
+              aria-hidden="true"
+            />
+            100% en la nube
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <Icon
+              name="ph:check-circle-fill"
+              size={17}
+              class="text-verde"
+              aria-hidden="true"
+            />
+            Atención por WhatsApp
+          </li>
+        </ul>
       </div>
 
-      <div
-        class="relative col-span-12 mt-16 xl:col-span-4 xl:col-start-9 xl:mt-3"
-      >
-        <div class="relative mx-auto w-full max-w-[26.5rem] xl:max-w-none">
-          <div class="relative rotate-[1.2deg] md:rotate-[1.6deg]">
-            <span
-              class="micro absolute -top-3 left-4 z-20 border border-tinta bg-bermellon px-2.5 py-1.5 text-[0.53rem] font-bold text-tinta shadow-[2px_2px_0_var(--color-tinta)]"
-              >{invoice.placeholder}</span
-            >
+      <!-- Mockup de celular: pantalla para emitir una factura -->
+      <div class="col-span-12 lg:col-span-5">
+        <div
+          class="hero-phone-in relative mx-auto w-full max-w-[18.9rem] sm:max-w-[19.6rem] lg:max-w-[18.6rem] xl:max-w-[19.6rem]"
+        >
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#CFF3E2,#E9F6EF_55%,rgba(233,246,239,0)_76%)] sm:h-[28rem] sm:w-[28rem]"
+          >
+          </div>
 
+          <div class="relative">
+            <!-- Tarjeta flotante superior -->
             <div
-              data-hero-sheet
-              class="ticket-cut relative bg-papel-3 p-5 text-tinta shadow-[12px_14px_0_var(--color-tinta-deep)] sm:p-7"
-              style="--ticket-cut: var(--color-tinta)"
+              class="hero-float-in absolute -top-5 z-20 hidden w-[10.8rem] sm:-right-12 sm:block lg:-right-16 xl:-right-12"
+              style="--float-delay: 0.62s"
             >
               <div
-                class="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 border-b border-dashed border-tinta/40 pb-4"
+                data-float
+                class="flex rotate-[2.5deg] items-center gap-2.5 rounded-2xl bg-white p-2.5 shadow-lift ring-1 ring-verde-oscuro/5 sm:p-3"
               >
-                <div>
+                <span
+                  class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-verde-suave text-verde-medio"
+                >
+                  <Icon
+                    name="ph:cloud-check-fill"
+                    size={20}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span class="min-w-0">
+                  <span
+                    class="block font-display text-[0.86rem] font-bold leading-tight tracking-[-0.02em] text-verde-oscuro"
+                    >100% en la nube</span
+                  >
+                  <span
+                    class="mt-0.5 block text-[0.67rem] font-medium leading-snug text-texto-suave"
+                    >Tus documentos, cuando los necesites.</span
+                  >
+                </span>
+              </div>
+            </div>
+
+            <!-- Marco del teléfono -->
+            <div
+              data-phone
+              role="img"
+              aria-label="Vista previa de la app OnlyFacturas: pantalla para emitir una factura"
+              class="relative z-10 mx-auto overflow-hidden rounded-[2.75rem] border-[6px] border-verde-oscuro bg-verde-oscuro shadow-[0_40px_70px_-28px_rgba(11,61,46,0.58),0_18px_30px_-18px_rgba(11,61,46,0.35)]"
+            >
+              <div
+                aria-hidden="true"
+                class="relative overflow-hidden rounded-[2.25rem] bg-fondo pb-12"
+              >
+                <!-- Barra de estado -->
+                <div
+                  class="relative flex items-center justify-between px-5 pb-1 pt-3 text-[0.66rem] font-bold leading-none text-verde-oscuro"
+                >
+                  <span>9:41</span>
+                  <span
+                    class="absolute left-1/2 top-2.5 h-[1.1rem] w-[4.6rem] -translate-x-1/2 rounded-full bg-verde-oscuro"
+                  ></span>
+                  <span class="flex items-center gap-1">
+                    <Icon name="lucide:signal" size={12} />
+                    <Icon name="lucide:wifi" size={12} />
+                    <Icon name="lucide:battery-full" size={14} />
+                  </span>
+                </div>
+
+                <!-- Barra de la app -->
+                <div class="flex items-center justify-between px-4 pt-2.5">
                   <div class="flex items-center gap-2">
                     <span
-                      class="grid h-5 w-5 place-items-center bg-tinta text-papel"
+                      class="grid h-8 w-8 place-items-center rounded-[0.7rem] bg-gradient-to-br from-[#15A66F] to-[#0B7A50] text-white"
                     >
-                      <Mark class="h-3 w-3" />
+                      <Icon name="ph:receipt-fill" size={17} />
                     </span>
                     <span
-                      class="font-display text-[1.15rem] font-bold leading-none tracking-[-0.03em]"
-                      >Only<span class="font-medium italic">Facturas</span
-                      ></span
+                      class="font-display text-[1.1875rem] font-extrabold leading-none tracking-[-0.04em] text-verde-oscuro"
+                      >Only<span class="text-tomate">Facturas</span></span
                     >
                   </div>
-                  <p class="micro mt-2 text-[0.55rem] text-tinta/72">
+                  <span
+                    class="grid h-8 w-8 place-items-center rounded-full bg-verde-suave text-verde-medio"
+                  >
+                    <Icon name="ph:user-fill" size={16} />
+                  </span>
+                </div>
+
+                <!-- Contenido de la pantalla -->
+                <div class="px-4 pt-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <h3
+                        class="font-display text-[1.62rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-verde-oscuro"
+                      >
+                        {invoice.heading}
+                      </h3>
+                      <p
+                        class="mt-1.5 text-[0.72rem] font-medium leading-snug text-texto-suave"
+                      >
+                        Factura electrónica · sin instalar nada
+                      </p>
+                    </div>
+                    <span
+                      class="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-verde-suave px-2.5 py-1.5 text-[0.64rem] font-bold leading-none text-verde-medio"
+                    >
+                      <span class="h-1.5 w-1.5 rounded-full bg-verde"></span>
+                      En línea
+                    </span>
+                  </div>
+
+                  <!-- Cliente y fecha -->
+                  <div
+                    class="mt-3.5 flex items-center gap-2.5 rounded-2xl bg-white p-3 shadow-soft"
+                  >
+                    <span
+                      class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-verde-suave text-verde-medio"
+                    >
+                      <Icon name="ph:storefront-fill" size={19} />
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <p
+                        class="text-[0.62rem] font-semibold leading-none text-texto-suave"
+                      >
+                        {invoice.clientLabel}
+                      </p>
+                      <p
+                        class="mt-1 text-[0.82rem] font-bold leading-tight text-texto"
+                      >
+                        {invoice.client}
+                      </p>
+                    </div>
+                    <div
+                      class="shrink-0 rounded-xl bg-fondo px-2.5 py-1.5 text-right"
+                    >
+                      <p
+                        class="text-[0.58rem] font-semibold leading-none text-texto-suave"
+                      >
+                        {invoice.dateLabel}
+                      </p>
+                      <p
+                        class="mt-1 whitespace-nowrap text-[0.68rem] font-bold leading-none text-verde-oscuro"
+                      >
+                        {invoice.date}
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Detalle -->
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <p
+                      class="text-[0.66rem] font-bold uppercase leading-none tracking-[0.12em] text-verde-medio"
+                    >
+                      {invoice.detailLabel}
+                    </p>
+                    <span
+                      class="rounded-full bg-verde-suave px-2 py-0.5 text-[0.62rem] font-bold leading-tight text-verde-medio"
+                      >{invoice.rows.length} comprobantes</span
+                    >
+                  </div>
+
+                  <ul
+                    class="mt-2 divide-y divide-borde rounded-2xl bg-white px-3 shadow-soft"
+                  >
+                    {
+                      invoice.rows.map((row, index) => (
+                        <li class="flex items-center gap-2 py-[0.42rem]">
+                          <span class="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-verde-suave text-verde-medio">
+                            <Icon
+                              name={rowIcons[index] ?? "ph:receipt-fill"}
+                              size={13}
+                            />
+                          </span>
+                          <span class="min-w-0 flex-1 text-[0.71rem] font-semibold leading-tight text-texto">
+                            {row.label}
+                          </span>
+                          <span class="shrink-0 text-[0.63rem] font-semibold leading-tight text-verde-medio">
+                            {row.meta}
+                          </span>
+                        </li>
+                      ))
+                    }
+                  </ul>
+
+                  <!-- Total -->
+                  <div
+                    class="mt-3.5 flex items-center justify-between gap-3 rounded-2xl bg-verde-oscuro p-3.5 text-white shadow-verde"
+                  >
+                    <div>
+                      <p
+                        class="text-[0.64rem] font-semibold leading-none text-[#C5E8D7]"
+                      >
+                        {invoice.totalLabel}
+                      </p>
+                      <p
+                        class="mt-1 font-display text-[2.3rem] font-extrabold leading-[0.88] tracking-[-0.045em] text-[#FF8F74]"
+                      >
+                        {invoice.total}
+                      </p>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-[0.68rem] font-bold leading-none text-white">
+                        {invoice.totalSuffix}
+                      </p>
+                      <p
+                        class="mt-1.5 text-[0.64rem] font-medium leading-none text-white/75"
+                      >
+                        Sin instalar nada
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Acción simulada de la app -->
+                  <div
+                    class="mt-3 flex items-center justify-center gap-2 rounded-full bg-verde-oscuro px-4 py-2.5 text-[0.82rem] font-bold leading-none text-white shadow-[0_12px_24px_-12px_rgba(11,61,46,0.7)]"
+                  >
+                    <Icon name="ph:seal-check-fill" size={17} />
                     {invoice.heading}
-                  </p>
-                </div>
-                <div class="text-right">
-                  <p
-                    class="font-display text-[1.5rem] font-semibold leading-none tracking-[-0.03em]"
-                  >
-                    N.º
-                  </p>
-                  <p
-                    class="micro mt-1.5 whitespace-nowrap text-[0.52rem] text-tinta/70"
-                  >
-                    {invoice.number}
-                  </p>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <div class="grid grid-cols-2 gap-3 py-4 text-[0.74rem]">
-                <div>
-                  <p class="micro text-[0.52rem] text-tinta/72">
-                    {invoice.clientLabel}
-                  </p>
-                  <p class="mt-1 font-semibold">{invoice.client}</p>
-                </div>
-                <div class="text-right">
-                  <p class="micro text-[0.52rem] text-tinta/72">
-                    {invoice.dateLabel}
-                  </p>
-                  <p class="mt-1 font-semibold">{invoice.date}</p>
-                </div>
-              </div>
-
-              <div class="border-y border-tinta/25">
-                <div
-                  class="micro flex items-center justify-between py-2 text-[0.52rem] text-tinta/72"
+            <!-- Tarjeta flotante inferior -->
+            <div
+              class="hero-float-in absolute -bottom-3 z-20 hidden w-[12.25rem] sm:-left-12 sm:block lg:-left-16 xl:-left-12"
+              style="--float-delay: 0.76s"
+            >
+              <div
+                data-float
+                class="flex -rotate-[2.5deg] items-center gap-2.5 rounded-2xl bg-white p-2.5 shadow-lift ring-1 ring-verde-oscuro/5 sm:p-3"
+              >
+                <span
+                  class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-tomate-suave text-tomate-texto"
                 >
-                  <span>{invoice.detailLabel}</span>
-                  <span>Incluye</span>
-                </div>
-                <ul class="pb-2">
-                  {
-                    invoice.rows.map((row, index) => (
-                      <li class="flex items-baseline gap-2 py-[0.34rem] text-[0.8rem] leading-tight">
-                        <span class="micro w-4 shrink-0 text-[0.52rem] text-bermellon-tinta">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span class="font-medium">{row.label}</span>
-                        <span class="mx-1 flex-1 -translate-y-[0.18rem] border-b border-dotted border-tinta/40" />
-                        <span class="font-display text-[0.8rem] italic text-tinta/70">
-                          {row.meta}
-                        </span>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </div>
-
-              <div class="mt-4 flex items-end justify-between gap-4">
-                <div>
-                  <p class="micro text-[0.54rem] text-tinta/72">
-                    {invoice.totalLabel}
-                  </p>
-                  <p
-                    class="mt-1 font-display text-[3.8rem] font-extrabold leading-[0.8] tracking-[-0.065em] sm:text-[4.35rem]"
+                  <Icon
+                    name="ph:shield-check-fill"
+                    size={20}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span class="min-w-0">
+                  <span
+                    class="block font-display text-[0.86rem] font-bold leading-tight tracking-[-0.02em] text-verde-oscuro"
+                    >Normativa del SRI</span
                   >
-                    {invoice.total}
-                  </p>
-                </div>
-                <div class="pb-0.5 text-right">
-                  <p class="micro text-[0.6rem] font-bold text-tinta">
-                    {invoice.totalSuffix}
-                  </p>
-                  <p class="mt-1 text-[0.7rem] text-tinta/70">
-                    Plan mensual · sin instalar
-                  </p>
-                </div>
-              </div>
-
-              <div class="mt-5 border-t border-tinta/25 pt-3">
-                <div class="barcode" aria-hidden="true"></div>
-                <div
-                  class="micro mt-2 flex items-center justify-between gap-3 text-[0.5rem] text-tinta/72"
-                >
-                  <span>{invoice.barcodeText}</span>
-                  <span>{invoice.footerLeft}</span>
-                </div>
-                <div
-                  class="micro mt-1.5 flex items-center justify-between gap-3 text-[0.5rem] text-tinta/72"
-                >
-                  <span>{invoice.footerRight}</span>
-                  <span>Optimiza tu tiempo</span>
-                </div>
+                  <span
+                    class="mt-0.5 block text-[0.67rem] font-medium leading-snug text-texto-suave"
+                    >Tu negocio, al día.</span
+                  >
+                </span>
               </div>
             </div>
           </div>
 
-          <div
-            class="pointer-events-none absolute -bottom-16 -left-5 z-20 w-36 -rotate-[11deg] text-bermellon sm:-left-10 sm:w-44 xl:-left-20 xl:w-44"
+          <p
+            class="relative z-20 mt-12 text-center text-[0.74rem] font-semibold leading-snug text-texto-suave"
           >
-            <Stamp
-              top={hero.stamp.top}
-              main={hero.stamp.main}
-              ring={hero.stamp.ring}
-              stamp="hero"
+            <Icon
+              name="ph:sparkle-fill"
+              size={13}
+              class="mr-1 inline align-[-1px] text-verde"
+              aria-hidden="true"
             />
-          </div>
+            {invoice.placeholder}
+          </p>
         </div>
       </div>
     </div>
 
+    <!-- Tira de beneficios -->
     <div
-      class="relative grid grid-cols-2 border-t border-papel/20 md:grid-cols-4"
+      class="hero-in mt-12 sm:mt-16 lg:mt-14"
+      style="--hero-delay: 0.56s"
+    >
+      <div
+        class="marquee marquee-fade rounded-2xl bg-white py-2.5 shadow-soft ring-1 ring-verde-oscuro/5"
+        style="--marquee-duration: 38s"
+        aria-label="Beneficios de OnlyFacturas"
+      >
+        <div class="marquee__track">
+          {
+            [0, 1].map((copy) => (
+              <div
+                class="marquee__group"
+                aria-hidden={copy === 1 ? "true" : undefined}
+              >
+                {hero.ticker.map((item) => (
+                  <span class="mx-1.5 inline-flex shrink-0 items-center gap-2 rounded-full bg-verde-suave px-4 py-2 text-[0.82rem] font-bold leading-none text-verde-oscuro">
+                    <Icon
+                      name="ph:check-circle-fill"
+                      size={16}
+                      class="text-verde-medio"
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Cuatro datos rápidos -->
+    <ul
+      class="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 xl:grid-cols-4"
     >
       {
         hero.ledger.map((item, index) => (
-          <div
-            data-hero-reveal
-            class:list={[
-              "py-5 pr-4 md:px-5 md:py-6",
-              index > 0 ? "md:border-l md:border-papel/20" : "",
-              index === 1 || index === 3
-                ? "border-l border-papel/20 pl-4 md:pl-5"
-                : "",
-              index >= 2
-                ? "border-t border-papel/20 md:border-t-0"
-                : "",
-            ]}
+          <li
+            data-reveal
+            style={`--reveal-delay: ${index * 0.06}s`}
+            class="lift flex items-start gap-3.5 rounded-3xl bg-white p-5"
           >
-            <div class="flex items-baseline gap-2.5">
-              <span class="font-display text-lg italic leading-none text-bermellon">
-                {item.index}
-              </span>
-              <span class="font-display text-[1.12rem] font-semibold leading-tight tracking-[-0.02em] text-papel">
+            <span
+              class:list={[
+                "grid h-12 w-12 shrink-0 place-items-center rounded-2xl",
+                highlightStyles[index % highlightStyles.length],
+              ]}
+            >
+              <Icon
+                name={highlightIcons[index] ?? "ph:check-circle-fill"}
+                size={24}
+                aria-hidden="true"
+              />
+            </span>
+            <span>
+              <span class="block font-display text-[1.12rem] font-bold leading-tight tracking-[-0.025em] text-verde-oscuro">
                 {item.title}
               </span>
-            </div>
-            <p class="mt-2 max-w-[16rem] text-[0.8rem] leading-[1.55] text-papel/65">
-              {item.text}
-            </p>
-          </div>
+              <span class="mt-1.5 block text-[0.86rem] leading-[1.6] text-texto-suave">
+                {item.text}
+              </span>
+            </span>
+          </li>
         ))
       }
-    </div>
-  </div>
-
-  <div
-    class="relative mt-7 border-y border-tinta bg-bermellon text-tinta sm:mt-9"
-    style="--marquee-duration: 27s"
-  >
-    <div class="marquee py-2.5" aria-label="Características principales">
-      <div class="marquee__track">
-        {
-          [0, 1].map((copy) => (
-            <div
-              class="marquee__group"
-              aria-hidden={copy === 1 ? "true" : undefined}
-            >
-              {hero.ticker.map((item) => (
-                <span class="mx-5 flex shrink-0 items-center gap-3 text-[0.67rem] font-bold uppercase tracking-[0.15em] sm:mx-6 sm:gap-4">
-                  <span
-                    aria-hidden="true"
-                    class="inline-block h-1.5 w-1.5 rotate-45 bg-tinta"
-                  />
-                  {item}
-                </span>
-              ))}
-            </div>
-          ))
-        }
-      </div>
-    </div>
+    </ul>
   </div>
 </section>

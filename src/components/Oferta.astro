@@ -1,7 +1,5 @@
 ---
 import { Icon } from "astro-icon/components";
-import Mark from "./Mark.astro";
-import Stamp from "./Stamp.astro";
 import {
   WHATSAPP_MESSAGES,
   content,
@@ -13,101 +11,139 @@ const { monthly, signature, extras } = pricing;
 
 const monthlyLink = whatsappUrl(WHATSAPP_MESSAGES.monthlyPlan);
 const signatureLink = whatsappUrl(WHATSAPP_MESSAGES.signaturePlan);
+
+const extraIcons = [
+  "ph:truck-fill",
+  "ph:users-three-fill",
+  "ph:credit-card-fill",
+];
+
+const extraBubbles = [
+  "bg-[#EAF4FF] text-[#2470B3]",
+  "bg-[#FFF5D6] text-[#996300]",
+  "bg-verde-suave text-verde-medio",
+];
 ---
 
-<section
-  id="planes"
-  class="relative isolate overflow-hidden bg-papel-3 text-tinta"
->
-  <div
-    aria-hidden="true"
-    class="blueprint pointer-events-none absolute inset-0 -z-10 opacity-50 [mask-image:linear-gradient(to_bottom,#000_0%,transparent_72%)]"
-  >
-  </div>
-
-  <div class="container-site relative py-20 sm:py-28 lg:py-36">
-    <div class="grid grid-cols-12 gap-x-6 gap-y-8">
-      <div class="col-span-12 lg:col-span-8">
-        <div class="flex items-center gap-3">
-          <span class="h-px w-8 bg-bermellon"></span>
-          <span class="micro text-bermellon-tinta">{pricing.index}</span>
-        </div>
-        <div data-wipe="slow">
-          <h2
-            class="mt-5 font-display text-[clamp(2.75rem,5.9vw,5.75rem)] font-semibold leading-[0.93] tracking-[-0.048em]"
+<section id="planes" class="relative bg-white py-20 sm:py-28 lg:py-32">
+  <div class="container-site">
+    <!-- Cabecera -->
+    <div class="grid grid-cols-12 items-end gap-x-6 gap-y-6">
+      <div class="col-span-12 lg:col-span-7">
+        <p
+          data-reveal
+          class="inline-flex items-center gap-2 rounded-full bg-tomate-suave px-4 py-2 text-[0.8rem] font-bold leading-none text-tomate-texto"
+        >
+          <Icon
+            name="ph:wallet-fill"
+            size={16}
+            aria-hidden="true"
+          />
+          {pricing.index}
+        </p>
+        <h2
+          data-reveal
+          style="--reveal-delay: 0.06s"
+          class="mt-5 font-display text-[clamp(2.35rem,5.4vw,4.3rem)] font-extrabold leading-[1] tracking-[-0.047em] text-verde-oscuro"
+        >
+          {pricing.title.lead}<span class="text-verde"
+            >{pricing.title.italic}</span
           >
-            {pricing.title.lead}<span class="block font-medium italic"
-              >{pricing.title.italic}</span
-            >
-          </h2>
-        </div>
+        </h2>
       </div>
-      <div class="col-span-12 self-end lg:col-span-4 lg:pb-1">
-        <p class="max-w-md text-[0.96rem] leading-[1.72] text-tinta/75">
+      <div class="col-span-12 lg:col-span-5 lg:pb-1.5">
+        <p
+          data-reveal
+          style="--reveal-delay: 0.12s"
+          class="max-w-md text-[1rem] leading-[1.74] text-texto-suave lg:ml-auto"
+        >
           {pricing.description}
         </p>
       </div>
     </div>
 
-    <div class="mt-12 grid grid-cols-12 items-start gap-y-10 lg:mt-16">
-      <!-- Plan 01 · Mensual -->
+    <!-- Planes -->
+    <div
+      class="mt-12 grid grid-cols-1 items-stretch gap-5 lg:mt-16 lg:grid-cols-2 lg:gap-6"
+    >
+      <!-- Plan mensual -->
       <article
         id={monthly.anchor}
-        data-print="monthly"
-        class="relative col-span-12 border border-tinta/35 bg-papel p-6 shadow-[10px_10px_0_var(--color-papel-2)] sm:p-9 lg:col-span-7 lg:p-10 xl:p-12"
+        data-reveal
+        class="flex h-full flex-col rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-borde sm:p-8"
       >
-        <div class="micro flex items-center justify-between gap-4 text-tinta/72">
-          <span class="text-bermellon-tinta">{monthly.label}</span>
-          <span>01 / 02</span>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span
+            class="inline-flex items-center gap-2 rounded-full bg-verde-suave px-3.5 py-1.5 text-[0.8rem] font-bold leading-none text-verde-oscuro"
+          >
+            <span class="h-2 w-2 rounded-full bg-verde"></span>
+            {monthly.label}
+          </span>
+          <span
+            class="grid h-11 w-11 place-items-center rounded-2xl bg-verde-suave text-verde-medio"
+          >
+            <Icon name="ph:receipt-fill" size={22} aria-hidden="true" />
+          </span>
         </div>
 
         <h3
-          class="mt-7 max-w-[13ch] font-display text-[clamp(2.35rem,4.2vw,4.05rem)] font-semibold leading-[0.95] tracking-[-0.045em]"
+          class="mt-5 font-display text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-verde-oscuro"
         >
           {monthly.name}
         </h3>
-        <p class="mt-5 max-w-lg text-[0.96rem] leading-[1.72] text-tinta/72">
+        <p class="mt-3 max-w-lg text-[0.95rem] leading-[1.7] text-texto-suave">
           {monthly.summary}
         </p>
 
-        <div class="mt-8 border-b border-tinta/25 pb-6">
-          <p class="micro text-[0.58rem] text-tinta/72">
-            {monthly.pricePrefix}
-          </p>
-          <div class="mt-1.5 flex flex-wrap items-end gap-x-4 gap-y-2">
-            <span
-              class="font-display text-[clamp(5rem,9.8vw,9.5rem)] font-extrabold leading-[0.76] tracking-[-0.07em] text-tinta"
-              >{monthly.price}</span
-            >
-            <span
-              class="micro pb-1.5 text-[0.67rem] font-bold tracking-[0.13em] text-tinta/70"
-              >{monthly.priceSuffix}</span
-            >
-          </div>
-        </div>
-
-        <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
-          <a
-            href={monthlyLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-stamp btn-stamp--lg"
+        <div class="mt-6 flex flex-wrap items-end gap-x-2.5 gap-y-1">
+          <span class="mb-2 text-[0.84rem] font-bold leading-none text-texto-suave"
+            >{monthly.pricePrefix}</span
           >
-            <Icon name="ph:whatsapp-logo" size={19} aria-hidden="true" />
-            {monthly.cta}
-          </a>
-          <p class="max-w-[11rem] text-[0.76rem] leading-[1.5] text-tinta/72">
-            {monthly.footnote}
-          </p>
+          <span
+            class="font-display text-[clamp(3.7rem,6.4vw,5rem)] font-black leading-[0.8] tracking-[-0.055em] text-tomate"
+            >{monthly.price}</span
+          >
+          <span class="mb-2 text-[0.88rem] font-bold leading-none text-texto-suave"
+            >{monthly.priceSuffix}</span
+          >
         </div>
 
-        <div class="mt-9 border-t border-tinta/25 pt-6">
-          <p class="micro text-[0.58rem] text-tinta/72">Incluye</p>
-          <ul class="mt-4 grid gap-x-8 sm:grid-cols-2">
+        <a
+          href={monthlyLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-tomate mt-7 w-full"
+        >
+          <Icon
+            name="ph:whatsapp-logo-fill"
+            size={22}
+            aria-hidden="true"
+          />
+          {monthly.cta}
+        </a>
+        <p
+          class="mt-4 flex items-center justify-center gap-2 text-[0.84rem] font-semibold text-texto-suave"
+        >
+          <Icon
+            name="ph:credit-card-fill"
+            size={18}
+            class="text-verde-medio"
+            aria-hidden="true"
+          />
+          {monthly.footnote}
+        </p>
+
+        <div class="mt-7 border-t border-borde pt-6">
+          <p class="text-[0.8rem] font-bold leading-none text-verde-medio">
+            Incluye
+          </p>
+          <ul class="mt-4 space-y-2.5">
             {
               monthly.features.map((feature) => (
-                <li class="flex items-start gap-3 border-b border-tinta/15 py-3 text-[0.88rem] leading-[1.5] text-tinta/85">
-                  <Mark class="mt-[0.28rem] h-2.5 w-2.5 shrink-0 text-bermellon-tinta" />
+                <li class="flex items-start gap-2.5 text-[0.93rem] leading-[1.55] text-texto">
+                  <span class="mt-[0.12rem] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-verde text-white">
+                    <Icon name="ph:check-bold" size={11} aria-hidden="true" />
+                  </span>
                   <span>{feature}</span>
                 </li>
               ))
@@ -116,158 +152,163 @@ const signatureLink = whatsappUrl(WHATSAPP_MESSAGES.signaturePlan);
         </div>
       </article>
 
-      <!-- Plan 02 · Firma electrónica -->
+      <!-- Firma electrónica -->
       <article
         id={signature.anchor}
-        data-print="signature"
-        class="relative col-span-12 bg-tinta p-6 text-papel shadow-[10px_10px_0_var(--color-bermellon)] sm:p-8 lg:col-span-5 lg:mt-24 lg:p-9 xl:p-10"
+        data-reveal
+        style="--reveal-delay: 0.1s"
+        class="flex h-full flex-col rounded-[2rem] bg-verde-suave p-6 shadow-soft ring-1 ring-verde/20 sm:p-8"
       >
-        <div
-          aria-hidden="true"
-          class="blueprint-paper pointer-events-none absolute inset-0 opacity-80"
-        >
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span
+            class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.8rem] font-bold leading-none text-verde-oscuro shadow-soft"
+          >
+            <span class="h-2 w-2 rounded-full bg-tomate"></span>
+            {signature.label}
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full bg-tomate px-3 py-1.5 text-[0.74rem] font-bold leading-none text-texto"
+          >
+            <Icon name="ph:timer-fill" size={14} aria-hidden="true" />
+            {signature.badge}
+          </span>
         </div>
 
-        <div class="relative">
-          <div class="min-h-[5.5rem] pr-24 sm:min-h-[7rem] sm:pr-28">
-            <div class="micro flex items-center justify-between gap-4 text-papel/65">
-              <span class="text-bermellon">{signature.label}</span>
-              <span class="hidden whitespace-nowrap pr-1 sm:inline">02 / 02</span>
-            </div>
+        <h3
+          class="mt-5 font-display text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-verde-oscuro"
+        >
+          {signature.name}
+        </h3>
+        <p class="mt-3 max-w-lg text-[0.95rem] leading-[1.7] text-texto-suave">
+          {signature.summary}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-end gap-x-2.5 gap-y-1">
+          <span class="mb-2 text-[0.84rem] font-bold leading-none text-texto-suave"
+            >{signature.pricePrefix}</span
+          >
+          <span
+            class="font-display text-[clamp(3.7rem,6.4vw,5rem)] font-black leading-[0.8] tracking-[-0.055em] text-tomate"
+            >{signature.price}</span
+          >
+          <span class="mb-2 text-[0.88rem] font-bold leading-none text-texto-suave"
+            >{signature.priceSuffix}</span
+          >
+        </div>
+
+        <div class="mt-7 rounded-[1.5rem] bg-white p-4 shadow-soft sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <p class="font-display text-[1.04rem] font-bold leading-none text-verde-oscuro">
+              {signature.termsLabel}
+            </p>
             <span
-              class="micro mt-3 inline-block border border-bermellon/55 px-2 py-1 text-[0.53rem] text-bermellon"
-              >{signature.badge}</span
+              class="rounded-full bg-tomate-suave px-2.5 py-1 text-[0.7rem] font-bold leading-none text-tomate-texto"
+              >{signature.termsNote}</span
             >
           </div>
 
-          <div
-            class="pointer-events-none absolute right-3 top-3 z-10 w-[5.6rem] -rotate-[9deg] text-bermellon sm:right-5 sm:top-4 sm:w-28"
-          >
-            <Stamp
-              top={signature.stamp.top}
-              main={signature.stamp.main}
-              ring={signature.stamp.ring}
-              stamp="plan"
-            />
-          </div>
-
-          <h3
-            class="mt-5 font-display text-[clamp(2.3rem,3.6vw,3.55rem)] font-semibold leading-[0.98] tracking-[-0.042em] text-papel"
-          >
-            {signature.name}
-          </h3>
-          <p class="mt-4 max-w-lg text-[0.92rem] leading-[1.7] text-papel/72">
-            {signature.summary}
-          </p>
-
-          <div class="mt-7 border-b border-papel/20 pb-6">
-            <p class="micro text-[0.56rem] text-papel/65">
-              {signature.pricePrefix}
-            </p>
-            <div class="mt-1.5 flex flex-wrap items-end gap-x-4 gap-y-2">
-              <span
-                class="font-display text-[clamp(4.4rem,7.8vw,7.15rem)] font-semibold leading-[0.78] tracking-[-0.06em] text-bermellon"
-                >{signature.price}</span
-              >
-              <span
-                class="micro pb-1 text-[0.64rem] font-bold tracking-[0.13em] text-papel/70"
-                >{signature.priceSuffix}</span
-              >
-            </div>
-          </div>
-
-          <div class="mt-6">
-            <div class="micro flex items-center justify-between gap-4 text-papel/65">
-              <span>{signature.termsLabel}</span>
-              <span class="text-[0.56rem]">{signature.termsNote}</span>
-            </div>
-
-            <ul class="mt-3 border-t border-papel/15">
-              {
-                signature.terms.map((term) => (
-                  <li class="border-b border-papel/15">
-                    <a
-                      href={whatsappUrl(term.message)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-print-row
-                      aria-label={`Consultar por WhatsApp la firma electrónica por ${term.years}: ${term.price} + IVA`}
-                      class="vigencia-row group flex items-center gap-3 px-2 py-[0.78rem] text-papel transition-colors duration-200 hover:text-tinta"
-                    >
-                      <span class="font-display text-[1.2rem] italic leading-none text-papel/75 transition-colors duration-200 group-hover:text-tinta">
-                        {term.years}
+          <ul class="mt-3.5 space-y-2">
+            {
+              signature.terms.map((term) => (
+                <li>
+                  <a
+                    href={whatsappUrl(term.message)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Consultar por WhatsApp la firma electrónica por ${term.years}: ${term.price} + IVA`}
+                    class="group flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-fondo px-3.5 py-2.5 transition-colors duration-200 hover:bg-verde-suave"
+                  >
+                    <span class="flex items-center gap-2.5 text-[0.9rem] font-bold text-verde-oscuro">
+                      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-verde-medio shadow-[0_5px_12px_-7px_rgba(11,61,46,0.4)]">
+                        <Icon name="ph:clock-fill" size={16} aria-hidden="true" />
                       </span>
-                      <span class="mx-1 flex-1 border-b border-dotted border-papel/35 transition-colors duration-200 group-hover:border-tinta/40" />
-                      <span class="font-display text-[1.5rem] font-semibold leading-none tracking-[-0.03em] transition-colors duration-200">
-                        {term.price}
-                      </span>
+                      {term.years}
+                    </span>
+                    <span class="flex items-center gap-1.5 font-display text-[1.28rem] font-extrabold leading-none tracking-[-0.03em] text-tomate">
+                      {term.price}
                       <Icon
-                        name="lucide:arrow-up-right"
+                        name="ph:arrow-up-right-fill"
                         size={16}
-                        class="shrink-0 text-bermellon transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-tinta"
+                        class="text-verde-medio transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
                       />
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
 
-            <p class="mt-3 text-[0.72rem] leading-[1.6] text-papel/65">
-              {signature.termsFootnote}
-            </p>
-          </div>
+          <p class="mt-3.5 text-[0.78rem] leading-[1.6] text-texto-suave">
+            {signature.termsFootnote}
+          </p>
+        </div>
 
-          <div class="mt-6">
-            <a
-              href={signatureLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-stamp btn-stamp--lg btn-stamp--lift-paper w-full"
-            >
-              <Icon name="ph:whatsapp-logo" size={19} aria-hidden="true" />
-              {signature.cta}
-            </a>
-            <p class="mt-3 text-center text-[0.72rem] leading-[1.55] text-papel/65">
-              {signature.footnote}
-            </p>
-          </div>
+        <div class="mt-auto pt-6">
+          <a
+            href={signatureLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tomate w-full"
+          >
+            <Icon
+              name="ph:whatsapp-logo-fill"
+              size={22}
+              aria-hidden="true"
+            />
+            {signature.cta}
+          </a>
+          <p class="mt-3.5 text-center text-[0.83rem] leading-[1.6] text-texto-suave">
+            {signature.footnote}
+          </p>
         </div>
       </article>
     </div>
 
-    <div
-      class="mt-14 grid grid-cols-1 border-y border-tinta/30 md:grid-cols-3 lg:mt-16"
-    >
+    <!-- Extras -->
+    <div class="mt-5 grid grid-cols-1 gap-4 lg:mt-6 lg:grid-cols-3 lg:gap-5">
       {
         extras.map((extra, index) => (
           <article
-            class:list={[
-              "flex flex-col p-5 sm:p-6 lg:p-7",
-              index > 0
-                ? "border-t border-tinta/20 md:border-t-0 md:border-l md:border-tinta/25"
-                : "",
-            ]}
+            data-reveal
+            style={`--reveal-delay: ${0.08 + index * 0.06}s`}
+            class="lift flex h-full flex-col rounded-[2rem] bg-fondo p-6 sm:p-7"
           >
-            <div class="flex items-baseline gap-3">
-              <span class="font-display text-[1.75rem] italic leading-none text-bermellon-tinta">
-                {extra.key}
+            <div class="flex items-center justify-between gap-3">
+              <span
+                class:list={[
+                  "grid h-12 w-12 shrink-0 place-items-center rounded-2xl",
+                  extraBubbles[index % extraBubbles.length],
+                ]}
+              >
+                <Icon
+                  name={extraIcons[index] ?? "ph:receipt-fill"}
+                  size={24}
+                  aria-hidden="true"
+                />
               </span>
-              <h3 class="font-display text-[1.45rem] font-semibold leading-[1.1] tracking-[-0.03em]">
-                {extra.title}
-              </h3>
             </div>
-            <p class="mt-3 text-[0.87rem] leading-[1.65] text-tinta/72">
+
+            <h3 class="mt-5 font-display text-[1.4rem] font-extrabold leading-[1.1] tracking-[-0.032em] text-verde-oscuro">
+              {extra.title}
+            </h3>
+            <p class="mt-2.5 text-[0.93rem] leading-[1.68] text-texto-suave">
               {extra.text}
             </p>
 
             {index === 2 ? (
               <ul
-                class="mt-4 flex flex-wrap gap-2"
+                class="mt-5 flex flex-wrap gap-2"
                 aria-label="Marcas de tarjetas aceptadas"
               >
                 {pricing.paymentMethods.map((method) => (
-                  <li class="border border-tinta/30 px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.08em] text-tinta/85">
+                  <li class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-[0.78rem] font-bold leading-none text-verde-oscuro ring-1 ring-borde">
+                    <Icon
+                      name="ph:credit-card-fill"
+                      size={15}
+                      class="text-verde-medio"
+                      aria-hidden="true"
+                    />
                     {method}
                   </li>
                 ))}
@@ -279,14 +320,16 @@ const signatureLink = whatsappUrl(WHATSAPP_MESSAGES.signaturePlan);
                   href={whatsappUrl(extra.message)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-link mt-5 self-start text-bermellon-tinta hover:text-tinta"
+                  class="group mt-5 inline-flex w-fit items-center gap-2.5 text-[0.9rem] font-bold text-verde-medio transition-colors duration-200 hover:text-verde-oscuro"
                 >
                   {extra.cta}
-                  <Icon
-                    name="lucide:arrow-up-right"
-                    size={15}
-                    aria-hidden="true"
-                  />
+                  <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-verde-medio shadow-soft transition-transform duration-300 group-hover:translate-x-0.5">
+                    <Icon
+                      name="ph:arrow-right-fill"
+                      size={15}
+                      aria-hidden="true"
+                    />
+                  </span>
                 </a>
               )
             )}
@@ -296,9 +339,15 @@ const signatureLink = whatsappUrl(WHATSAPP_MESSAGES.signaturePlan);
     </div>
 
     <p
-      class="mt-6 flex max-w-3xl items-start gap-3 text-[0.73rem] leading-[1.7] text-tinta/72"
+      data-reveal
+      class="mt-6 flex max-w-3xl items-start gap-2.5 text-[0.8rem] leading-[1.7] text-texto-suave"
     >
-      <Mark class="mt-[0.28rem] h-2.5 w-2.5 shrink-0 text-bermellon-tinta" />
+      <Icon
+        name="ph:info-fill"
+        size={17}
+        class="mt-0.5 shrink-0 text-verde-medio"
+        aria-hidden="true"
+      />
       <span>{pricing.billingNote}</span>
     </p>
   </div>

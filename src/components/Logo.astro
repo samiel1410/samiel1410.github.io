@@ -1,9 +1,7 @@
 ---
-import Mark from "./Mark.astro";
-
 interface Props {
   class?: string;
-  tone?: "ink" | "paper";
+  tone?: "ink" | "light";
 }
 
 const { class: className = "", tone = "ink" } = Astro.props;
@@ -11,22 +9,37 @@ const { class: className = "", tone = "ink" } = Astro.props;
 
 <a
   href="#inicio"
-  class:list={["group inline-flex items-center gap-2.5 max-[359px]:gap-2", className]}
+  class:list={["group inline-flex items-center gap-2.5", className]}
   aria-label="OnlyFacturas — ir al inicio"
 >
   <span
-    class="grid h-9 w-9 shrink-0 place-items-center bg-bermellon text-tinta max-[359px]:h-8 max-[359px]:w-8 sm:h-10 sm:w-10"
+    class="grid h-10 w-10 shrink-0 place-items-center rounded-[0.9rem] bg-gradient-to-br from-[#15A66F] to-[#0B7A50] text-white shadow-[0_10px_20px_-9px_rgba(11,61,46,0.65)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-3 group-hover:scale-105"
   >
-    <Mark
-      class="h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-45 max-[359px]:h-4 max-[359px]:w-4"
-    />
+    <svg viewBox="0 0 40 40" class="h-9 w-9" aria-hidden="true" fill="none">
+      <path
+        d="M3.2 16.2 11 8.2M3.2 23.4 14.3 12M9.2 28.6 18.2 19.4"
+        stroke="#B9F2D8"
+        stroke-width="3"
+        stroke-linecap="round"
+      ></path>
+      <circle cx="25" cy="20" r="11.4" fill="#0B3D2E"></circle>
+      <text
+        x="25"
+        y="26.4"
+        text-anchor="middle"
+        font-family="Plus Jakarta Sans Variable, sans-serif"
+        font-size="17.5"
+        font-weight="800"
+        fill="#FFFFFF">$</text>
+    </svg>
   </span>
   <span
     class:list={[
-      "font-display text-[1.55rem] font-bold leading-none tracking-[-0.035em] max-[359px]:text-[1.3rem] sm:text-[1.7rem]",
-      tone === "ink" ? "text-tinta" : "text-papel",
+      "font-display text-[1.55rem] font-extrabold leading-none tracking-[-0.045em]",
     ]}
   >
-    Only<span class="font-medium italic">Facturas</span>
+    <span class={tone === "light" ? "text-white" : "text-verde-oscuro"}>Only</span><span
+      class={tone === "light" ? "text-[#FF8A6E]" : "text-tomate"}>Facturas</span
+    >
   </span>
 </a>

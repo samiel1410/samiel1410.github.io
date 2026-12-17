@@ -1,7 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
 import Logo from "./Logo.astro";
-import Mark from "./Mark.astro";
 import {
   WHATSAPP_MESSAGES,
   business,
@@ -14,34 +13,49 @@ const contactWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.hero);
 const { address } = business;
 ---
 
-<footer class="relative isolate overflow-hidden bg-tinta text-papel">
-  <div
-    aria-hidden="true"
-    class="blueprint-paper pointer-events-none absolute inset-0 -z-10 opacity-70 [mask-image:linear-gradient(to_bottom,#000,transparent_90%)]"
-  >
+<footer class="relative isolate overflow-hidden bg-verde-oscuro text-white">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -bottom-48 left-1/4 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(14,143,90,0.4),rgba(14,143,90,0)_68%)]"
+    >
+    </div>
   </div>
 
-  <div class="container-site relative pt-16 sm:pt-20 lg:pt-24">
-    <div class="grid grid-cols-12 gap-x-6 gap-y-12 lg:gap-x-8">
+  <div class="container-site relative pb-28 pt-14 sm:pt-16 lg:pb-24">
+    <div class="grid grid-cols-12 gap-x-6 gap-y-10">
       <div class="col-span-12 lg:col-span-4">
-        <Logo tone="paper" />
+        <Logo tone="light" />
 
-        <p class="mt-5 max-w-sm text-[0.93rem] leading-[1.72] text-papel/72">
+        <p class="mt-5 max-w-sm text-[0.95rem] leading-[1.72] text-white/75">
           {footer.tagline}
         </p>
 
-        <a
-          href={contactWhatsApp}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-stamp btn-stamp--lift-paper mt-6"
-        >
-          <Icon name="ph:whatsapp-logo" size={17} aria-hidden="true" />
-          Escríbenos por WhatsApp
-        </a>
+        <div class="mt-6 flex flex-wrap items-center gap-2.5">
+          <a
+            href={contactWhatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[0.86rem] font-bold leading-none text-verde-oscuro transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            <Icon
+              name="ph:whatsapp-logo-fill"
+              size={18}
+              class="text-verde-medio"
+              aria-hidden="true"
+            />
+            Escríbenos por WhatsApp
+          </a>
+        </div>
 
-        <p class="micro mt-6 flex items-center gap-2.5 text-[0.56rem] text-papel/65">
-          <Mark class="h-2.5 w-2.5 shrink-0 text-bermellon" />
+        <p
+          class="mt-5 inline-flex items-center gap-2 text-[0.82rem] font-semibold text-white/65"
+        >
+          <Icon
+            name="ph:map-pin-fill"
+            size={16}
+            class="text-[#7FE3BC]"
+            aria-hidden="true"
+          />
           {footer.location}
         </p>
       </div>
@@ -50,21 +64,18 @@ const { address } = business;
         class="col-span-6 sm:col-span-4 lg:col-span-2 lg:col-start-6"
         aria-label="Explorar"
       >
-        <h2 class="micro text-[0.56rem] text-bermellon">{footer.navTitle}</h2>
+        <h2 class="font-display text-[0.95rem] font-bold leading-none text-[#B9F2D8]">
+          {footer.navTitle}
+        </h2>
         <ul class="mt-5 space-y-3.5">
           {
             nav.map((item) => (
               <li>
                 <a
                   href={item.href}
-                  class="group inline-flex items-baseline gap-2.5 text-[0.9rem] text-papel/78 transition-colors duration-200 hover:text-papel"
+                  class="text-[0.9rem] font-medium text-white/75 transition-colors duration-200 hover:text-white"
                 >
-                  <span class="micro text-[0.5rem] text-papel/65 transition-colors duration-200 group-hover:text-bermellon">
-                    {item.index}
-                  </span>
-                  <span class="border-b border-transparent pb-0.5 transition-colors duration-200 group-hover:border-bermellon">
-                    {item.label}
-                  </span>
+                  {item.label}
                 </a>
               </li>
             ))
@@ -72,11 +83,8 @@ const { address } = business;
         </ul>
       </nav>
 
-      <nav
-        class="col-span-6 sm:col-span-4 lg:col-span-2"
-        aria-label="Planes"
-      >
-        <h2 class="micro text-[0.56rem] text-bermellon">
+      <nav class="col-span-6 sm:col-span-4 lg:col-span-2" aria-label="Planes">
+        <h2 class="font-display text-[0.95rem] font-bold leading-none text-[#B9F2D8]">
           {footer.plansTitle}
         </h2>
         <ul class="mt-5 space-y-3.5">
@@ -85,12 +93,9 @@ const { address } = business;
               <li>
                 <a
                   href={plan.href}
-                  class="group inline-flex items-start gap-2.5 text-[0.9rem] leading-snug text-papel/78 transition-colors duration-200 hover:text-papel"
+                  class="text-[0.9rem] font-medium leading-snug text-white/75 transition-colors duration-200 hover:text-white"
                 >
-                  <Mark class="mt-[0.3rem] h-2 w-2 shrink-0 text-bermellon" />
-                  <span class="border-b border-transparent pb-0.5 transition-colors duration-200 group-hover:border-bermellon">
-                    {plan.label}
-                  </span>
+                  {plan.label}
                 </a>
               </li>
             ))
@@ -99,18 +104,21 @@ const { address } = business;
       </nav>
 
       <div class="col-span-12 sm:col-span-4 lg:col-span-3">
-        <h2 class="micro text-[0.56rem] text-bermellon">
+        <h2 class="font-display text-[0.95rem] font-bold leading-none text-[#B9F2D8]">
           {footer.contactTitle}
         </h2>
 
-        <ul class="mt-5 space-y-4">
+        <ul class="mt-5 space-y-3">
           {
             business.phones.map((phone) => (
               <li>
                 <a
                   href={`tel:${phone.tel}`}
-                  class="font-display text-[1.55rem] font-medium italic leading-none tracking-[-0.02em] text-papel transition-colors duration-200 hover:text-bermellon"
+                  class="group inline-flex items-center gap-2.5 font-display text-[1.22rem] font-bold leading-none tracking-[-0.02em] text-white transition-colors duration-200 hover:text-[#7FE3BC]"
                 >
+                  <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-[#7FE3BC] transition-colors duration-200 group-hover:bg-white/15">
+                    <Icon name="ph:phone-fill" size={15} aria-hidden="true" />
+                  </span>
                   {phone.label}
                 </a>
               </li>
@@ -119,76 +127,79 @@ const { address } = business;
           <li>
             <a
               href={`mailto:${business.email}`}
-              class="text-link text-papel hover:text-bermellon"
+              class="inline-flex items-center gap-2.5 text-[0.9rem] font-semibold text-white/80 transition-colors duration-200 hover:text-white"
             >
-              <Icon name="lucide:mail" size={15} aria-hidden="true" />
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-[#7FE3BC]">
+                <Icon
+                  name="ph:envelope-simple-fill"
+                  size={15}
+                  aria-hidden="true"
+                />
+              </span>
               {business.email}
-            </a>
-          </li>
-          <li>
-            <a
-              href={business.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-link text-papel hover:text-bermellon"
-            >
-              <Icon
-                name="ph:facebook-logo"
-                size={16}
-                aria-hidden="true"
-              />
-              OnlyFacturas en Facebook
             </a>
           </li>
         </ul>
 
-        <address class="mt-6 border-t border-papel/15 pt-5 not-italic">
-          <p class="micro text-[0.54rem] text-papel/65">Oficina</p>
-          <p class="mt-2 max-w-[16rem] text-[0.85rem] leading-[1.65] text-papel/72">
-            {address.street}<br />
-            {address.reference}<br />
-            {address.city}, {address.province} {address.postalCode}
-          </p>
+        <div class="mt-5 flex items-center gap-2.5">
           <a
-            href={business.mapsUrl}
+            href={business.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-link mt-3 text-bermellon hover:text-papel"
+            aria-label="OnlyFacturas en Facebook"
+            class="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-colors duration-200 hover:bg-white/20"
           >
-            Ver en Google Maps
-            <Icon name="lucide:arrow-up-right" size={14} aria-hidden="true" />
+            <Icon name="ph:facebook-logo-fill" size={19} aria-hidden="true" />
           </a>
-        </address>
+          <a
+            href={business.facebookReviews}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[0.84rem] font-semibold text-white/75 underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-white/60"
+          >
+            Ver recomendación en Facebook
+          </a>
+        </div>
       </div>
     </div>
 
-    <div class="relative mt-16 border-t border-papel/15 pt-7 sm:mt-20 lg:mt-24">
-      <div
-        class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-5"
-      >
-        <p class="micro text-[0.54rem] text-papel/65">
-          OnlyFacturas · Facturación electrónica
+    <div class="mt-10 grid grid-cols-12 gap-x-6 gap-y-8 border-t border-white/10 pt-8 lg:mt-12">
+      <div class="col-span-12 lg:col-span-7">
+        <p class="text-[0.82rem] font-semibold leading-none text-white/75">
+          Oficina
         </p>
-        <p
-          class="font-display text-[1.05rem] italic leading-none text-bermellon"
+        <p class="mt-3 max-w-md text-[0.88rem] leading-[1.72] text-white/70">
+          {address.street}, {address.reference}. {address.city},{' '}
+          {address.province} {address.postalCode}, {address.country}.
+        </p>
+        <a
+          href={business.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-3 inline-flex items-center gap-1.5 text-[0.85rem] font-bold text-[#7FE3BC] transition-colors duration-200 hover:text-white"
         >
-          {business.tagline}.
+          Ver en Google Maps
+          <Icon
+            name="ph:arrow-up-right-fill"
+            size={15}
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+      <div class="col-span-12 lg:col-span-5 lg:self-end">
+        <p class="text-[0.82rem] font-semibold leading-none text-white/75">
+          {footer.note}
         </p>
       </div>
-
-      <p
-        aria-hidden="true"
-        class="select-none whitespace-nowrap font-display text-[clamp(3rem,16.4vw,5.5rem)] font-semibold leading-[0.8] tracking-[-0.065em] text-papel sm:text-[clamp(4rem,18.2vw,17.5rem)] xl:text-[clamp(6rem,19.4vw,18rem)]"
-      >
-        Only<span class="font-medium italic text-bermellon">Facturas</span>
-      </p>
     </div>
 
     <div
-      class="mt-14 flex flex-col gap-3 border-t border-papel/15 pb-28 pt-6 text-[0.76rem] leading-[1.65] text-papel/65 sm:mt-20 sm:flex-row sm:items-start sm:justify-between sm:gap-8 lg:mt-28 lg:pr-40"
+      class="mt-10 flex flex-col gap-2 text-[0.78rem] leading-[1.6] text-white/60 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:pr-24"
     >
-      <p class="shrink-0">{footer.copyright}</p>
-      <p class="max-w-xl sm:text-right">{footer.note}</p>
+      <p>{footer.copyright}</p>
+      <p class="sm:text-right">
+        Hecho en Pelileo, Tungurahua · Ecuador
+      </p>
     </div>
   </div>
 </footer>

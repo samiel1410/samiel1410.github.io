@@ -1,85 +1,85 @@
-# OnlyFacturas — landing editorial
+# OnlyFacturas — landing SaaS para comercios, camioneros y pymes
 
-Landing page de una sola página para **OnlyFacturas**, facturación electrónica ecuatoriana desde Pelileo, Tungurahua. Construida con **Astro 7.5.2** (salida estática), Tailwind CSS 4, GSAP + Lenis y tipografías autoalojadas.
+Landing page de una sola página para **OnlyFacturas**, facturación electrónica ecuatoriana desde Pelileo, Tungurahua. Construida con **Astro 7.5.2** (salida estática), Tailwind CSS 4, GSAP + Lenis y tipografías variables autoalojadas.
 
 > La información comercial (precios, teléfonos, dirección, cifras y recomendación) proviene de la página pública de Facebook de OnlyFacturas y de sus flyers. Es material de referencia: **confirma tarifas y condiciones vigentes antes de publicar**.
 
 ---
 
-## Dirección artística
+## Dirección de diseño
 
-1. **Concepto:** «La factura editorial». La web se comporta como un comprobante impreso de gran formato: papel con grano, filetes de 1 px, numeración contable y retícula que se rompe a propósito.
-2. **Paleta:** tinta verde `#0D2A21` como color dominante; papel hueso `#EFE6D3`, papel sombra `#E3D7C0` y papel claro `#F7F1E6` como neutros cálidos; bermellón `#FF5B2B` como único acento. Para texto pequeño sobre papel se usa `#B53A18` (bermellón tinta), porque el naranja vivo no alcanza contraste AA sobre papel.
-3. **Tipografías:** **Fraunces Variable** (display expresiva, ejes ópticos y cursivas) para titulares, cifras y sellos; **IBM Plex Sans Variable** para texto, navegación y etiquetas. Ambas autoalojadas desde Fontsource (subconjunto latino, licencia SIL OFL). Inter fue eliminada.
-4. **Tono:** seco, humano y concreto, de dueño a dueño. Frases como «La factura que no te roba la mañana», «Cero letra chica» o «Lo dijo una cooperativa de transporte. No un influencer».
-5. **Elemento memorable:** un sello bermellón de gran formato —**CERO PAPELEO · optimiza tu tiempo**— que cae sobre la factura del hero y se reestampa como **SIN SORPRESAS** sobre el plan de firma. El asterisco de ocho puntas es la marca gráfica que acompaña viñetas, sellos, CTA y el cierre del footer.
+Estilo **app / SaaS moderna, cercana y luminosa**, pensada para comerciantes, transportistas y pymes de Ecuador. Se eliminó por completo el lenguaje editorial anterior (numeración «01 /», «N.º», serif, sellos, papel crema, grano y filetes decorativos).
 
-Detalles de oficio: grano WebP sutil sobre toda la página, retícula técnica en tinta y en papel, tipografía «monumental» en la banda de dispositivos y en el footer, filas tipo libro contable con hover que invierte a tinta, cifras y etiquetas pequeñas como sistema, marquesinas en CSS puro (hero y dispositivos), sin sombras difusas, sin glassmorphism, sin degradados y sin ilustraciones de stock.
+- **Concepto:** una app financiera amable que se entiende en el primer scroll. Mockup de celular con la pantalla *Emitir factura*, tarjetas redondeadas (16–32 px), sombras suaves, botones tipo píldora, iconos de color en burbujas y una retícula bento asimétrica.
+- **Ritmo de fondos:** blanco (`#FFFFFF`) → verde muy claro (`#E9F6EF` / `#F6FAF7`) → verde oscuro (`#0B3D2E`) → blanco → verde muy claro → panel verde oscuro, con footer a juego.
+- **Paleta de marca:** verde principal `#0E8F5A`, verde oscuro `#0B3D2E`, tomate `#F0502D`, fondo `#F6FAF7`, texto `#10231B`. El tomate se reserva para **botones de acción, precios y etiquetas clave** (siempre por debajo del ~10 % de la página): CTA del header, hero, planes, CTA final, botón flotante de WhatsApp, cifras grandes de precio, badge «Lista en menos de 10 minutos» y el punto de la etiqueta de firma. No hay fondos grandes en tomate.
+- **Tipografías:** **Outfit Variable** (títulos redondos, grandes y en negrita) + **Plus Jakarta Sans Variable** (texto, botones y UI). Ambas desde Fontsource, subconjunto latino y licencia SIL OFL; Inter, Fraunces e IBM Plex ya no se usan.
+- **Logo:** recreado en vector a partir de la imagen de marca adjunta (flechas verdes de velocidad, moneda verde oscuro con `$` y wordmark «Only» verde oscuro + «Facturas» tomate). Vive en `src/components/Logo.astro`, `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png` e `icon-512.png`. Si tienes el SVG oficial, sustitúyelos manteniendo los mismos tokens de color.
+
+### Contraste y accesibilidad de la paleta
+
+- Los botones tomate usan **texto blanco de 19 px y peso 700** (texto grande AA: 3.57:1 sobre `#F0502D`; el hover oscurece a `#D94320`). Los rótulos pequeños sobre tomate usan texto verde tinta `#10231B` (4.61:1) o el tomate profundo `#B93A1C` sobre fondos claros.
+- Los textos pequeños verdes sobre blanco usan `verde-oscuro` o `verde-medio` (`#0A6F4A`); el verde principal `#0E8F5A` se reserva para acentos grandes, iconos y fondos con texto blanco grande.
+- El fondo nunca es crema ni gris puro: blanco verdoso `#F6FAF7`, blanco puro solo en tarjetas y verde muy claro en secciones alternas.
 
 ---
 
-## Requisitos
+## Publicación en GitHub Pages
+
+- **URL en vivo:** https://samiel1410.github.io/
+- **Repositorio:** https://github.com/samiel1410/samiel1410.github.io
+
+Cada push a `main` ejecuta [.github/workflows/deploy.yml](.github/workflows/deploy.yml): instala con `npm ci` en Node 24, compila con `SITE_URL=https://samiel1410.github.io`, sube el artefacto con `actions/upload-pages-artifact` y publica con `actions/deploy-pages`. También se puede lanzar a mano desde *Actions → Deploy to GitHub Pages → Run workflow*.
+
+`SITE_URL` es una variable de entorno opcional de build: si no se define, el sitio usa `https://onlyfacturas.com`; si se define, actualiza canonical, Open Graph, sitemap y `robots.txt` sin tocar el código. Al conectar el dominio propio, publica `onlyfacturas.com`, cambia `SITE_URL` en el workflow (o configura un dominio personalizado en Pages) y vuelve a desplegar.
+
+---
+
+## Requisitos e inicio rápido
 
 - **Node.js ≥ 22.23.4** (Astro 7.5.2 lo exige; probado con Node 24.11.1).
 - npm 11+.
-
-## Inicio rápido
 
 ```bash
 npm install
 npm run dev        # http://localhost:4321
 npm run check      # astro check (TypeScript estricto)
-npm run build      # genera dist/
+npm run build      # genera dist/ (por defecto, onlyfacturas.com)
 npm run preview    # sirve dist/
+SITE_URL=https://samiel1410.github.io npm run build   # build para la demo
 ```
 
 ---
 
-## Publicación en GitHub Pages (demo gratuita)
+## Stack instalado
 
-La landing está publicada como sitio de usuario de GitHub Pages:
+| Paquete | Versión | Uso |
+| --- | --- | --- |
+| `astro` | 7.5.2 | Framework estático |
+| `tailwindcss` + `@tailwindcss/vite` | 4.3.5 | Tokens y utilidades CSS |
+| `gsap` | 3.15.1 | ScrollTrigger y línea de tiempo del ticker (SplitText sigue incluido en el paquete, pero ya no se importa) |
+| `lenis` | 1.3.31 | Scroll suave conectado a GSAP |
+| `@fontsource-variable/outfit` | 5.3.1 | Titulares (OFL) |
+| `@fontsource-variable/plus-jakarta-sans` | 5.3.1 | Texto y UI (OFL) |
+| `astro-icon` + `@iconify-json/ph` + `@iconify-json/lucide` | 1.2.0 / 1.2.2 / 1.2.167 | Iconos SVG inline en build (Phosphor fill + Lucide) |
+| `@astrojs/sitemap` | 3.7.8 | `sitemap-index.xml` |
+| `astro-seo` | 1.2.0 | Meta, canonical, Open Graph y Twitter |
+| `astro-compress` | 2.4.4 | Minifica HTML, CSS, JS y SVG (imágenes desactivadas) |
+| `@astrojs/partytown` | 2.1.9 | Aísla terceros; solo se activa si hay IDs de analítica |
+| `@astrojs/check` + `typescript` | 0.9.12 / 6.0.3 | Diagnóstico de tipos |
 
-- **URL:** https://samiel1410.github.io/
-- **Repositorio:** https://github.com/samiel1410/samiel1410.github.io
+**Sin React**, sin islas de frameworks y sin librerías de animación extra. Se verificó la compatibilidad con Astro 7.5.2 en la documentación oficial de cada integración; Fontsource son paquetes de fuentes estáticas sin dependencia de Astro.
 
-Cada `push` a `main` ejecuta `.github/workflows/deploy.yml`: instala con `npm ci` en Node 24, construye con `SITE_URL=https://samiel1410.github.io`, sube el artefacto con `actions/upload-pages-artifact` y despliega con `actions/deploy-pages` (permisos `pages: write` e `id-token: write`). También se puede lanzar a mano desde Actions → *Deploy to GitHub Pages* → *Run workflow*.
+### Analítica opcional con Partytown
 
-`SITE_URL` es una variable de entorno opcional de build: si no se define, el sitio usa `https://onlyfacturas.com`; si se define, actualiza canonical, Open Graph, sitemap y `robots.txt` sin tocar el código. Para actualizar la demo: edita, haz commit y push a `main`. Para pasar al dominio propio: publica `onlyfacturas.com`, cambia `SITE_URL` en el workflow (o configura un dominio personalizado en GitHub Pages) y vuelve a desplegar.
-
----
-
-## Stack instalado y por qué
-
-Verifiqué la compatibilidad con Astro 7.5.2 en la documentación oficial de cada paquete antes de instalarlo. Resumen:
-
-| Paquete | Versión | Uso | Notas de compatibilidad |
-| --- | --- | --- | --- |
-| `astro` | 7.5.2 | Framework estático | Node ≥ 22.23.4 |
-| `tailwindcss` + `@tailwindcss/vite` | 4.3.5 | Utilidades y tokens CSS | Integración Vite oficial de Astro |
-| `gsap` | 3.15.1 | Animación | Incluye `ScrollTrigger` y `SplitText` gratuitos en el paquete |
-| `lenis` | 1.3.31 | Scroll suave | Integración documentada con GSAP ticker |
-| `@fontsource-variable/fraunces` | 5.3.2 | Display | Fuente variable OFL, subconjunto latino |
-| `@fontsource-variable/ibm-plex-sans` | 5.3.1 | Texto | Fuente variable OFL, subconjunto latino |
-| `astro-icon` + `@iconify-json/ph` + `@iconify-json/lucide` | 1.2.0 / 1.2.2 / 1.2.167 | Iconos SVG inline en build | astro-icon 1.2 compila contra Astro 7 |
-| `@astrojs/sitemap` | 3.7.8 | `sitemap-index.xml` | Integración oficial |
-| `astro-seo` | 1.2.0 | Meta, Open Graph, Twitter | Compatible con Astro 7 |
-| `astro-compress` | 2.4.4 | Minifica HTML, CSS, JS y SVG | Imágenes desactivadas: Astro ya las optimiza |
-| `@astrojs/partytown` | 2.1.9 | Aísla scripts de terceros | Integración oficial; aquí es condicional (ver abajo) |
-| `@astrojs/check` + `typescript` | 0.9.12 / 6.0.3 | Diagnóstico de tipos | Desarrollo |
-
-**No se instaló React** ni islas de Magic UI o Aceternity: todo el diseño y el movimiento se resuelven con Astro, CSS y GSAP, sin hidratación de framework.
-
-### Partytown y analítica opcional
-
-Partytown solo se agrega a las integraciones si existe `PUBLIC_GA_ID` o `PUBLIC_META_PIXEL_ID` en el entorno **al ejecutar el build**. Sin IDs no se inyecta el snippet ni el iframe sandbox de Partytown (~49 KB), y la página queda en cero scripts de terceros.
+Partytown solo se añade a las integraciones si existe `PUBLIC_GA_ID` o `PUBLIC_META_PIXEL_ID` al ejecutar el build. Sin IDs no se inyecta su sandbox (~49 KB) ni ningún script de terceros.
 
 ```bash
-cp .env.example .env.local
-# completa PUBLIC_GA_ID=G-XXXXXXXXXX y/o PUBLIC_META_PIXEL_ID=123456789012345
+cp .env.example .env.local   # completa PUBLIC_GA_ID y/o PUBLIC_META_PIXEL_ID
 npm run build && npm run preview
 ```
 
-Con algún ID definido, `Layout.astro` emite los scripts con `type="text/partytown"` y `astro.config.mjs` activa la integración con `forward: ["dataLayer.push", "fbq"]`. El contenedor de GTM/gtag/Pixel se carga tal como lo genera Astro; no hay scripts de terceros activos por defecto.
+Con IDs definidos, `Layout.astro` emite los scripts con `type="text/partytown"` y `astro.config.mjs` activa la integración reenviando `dataLayer.push` y `fbq`.
 
 ---
 
@@ -87,169 +87,131 @@ Con algún ID definido, `Layout.astro` emite los scripts con `type="text/partyto
 
 ```text
 public/
-  favicon.svg · favicon.ico · apple-touch-icon.png   Marca (cuadrado bermellón + asterisco tinta)
-  grain.webp                                        Textura de grano tileable 96×96
-  og-image.jpg                                      Open Graph 1200×630 (Fraunces + IBM Plex)
-  site.webmanifest
+  favicon.svg · favicon.ico · apple-touch-icon.png · icon-192.png · icon-512.png
+  site.webmanifest · og-image.jpg (1200×630, ~100 KB)
 src/
   components/
-    Header.astro          Topbar tinta, nav numerada, CTA, menú móvil a pantalla completa
-    Hero.astro            Titular SplitText, factura HTML/CSS, sello CERO PAPELEO, ledger y marquee
-    Beneficios.astro      Lista contable de 6 filas, ficha técnica, marquee de dispositivos, bloque «para quién»
-    PruebaSocial.astro    Cita editorial, contadores 707/60, comunidad
-    Oferta.astro          Plan mensual + firma electrónica con tabla de vigencias, extras y medios de pago
-    FAQ.astro             8 preguntas en acordeón nativo + JSON-LD FAQPage
-    CTA.astro             Cierre bermellón con SplitText y asterisco que gira con el scroll
-    Footer.astro          Contacto real, wordmark gigante y nota legal
-    Logo.astro · Mark.astro · Stamp.astro · WhatsAppButton.astro
+    Header.astro          Barra blanca sticky, logo, nav y CTA tomate; menú móvil en hoja redondeada
+    Hero.astro            Titular Outfit, CTA, mockup de celular HTML/CSS con pantalla «Emitir factura»,
+                          tarjetas flotantes, marquee de beneficios y 4 tarjetas de datos
+    Beneficios.astro      Bento de 6 tarjetas (una oscura), ficha técnica verde oscuro y bloque «Para quién es»
+    PruebaSocial.astro    Sección verde oscuro: cita en tarjeta blanca, contadores 707/60 y colectivos
+    Oferta.astro          Plan mensual y firma electrónica en tarjetas redondeadas; vigencias clicables; extras
+    FAQ.astro             Acordeón nativo en tarjetas blancas + JSON-LD FAQPage
+    CTA.astro             Panel verde oscuro redondeado, botones tomate/blanco y vista de chat decorativa
+    Footer.astro          Contacto, enlaces, oficina y redes sobre verde oscuro
+    Logo.astro · WhatsAppButton.astro
   data/site.ts            ÚNICA fuente de textos, precios, contacto y SEO
   layouts/Layout.astro    <head>, SEO, JSON-LD, fuentes, animaciones y Lenis
   pages/index.astro       Composición de la landing
   pages/robots.txt.ts     robots.txt con sitemap
-  styles/global.css       Tokens de color/tipografía, fuentes, componentes y estados de movimiento
-astro.config.mjs          site, integraciones y Partytown condicional
+  styles/global.css       Tokens, fuentes, componentes (.btn-*, .lift), FAQ, marquee y movimiento
+astro.config.mjs          site + SITE_URL, integraciones y Partytown condicional
 ```
+
+Eliminados del proyecto: `Mark.astro`, `Stamp.astro`, `src/icons/marca.svg`, textura de grano y tipografías serif/Inter.
 
 ---
 
 ## Cómo personalizar
 
-### 1. Colores
+### 1. Colores, sombras y marca
 
-Todos los colores viven en `@theme` dentro de `src/styles/global.css`:
+Todo vive en `@theme` de `src/styles/global.css`:
 
 ```css
 @theme {
-  --font-display: "Fraunces Variable", serif;
-  --font-sans: "IBM Plex Sans Variable", sans-serif;
+  --font-display: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-tinta: #0d2a21;
-  --color-tinta-2: #163b2e;
-  --color-tinta-3: #1f4b3c;
-  --color-tinta-deep: #061711;
+  --color-verde: #0e8f5a;
+  --color-verde-oscuro: #0b3d2e;
+  --color-verde-medio: #0a6f4a;
+  --color-verde-suave: #e9f6ef;
+  --color-menta: #d3efe0;
+  --color-menta-clara: #f0faf5;
 
-  --color-papel: #efe6d3;
-  --color-papel-2: #e3d7c0;
-  --color-papel-3: #f7f1e6;
+  --color-tomate: #f0502d;
+  --color-tomate-hover: #d94320;
+  --color-tomate-suave: #fff0ea;
+  --color-tomate-texto: #b93a1c;
 
-  --color-bermellon: #ff5b2b;
-  --color-bermellon-hover: #ff7047;
-  --color-bermellon-tinta: #b53a18;
+  --color-fondo: #f6faf7;
+  --color-texto: #10231b;
+  --color-texto-suave: #4d6358;
+  --color-borde: #dcebe2;
+  --color-blanco: #ffffff;
+
+  --shadow-soft: …;
+  --shadow-lift: …;
+  --shadow-tomate: …;
+  --shadow-verde: …;
 }
 ```
 
-Cambia el valor hex y se actualizan utilidades (`bg-tinta`, `text-papel`, `text-bermellon`…), el grano, los sellos y el manifiesto. Si cambias la paleta:
-
-- Actualiza también `public/site.webmanifest` (`theme_color`, `background_color`) y el `<meta name="theme-color">` en `Layout.astro`.
-- Regenera `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` y `og-image.jpg` si la marca cambia de color.
-- **Contraste:** el bermellón vivo sobre papel no sirve para texto pequeño; usa `text-bermellon-tinta` sobre papel y mantén texto `text-tinta` sobre bermellón. Las opacidades de texto secundario ya están ajustadas para AA (≥ 4.5:1). Si introduces opacidades nuevas, compruébalas.
+- Las utilidades (`bg-verde`, `text-tomate`, `bg-verde-suave`, `shadow-soft`, `rounded-[2rem]`…) salen de esos tokens. Cambia el hex y se actualiza toda la web.
+- Si cambias la paleta, actualiza también `public/site.webmanifest` (`theme_color`, `background_color`), `<meta name="theme-color">` en `Layout.astro` y vuelve a generar iconos y `og-image.jpg`.
+- **Regla de uso del tomate:** solo acciones, precios y etiquetas clave. Para texto pequeño nuevo, no pongas blanco sobre tomate si baja de 18,66 px en negrita; usa `text-tomate-texto` sobre fondos claros o texto tinta sobre tomate.
+- **Logo:** las flechas de velocidad y la moneda están dibujadas en SVG dentro de `Logo.astro` y del favicon. Los iconos de app se generaron desde ese SVG (`public/icon-512.png` → 192, favicon.ico con 16/32/48). Si cambias el logo, regenera también estos archivos y `og-image.jpg`.
 
 ### 2. Tipografías
 
-Están declaradas en `src/styles/global.css` con `@font-face` (autoalojadas, sin peticiones a Google Fonts) y precargadas en `src/layouts/Layout.astro` con `?url`.
-
-Para cambiar una fuente:
-
-1. Instala el paquete variable de Fontsource, p. ej. `npm i @fontsource-variable/mi-fuente`.
-2. Sustituye los bloques `@font-face` de `global.css` por los archivos de la nueva fuente y actualiza `--font-display` o `--font-sans` en `@theme`.
-3. Actualiza los imports y `<link rel="preload">` de Fraunces/IBM Plex en `Layout.astro`.
-
-La primera tipografía se usa para titulares, precios, sellos y numeración; la segunda para párrafos, botones y etiquetas. No hay fuentes del sistema ni Inter como principales.
+- `src/styles/global.css` declara `@font-face` para Outfit (100–900) y Plus Jakarta Sans (200–800) usando los woff2 latinos de `@fontsource-variable/*`.
+- `src/layouts/Layout.astro` precarga dos archivos (`outfit-latin-wght-normal.woff2` y `plus-jakarta-sans-latin-wght-normal.woff2`, ~60 KB entre ambos).
+- Para cambiar de fuente: instala su paquete Fontsource, sustituye los `@font-face`, actualiza los imports/preloads de `Layout.astro` y los tokens `--font-display` / `--font-sans`.
 
 ### 3. Textos, precios y preguntas
 
-Todo está centralizado en `src/data/site.ts`, tipado con `as const` y consumido por los componentes. No hay textos comerciales escondidos en el HTML de las secciones.
+Todo el contenido editable está en `src/data/site.ts` (`content` y `seo`). Se conservaron los textos comerciales, precios y enlaces de WhatsApp anteriores; solo se quitaron las marcas editoriales (numeración, «N.º», sellos, «Ficha técnica», «Plan 01/02»).
 
 | Bloque | Qué controla |
 | --- | --- |
-| `seo` | `<title>`, descripción, título/descripción/imagen Open Graph y Twitter |
-| `content.topbar`, `content.nav`, `content.header` | Barra superior, navegación numerada y CTA del header |
-| `content.hero` | Titular en tres líneas, descripción, CTA, factura de ejemplo, sello, ledger y marquee |
-| `content.benefits` | Filas contables, ficha técnica lateral, palabras del marquee de dispositivos, bloque «Para quién» |
-| `content.socialProof` | Cita, autora, rol, fecha, cifras (`stats`), nota y colectivos |
-| `content.pricing` | Plan mensual, firma electrónica (`terms` con los 5 períodos), extras, medios de pago y notas |
-| `content.faq` | Preguntas y respuestas; el JSON-LD `FAQPage` se genera automáticamente desde aquí |
-| `content.finalCta` | Cierre: titular, descripción, CTA, teléfono, correo y metadatos |
-| `content.footer` | Tagline, títulos de columnas, planes enlazados, copyright y nota de precios |
+| `seo` | `<title>`, descripción, Open Graph/Twitter, imagen y alt |
+| `content.nav`, `content.header` | Navegación y CTA del header |
+| `content.hero` | Pill «Facturación electrónica · Ecuador», titular en 3 líneas, descripción, CTAs, datos del mockup (`invoice.heading` = «Emitir factura», `invoice.placeholder` = aviso de vista previa, filas, total), 4 datos rápidos (`ledger`) y tira (`ticker`) |
+| `content.benefits` | Bento (`rows`), ficha oscura (`aside`), dispositivos (`devices`) y bloque `audience` (incluye `description`, `footnote`, `cta`) |
+| `content.socialProof` | Pill, cita, autora, rol, fecha, enlace de Facebook, cifras (`stats`), nota y colectivos |
+| `content.pricing` | Plan mensual, firma electrónica (`terms` con 1–5 años), extras, medios de pago y nota legal |
+| `content.faq` | Preguntas y respuestas; el JSON-LD `FAQPage` se genera desde aquí |
+| `content.finalCta` | Panel final: titular, descripción, CTA, teléfono, correo y metadatos |
+| `content.footer` | Tagline, títulos de columnas, planes, copyright y nota |
 
-Los precios del plan mensual y de firma están en `content.pricing.monthly.price` / `priceSuffix` y `content.pricing.signature.price` / `terms`. Si cambias un precio, actualiza también las ofertas de JSON-LD en `Layout.astro` y las menciones del hero/topbar para que no queden desincronizadas.
+Si cambias un precio, actualiza también las ofertas de JSON-LD en `Layout.astro` y las menciones del hero/topbar para que no queden desincronizadas.
 
-### 4. Número de WhatsApp y contacto
-
-Al inicio de `src/data/site.ts`:
+### 4. WhatsApp y contacto
 
 ```ts
 export const WHATSAPP_NUMBER = "593987031109";
 export const WHATSAPP_NUMBER_SECONDARY = "593987779094";
 ```
 
-- Usa **solo dígitos con código de país** (Ecuador = `593`). `WHATSAPP_DISPLAY` y `WHATSAPP_DISPLAY_SECONDARY` se formatean solos para mostrar `098 703 1109`.
-- Todos los enlaces `wa.me`, el botón flotante, el header, los planes, el FAQ y el CTA usan `whatsappUrl()`, así que se actualizan automáticamente.
-- Los mensajes precargados están en `WHATSAPP_MESSAGES` (hero, plan mensual, firma, cooperativas, grupos de 5, negocios, ayuda). Edítalos o añade claves; `whatsappUrl(mensaje, teléfono?)` acepta un número opcional para usar la segunda línea.
-- El teléfono visible y los enlaces `tel:` se construyen desde `business.phones`; el correo, la dirección, Facebook y Google Maps están en el objeto `business`.
+- Solo dígitos con código de país (`593`). Los formatos visibles se derivan solos.
+- El botón flotante, header, hero, planes, FAQ, CTA y mensajes usan `whatsappUrl()` y `WHATSAPP_MESSAGES`; se actualizan automáticamente. `whatsappUrl(mensaje, teléfono?)` admite la segunda línea.
+- Correo, teléfonos visibles, dirección, Facebook, reseñas y Google Maps están en `business`.
 
 ### 5. Dominio y SEO
 
-- `astro.config.mjs`: el dominio por defecto es `https://onlyfacturas.com`; la variable de entorno `SITE_URL` lo sobrescribe en build (así se compila la demo de GitHub Pages). Alimenta canonical, sitemap y `robots.txt`.
-- `src/data/site.ts` → `business.url`, `business.facebook`, `business.mapsUrl` y `seo.ogImage`.
-- `public/og-image.jpg` mide 1200×630 y `Layout.astro` declara ese tamaño. Si cambias el titular o la paleta, regenera la imagen con la misma dirección visual.
-- El `<head>` incluye `<SEO>` (canonical, Open Graph, Twitter Card), favicons, manifest, sitemap, JSON-LD de `SoftwareApplication` + `LocalBusiness` y `FAQPage`.
-- Al publicar, sustituye la URL de ejemplo si el dominio definitivo es otro y vuelve a ejecutar `npm run build`.
+- `astro.config.mjs`: `SITE_URL` (entorno) o por defecto `https://onlyfacturas.com`; alimenta `site`, canonical, sitemap y `robots.txt`.
+- `src/data/site.ts`: `business.url`, `business.facebook`, `business.mapsUrl`, `seo.ogImage`.
+- `public/og-image.jpg` mide 1200×630 y `Layout.astro` declara ese tamaño. Regenéralo si cambian titular, paleta o mockup.
+- `<head>` incluye `<SEO>`, favicons, manifest, sitemap, JSON-LD `SoftwareApplication` + `LocalBusiness` y `FAQPage`.
 
-### 6. Imágenes y el placeholder del hero
+### 6. Mockup de celular e imágenes
 
-No hay fotos de stock ni ilustraciones genéricas. La factura del hero está construida en HTML/CSS con datos de ejemplo y lleva una etiqueta naranja visible: **`PLACEHOLDER · REEMPLAZAR POR CAPTURA REAL`** (`content.hero.invoice.placeholder`). Sustitúyela por una captura real del producto cuando esté disponible.
+El hero usa un **mockup HTML/CSS** (sin imagen raster): pantalla «Emitir factura» con cliente, detalle, total y botón, más dos tarjetas flotantes. Está marcado como **vista previa** con el texto `Vista previa · se reemplazará por captura real` (`content.hero.invoice.placeholder`). Cuando tengas una captura real y anonimizada:
 
-Si lo haces con `astro:assets`:
+1. Añádela a `src/assets/` (nunca una ilustración de stock).
+2. Sustituye el bloque `[data-phone]` de `Hero.astro` por `<Picture>` de `astro:assets` con `formats={["avif", "webp"]}`, `widths`, `sizes`, `width`/`height` explícitos, `alt` descriptivo y `loading="eager"` + `fetchpriority="high"` por estar sobre el pliegue.
+3. Mantén `loading="lazy"` y dimensiones en cualquier imagen nueva bajo el pliegue.
 
-```astro
----
-import { Picture } from "astro:assets";
-import capturaReal from "../assets/factura-onlyfacturas.webp"; // imagen real, no stock
----
-<Picture
-  src={capturaReal}
-  formats={["avif", "webp"]}
-  widths={[480, 720, 1080]}
-  sizes="(min-width: 1280px) 30vw, (min-width: 640px) 26rem, 90vw"
-  alt="Factura electrónica emitida desde OnlyFacturas"
-  loading="eager"
-  fetchpriority="high"
-  width={1080}
-  height={1440}
-/>
-```
+### 7. Menú, animaciones y botón flotante
 
-Mantén `loading="lazy"` y dimensiones explícitas en cualquier imagen que añadas debajo del pliegue. La única imagen raster decorativa propia es `public/grain.webp` (textura tileable). Los iconos son SVG inline generados por `astro-icon` (sin peticiones extra).
-
-No uses una captura real con datos fiscales auténticos: anonimiza RUC, razón social e importes.
-
-### 7. Sello y marca
-
-- El asterisco vive en `src/components/Mark.astro` y `src/icons/marca.svg`.
-- El sello circular es `src/components/Stamp.astro`: recibe `top`, `main`, `ring` y `stamp`; en el hero se alimenta de `content.hero.stamp` y en el plan de firma de `content.pricing.signature.stamp`. Sus textos también se editan en `site.ts`.
-- `Logo.astro` acepta `tone="ink" | "paper"` para fondos claros u oscuros.
-
----
-
-## Movimiento y rendimiento
-
-- **Un solo reloj:** `Lenis` se instancia con `autoRaf: false`; `lenis.on("scroll", ScrollTrigger.update)` alimenta a ScrollTrigger, `gsap.ticker.add` mueve `lenis.raf` y `gsap.ticker.lagSmoothing(0)` evita saltos.
-- **Carga condicional:** `Layout.astro` solo importa dinámicamente GSAP, ScrollTrigger, SplitText y Lenis si el usuario no pidió movimiento reducido. Si falla la carga, se elimina `.motion` y se limpian estilos inline; el contenido queda visible.
-- **Hero:** SplitText parte el titular en líneas y palabras; cada palabra sube desde su línea enmascarada. La factura se desliza como papel sobre la mesa, el sello cae con `back.out` y la hoja acusa un pequeño golpe. `heroPlayed` evita repetir la entrada en cada resize.
-- **Revelados al scroll:** `ScrollTrigger.batch` sobre `[data-wipe]`; cada grupo se imprime de izquierda a derecha con duración `slow` (1.3 s), normal (0.95 s) o `fast` (0.65 s) y retardos escalonados. Al completarse se añade `.is-revealed` y se limpia el `clip-path` para no recortar sombras duras.
-- **Sección clave — planes:** timeline con `ScrollTrigger` (`once`): el plan mensual se imprime de izquierda a derecha, la firma cae de arriba abajo, las vigencias aparecen escalonadas y el sello **SIN SORPRESAS** se estampa al final con un pequeño golpe en la tarjeta.
-- **Cifras:** 707 y 60 cuentan desde cero al entrar en pantalla; el HTML ya contiene el valor final y `aria-label` para lectores de pantalla.
-- **CTA final:** SplitText enmascarado al hacer scroll y asterisco gigante que gira con `scrub`. El botón flotante de WhatsApp muestra «¿Facturamos?» al hover/focus y se oculta cuando el menú móvil está abierto; el overlay usa `data-lenis-prevent` para hacer scroll nativo dentro del menú.
-- **Movimiento reducido:** con `prefers-reduced-motion: reduce` no se añade `.motion`, no se descargan chunks de animación, las marquesinas quedan estáticas y el contenido es visible de inmediato.
-- **Sin JavaScript:** todo el contenido es HTML estático; el FAQ usa `<details>` nativos y el primer elemento está abierto.
-
-### Presupuesto de carga
-
-- Sin React, sin fuentes externas, sin imágenes de stock, sin librería de iconos en runtime.
-- Fuentes: tres archivos woff2 latinos (Fraunces normal ≈ 66 KB, Fraunces itálica ≈ 80 KB, IBM Plex Sans ≈ 45 KB), precargados por ser críticos para el hero.
-- JS de animación (solo sin reduced-motion): entry ≈ 3 KB + GSAP/ScrollTrigger/SplitText/Lenis ≈ 60 KB comprimidos en total; sin IDs de analítica no hay terceros ni Partytown.
-- Textura de grano: `public/grain.webp` (≈ 8 KB); Open Graph: `public/og-image.jpg` (1200×630, ≈ 250 KB), fuera del render de la página.
+- **Hero:** entrada en CSS puro (`.hero-in`, `.hero-phone-in`, `.hero-float-in`): arranca en el primer pintado, sin esperar JavaScript; `prefers-reduced-motion` la desactiva.
+- **Scroll:** `[data-reveal]` (47 elementos) queda oculto solo si JS añadió `.motion`; `ScrollTrigger.batch` los revela con `power3.out` y retardos escalonados (`--reveal-delay`), añade `.is-revealed` y limpia estilos inline. Si GSAP falla, se retira `.motion` y todo queda visible.
+- **Microinteracciones:** `.lift` eleva tarjetas 6 px con sombra más profunda al hover; botones con icono que se desplaza; FAQ con `interpolate-size` y círculo `+` que rota a × y cambia a verde sólido; contadores 707/60 animados al entrar.
+- **Flotación:** GSAP mueve suavemente `[data-phone]` y `[data-float]` (±6/7 px); el botón de WhatsApp es un círculo tomate de 48 px con tooltip «¿Facturamos?» al hover/focus. En móvil (<768 px) se esconde durante el primer tramo del hero para no tapar el CTA y aparece a partir de 420 px de scroll; con el menú abierto se oculta mediante `body:has(#mobile-menu[open])`.
+- **Lenis:** `autoRaf: false`, `lenis.on("scroll", ScrollTrigger.update)`, `gsap.ticker.add(time => lenis.raf(time * 1000))`, `gsap.ticker.lagSmoothing(0)`. Enlaces internos con `lenis.scrollTo(target, { duration: 1.05 })`; el overlay móvil lleva `data-lenis-prevent` para hacer scroll nativo dentro del menú.
+- **Movimiento reducido:** no se añade `.motion`, no se descargan chunks de GSAP/Lenis, las marquesinas quedan estáticas y el botón flotante permanece visible. **Sin JavaScript** todo el contenido y el FAQ funcionan igual.
 
 ---
 
@@ -257,32 +219,32 @@ No uses una captura real con datos fiscales auténticos: anonimiza RUC, razón s
 
 Capturados el **17 de diciembre de 2026** desde la página pública de Facebook [facebook.com/onlyfacturas](https://www.facebook.com/onlyfacturas) y sus publicaciones/flyers:
 
-- **Página:** «OnlyFacturas - Facturación Electrónica | Pelileo», categoría Empresa de software. **707 seguidores**; la publicación más reciente al momento de la captura registraba **60 veces compartida**.
+- **Página:** «OnlyFacturas - Facturación Electrónica | Pelileo», categoría Empresa de software. **707 seguidores**; la publicación más reciente registraba **60 veces compartida**.
 - **Qué emite:** facturas, notas de crédito, retenciones, liquidaciones de compras y guías de remisión.
-- **Dispositivos:** Android, iOS, Windows y web; reportes de ventas e inventario; sin instalación; documentos en la nube.
-- **Precios publicados (referencia, + IVA):** plan mensual de facturación electrónica desde **$6,99 + IVA/mes**; firma electrónica certificada desde **$21,00 + IVA** por 1 año, con vigencias de 2 a 5 años a **$32,00 / $45,00 / $58,50 / $68,00 + IVA**. Firma lista en **menos de 10 minutos**; descuentos para cooperativas de transporte y grupos de 5 firmas; tarjetas Alia, American Express, Diners Club, Discover, Visa y Mastercard.
-- **Atención:** WhatsApp/teléfonos **098 703 1109** (`593987031109`) y **098 777 9094** (`593987779094`); correo **info@onlyfacturas.com**; dirección **Galo Plaza y Juan Melo, diagonal a la Cooperativa de Transporte El Dorado, Pelileo, Tungurahua, 180701, Ecuador**.
-- **Recomendación pública:** **Cooperativa Transportes Flota Pelileo**, 27 de octubre de 2024. El texto original dice «Una sistema fácil y seguro para usar»; en la web se muestra el extracto «Fácil y seguro para usar.» entre comillas. La página no tenía calificación en estrellas al momento de la captura, por eso **no se muestran estrellas ni reseñas inventadas**.
-- **Redes:** solo se enlaza Facebook, que estaba verificado. Los flyers mencionan Instagram y TikTok como «Onlyfacturas», pero no se enlazaron URLs directas sin verificar.
+- **Dispositivos:** Android, iOS, Windows y web; reportes de ventas e inventario; sin instalación; 100 % en la nube.
+- **Precios publicados (referencia, + IVA):** plan mensual desde **$6,99 + IVA/mes**; firma electrónica certificada desde **$21,00 + IVA** por 1 año, con vigencias de 2 a 5 años a **$32,00 / $45,00 / $58,50 / $68,00 + IVA**. Firma lista en **menos de 10 minutos**; descuentos para cooperativas de transporte y grupos de 5 firmas; tarjetas Alia, American Express, Diners Club, Discover, Visa y Mastercard.
+- **Atención:** WhatsApp **098 703 1109** (`593987031109`) y **098 777 9094** (`593987779094`); correo **info@onlyfacturas.com**; dirección **Galo Plaza y Juan Melo, diagonal a la Cooperativa de Transporte El Dorado, Pelileo, Tungurahua, 180701, Ecuador**.
+- **Recomendación pública:** **Cooperativa Transportes Flota Pelileo**, 27 de octubre de 2024. Texto original: «Una sistema fácil y seguro para usar»; en la web se muestra el extracto «Fácil y seguro para usar.». Al momento de la captura no había calificación en estrellas, por eso **no se muestran estrellas ni reseñas inventadas**.
+- **Redes:** solo se enlaza Facebook (verificado). Los flyers mencionan Instagram y TikTok, pero no se enlazaron URLs directas sin verificar.
 
-Notas de vigencia: `onlyfacturas.com` estaba «en construcción» al momento del análisis; este proyecto es la landing propuesta. Precios, seguidores y número de compartidos pueden cambiar: son datos de referencia y los precios deben confirmarse por WhatsApp antes de pagar. El sello «CERO PAPELEO · optimiza tu tiempo» es una licencia creativa de diseño; «Optimiza tu tiempo» sí aparece en la identidad pública de OnlyFacturas.
+`onlyfacturas.com` estaba «en construcción» al momento del análisis; este proyecto es la landing propuesta. Precios, seguidores y compartidos pueden cambiar: confirma condiciones por WhatsApp antes de pagar.
 
 ---
 
-## Verificación realizada
+## Verificación
 
-- `npm run check`: **0 errores, 0 avisos, 0 sugerencias** (TypeScript estricto).
-- `npm run build`: compila y genera `dist/` con HTML comprimido, CSS/JS minificados, sitemap, `robots.txt`, JSON-LD y AVIF/WebP cuando se usen imágenes de `astro:assets`.
-- **Lighthouse móvil (build de producción, servido con `npm run preview`):** Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**; FCP ≈ 0.9 s, LCP ≈ 0.9 s, TBT ≈ 30 ms, CLS 0; peso total ≈ 290 KiB.
-- **Despliegue en vivo:** workflow *Deploy to GitHub Pages* completado con éxito; verificación con Playwright sobre https://samiel1410.github.io/ en escritorio (1440 px) y móvil (390 px): HTTP 200, fuentes cargadas, SplitText en 8 palabras, 17/17 revelados, planes sin recorte, contadores finales 707/60, canonical y `og:image` apuntando al dominio de Pages, sin errores de consola ni peticiones fallidas.
-- **Playwright (local):** sin errores de consola; sin overflow horizontal entre 320 y 1440 px; anclas internas aterrizan a ≈ 104 px (debajo del header sticky); menú móvil cierra al navegar y con Escape, hace scroll interno a 320×568 con el botón flotante oculto; FAQ exclusivo por `name="faq"`; contraste de texto revisado; `prefers-reduced-motion` sin chunks de GSAP/Lenis (0 peticiones); sin JavaScript todo el contenido y el FAQ siguen visibles.
+- `npm run check`: **0 errores, 0 avisos, 0 sugerencias**.
+- `npm run build`: compila y genera `dist/` con HTML/CSS/JS minificados, sitemap, robots, manifest, JSON-LD e iconos.
+- **Lighthouse móvil (build de producción local):** Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**; FCP ≈ 0.9 s, LCP ≈ 0.9 s, TBT ≈ 10 ms, CLS 0; peso ≈ 153 KiB.
+- **Playwright:** sin errores de consola; sin overflow horizontal entre 320 y 1920 px (14 anchos); H1 siempre en 3 líneas; ancla a `#planes` aterriza a 92 px con header de 76 px; FAQ exclusivo por `name="faq"`; hover `.lift` con desplazamiento −6 px; contadores en 707/60; menú móvil a 320×568 con scroll interno, cierre con Escape y botón flotante oculto mientras está abierto.
+- **Movimiento reducido:** 0 peticiones a GSAP/Lenis, 47/47 `data-reveal` visibles, H1 sin animación, marquesina estática, FAQ abierto y contadores finales. **Sin JS:** contenido, H1, FAQ y contadores visibles.
+- **En vivo:** la verificación del despliegue se repite tras cada push a `main` (workflow *Deploy to GitHub Pages*).
 
 Los resultados de Lighthouse son de laboratorio en local; conviene repetirlos con el dominio y el hosting definitivos.
 
 ## Pendientes recomendados antes de publicar
 
-1. Reemplazar la factura HTML marcada como **PLACEHOLDER** por una captura real y anonimizada del producto.
+1. Reemplazar el mockup de celular marcado como **vista previa** por una captura real y anonimizada del producto.
 2. Confirmar por WhatsApp precios, alcance de planes y descuentos vigentes; actualizar `site.ts`, JSON-LD y README si cambian.
-3. Definir dominio/URL canónica final y regenerar `sitemap`/`robots.txt`.
-4. Añadir páginas legales (privacidad, términos) si se capturan datos o se instalan Meta Pixel/GA4; enlazarlas desde el footer.
-5. Si se activa analítica, probar el build con `.env.local` y verificar en Network que los scripts de terceros se ejecutan vía Partytown.
+3. Sustituir el logo vectorizado desde la imagen adjunta por el SVG oficial si está disponible, y regenerar iconos/OG.
+4. Configurar el dominio `onlyfacturas.com` (cambiar `SITE_URL` del workflow o dominio personalizado en Pages) y añadir páginas legales si se capturan datos o se activa analítica.

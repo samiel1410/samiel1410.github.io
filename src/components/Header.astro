@@ -11,114 +11,95 @@ import {
 const heroWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.hero);
 ---
 
-<header class="sticky top-0 z-50 bg-papel text-tinta">
-  <div class="bg-tinta text-papel">
-    <div class="container-site flex h-8 items-center justify-between gap-4">
-      <span class="micro truncate text-papel/85 max-[359px]:hidden">
-        <span class="sm:hidden">OnlyFacturas</span>
-        <span class="hidden sm:inline">{content.topbar.left}</span>
-      </span>
-      <span class="micro hidden text-papel/65 md:block"
-        >{content.topbar.center}</span
-      >
-      <span class="micro shrink-0 text-bermellon max-[359px]:ml-auto"
-        >{content.topbar.right}</span
-      >
-    </div>
-  </div>
-
-  <div class="border-b border-tinta/25 bg-papel">
-    <div
-      class="container-site flex h-16 items-center justify-between gap-5 max-[359px]:gap-2 lg:h-[4.5rem]"
-    >
+<header class="sticky top-0 z-50 bg-white shadow-[0_8px_28px_-22px_rgba(11,61,46,0.45)]">
+  <div class="container-site">
+    <div class="flex h-[4.75rem] items-center justify-between gap-3 sm:gap-5">
       <Logo />
 
       <nav
         aria-label="Navegación principal"
-        class="hidden items-center gap-7 lg:flex xl:gap-9"
+        class="hidden items-center gap-1 lg:flex xl:gap-2"
       >
         {
           content.nav.map((item) => (
             <a
               href={item.href}
-              class="group inline-flex items-baseline gap-1.5 text-[0.82rem] font-medium text-tinta/80 transition-colors duration-200 hover:text-tinta"
+              class="rounded-full px-4 py-2 text-[0.95rem] font-semibold text-texto-suave transition-colors duration-200 hover:bg-verde-suave hover:text-verde-oscuro"
             >
-              <span class="micro text-[0.58rem] text-bermellon-tinta">
-                {item.index}
-              </span>
-              <span class="border-b border-transparent pb-0.5 transition-colors duration-200 group-hover:border-tinta">
-                {item.label}
-              </span>
+              {item.label}
             </a>
           ))
         }
       </nav>
 
-      <div class="flex items-center gap-2.5 max-[359px]:gap-1">
+      <div class="flex items-center gap-2 sm:gap-3">
         <a
           href={heroWhatsApp}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-stamp btn-stamp--sm hidden sm:inline-flex"
+          class="btn-tomate btn-tomate--sm hidden md:inline-flex"
         >
+          <Icon name="ph:whatsapp-logo-fill" size={20} aria-hidden="true" />
           {content.header.cta}
-          <Icon name="lucide:arrow-up-right" size={15} aria-hidden="true" />
         </a>
 
         <details id="mobile-menu" class="lg:hidden">
           <summary
-            class="micro flex h-11 cursor-pointer items-center gap-2 border border-tinta/40 px-3 text-tinta transition-colors duration-200 hover:bg-tinta hover:text-papel max-[359px]:gap-1.5 max-[359px]:px-2.5"
+            class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-full bg-verde-suave px-3.5 text-[0.92rem] font-bold text-verde-oscuro transition-colors duration-200 hover:bg-menta sm:px-4"
             aria-label={content.header.menuLabel}
           >
-            <span class="menu-icon-open">Menú</span>
+            <span class="menu-icon-open hidden sm:inline">Menú</span>
             <Icon
               name="lucide:menu"
-              size={18}
+              size={21}
               class="menu-icon-open"
               aria-hidden="true"
             />
-            <span class="menu-icon-close">Cerrar</span>
+            <span class="menu-icon-close hidden sm:inline">Cerrar</span>
             <Icon
               name="lucide:x"
-              size={18}
+              size={21}
               class="menu-icon-close"
               aria-hidden="true"
             />
           </summary>
 
           <div
-            class="absolute inset-x-0 top-full z-40 h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain bg-tinta text-papel"
+            class="fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto overscroll-contain bg-fondo px-4 pb-8 pt-3 sm:px-6 sm:pt-4 lg:hidden"
             data-lenis-prevent
           >
-            <div class="container-site flex min-h-full flex-col py-8">
-              <p class="micro text-bermellon">Navegación</p>
-              <nav
-                aria-label="Navegación móvil"
-                class="mt-5 flex flex-col"
+            <div
+              class="mx-auto flex min-h-full max-w-md flex-col rounded-[2rem] bg-white p-5 shadow-lift sm:p-7"
+            >
+              <p
+                class="inline-flex w-fit items-center gap-2 rounded-full bg-verde-suave px-3.5 py-1.5 text-[0.78rem] font-bold text-verde-oscuro"
               >
+                <span class="h-2 w-2 rounded-full bg-verde"></span>
+                Navegación
+              </p>
+
+              <nav aria-label="Navegación móvil" class="mt-5 flex flex-col gap-2.5">
                 {
                   content.nav.map((item) => (
                     <a
                       href={item.href}
-                      class="group flex items-baseline gap-4 border-b border-papel/15 py-4 font-display text-[2.5rem] font-semibold leading-none tracking-[-0.035em] text-papel transition-colors duration-200 hover:text-bermellon"
+                      class="flex items-center justify-between rounded-2xl bg-fondo px-5 py-4 font-display text-[1.55rem] font-bold leading-none tracking-[-0.03em] text-verde-oscuro transition-colors duration-200 hover:bg-verde-suave"
                     >
-                      <span class="micro text-[0.65rem] text-bermellon">
-                        {item.index}
+                      {item.label}
+                      <span class="grid h-9 w-9 place-items-center rounded-full bg-white text-verde shadow-[0_6px_16px_-10px_rgba(11,61,46,0.4)]">
+                        <Icon
+                          name="lucide:arrow-up-right"
+                          size={18}
+                          aria-hidden="true"
+                        />
                       </span>
-                      <span>{item.label}</span>
-                      <Icon
-                        name="lucide:arrow-up-right"
-                        size={22}
-                        class="ml-auto self-center opacity-50 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
-                        aria-hidden="true"
-                      />
                     </a>
                   ))
                 }
               </nav>
 
-              <div class="mt-auto pt-10">
-                <p class="max-w-sm text-sm leading-relaxed text-papel/70">
+              <div class="mt-auto pt-8">
+                <p class="text-[0.95rem] leading-relaxed text-texto-suave">
                   ¿Preguntas? Escríbenos y te responde una persona de
                   OnlyFacturas.
                 </p>
@@ -126,25 +107,39 @@ const heroWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.hero);
                   href={heroWhatsApp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn-stamp btn-stamp--lift-paper mt-5 w-full"
+                  class="btn-tomate mt-5 w-full"
                 >
                   <Icon
-                    name="ph:whatsapp-logo"
-                    size={18}
+                    name="ph:whatsapp-logo-fill"
+                    size={21}
                     aria-hidden="true"
                   />
                   Pedir informes por WhatsApp
                 </a>
                 <div
-                  class="micro mt-5 flex flex-wrap items-center justify-between gap-3 text-papel/65"
+                  class="mt-5 flex flex-wrap items-center justify-between gap-3 text-[0.86rem] font-semibold text-texto-suave"
                 >
                   <a
                     href={`tel:${business.phones[0].tel}`}
-                    class="transition-colors duration-200 hover:text-bermellon"
+                    class="inline-flex items-center gap-2 transition-colors hover:text-verde-oscuro"
                   >
+                    <Icon
+                      name="lucide:phone"
+                      size={16}
+                      class="text-verde"
+                      aria-hidden="true"
+                    />
                     {business.phones[0].label}
                   </a>
-                  <span>Pelileo, Tungurahua</span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <Icon
+                      name="lucide:map-pin"
+                      size={15}
+                      class="text-tomate"
+                      aria-hidden="true"
+                    />
+                    Pelileo, Tungurahua
+                  </span>
                 </div>
               </div>
             </div>
