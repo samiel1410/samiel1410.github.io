@@ -32,9 +32,19 @@ export function whatsappUrl(
 export const WHATSAPP_MESSAGES = {
   hero: "Hola, necesito información del Sistema de Facturación Electrónica OnlyFacturas.",
   monthlyPlan:
-    "Hola, me interesa el plan mensual de Facturación Electrónica desde $6,99 + IVA. ¿Me ayudan con información?",
+    "Hola, me interesa el Plan Ilimitado de Facturación Electrónica desde $6,99 + IVA. ¿Me ayudan con información?",
+  planUno:
+    "Hola, me interesa el Plan Uno de Facturación Electrónica. ¿Me ayudan con información?",
+  planDos:
+    "Hola, me interesa el Plan Dos de Facturación Electrónica. ¿Me ayudan con información?",
+  planTres:
+    "Hola, me interesa el Plan Tres de Facturación Electrónica. ¿Me ayudan con información?",
   signaturePlan:
     "Hola, me interesa la Firma Electrónica Certificada. ¿Me ayudan con información?",
+  signatureNatural:
+    "Hola, me interesa la Firma Electrónica Certificada para persona natural. ¿Me ayudan con información?",
+  signatureJuridica:
+    "Hola, me interesa la Firma Electrónica Certificada para persona jurídica / representante legal de empresa. ¿Me ayudan con información?",
   transport:
     "Hola, represento a una cooperativa de transporte y quiero información sobre los descuentos especiales de OnlyFacturas.",
   group:
@@ -64,6 +74,25 @@ export const business = {
     { label: WHATSAPP_DISPLAY, tel: `+${WHATSAPP_NUMBER}` },
     { label: WHATSAPP_DISPLAY_SECONDARY, tel: `+${WHATSAPP_NUMBER_SECONDARY}` },
   ],
+  // Facebook verificado. Instagram y TikTok aparecen en los flyers oficiales
+  // como «Onlyfacturas»; confirma las URLs definitivas si cambian.
+  socials: [
+    {
+      id: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/onlyfacturas",
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      href: "https://www.instagram.com/onlyfacturas/",
+    },
+    {
+      id: "tiktok",
+      label: "TikTok",
+      href: "https://www.tiktok.com/@onlyfacturas",
+    },
+  ],
   facebook: "https://www.facebook.com/onlyfacturas",
   facebookReviews: "https://www.facebook.com/onlyfacturas/reviews",
   mapsUrl:
@@ -73,7 +102,7 @@ export const business = {
 export const seo = {
   title: "OnlyFacturas | Factura desde el celular, sin instalar nada",
   description:
-    "Emite facturas, notas de crédito, retenciones, liquidaciones de compras y guías de remisión desde cualquier dispositivo. Desde $6,99 + IVA/mes. Escríbenos por WhatsApp.",
+    "Emite facturas, notas de crédito, retenciones, liquidaciones de compras y guías de remisión desde cualquier dispositivo. Planes desde $6,99 + IVA/mes. Escríbenos por WhatsApp.",
   ogTitle: "OnlyFacturas | La factura que no te roba la mañana",
   ogDescription:
     "Facturación electrónica fácil y 100% en la nube desde $6,99 + IVA/mes. Firma electrónica en menos de 10 minutos.",
@@ -83,14 +112,61 @@ export const seo = {
 } as const;
 
 export const content = {
+  topbar: {
+    location: "Pelileo, Tungurahua · Ecuador",
+    note: "Atención directa por WhatsApp",
+  },
   nav: [
-    { label: "Lo que hace", href: "#beneficios" },
-    { label: "Precios", href: "#planes" },
-    { label: "La prueba", href: "#confianza" },
-    { label: "Dudas", href: "#faq" },
+    { label: "Inicio", href: "#inicio", children: [] },
+    { label: "Quiénes somos", href: "#nosotros", children: [] },
+    {
+      label: "Facturación electrónica",
+      href: "#planes",
+      children: [
+        {
+          label: "Plan Uno",
+          href: "#plan-uno",
+          description: "Para empezar a facturar sin complicaciones.",
+        },
+        {
+          label: "Plan Dos",
+          href: "#plan-dos",
+          description: "Para negocios en crecimiento.",
+        },
+        {
+          label: "Plan Tres",
+          href: "#plan-tres",
+          description: "Para negocios con más movimiento.",
+        },
+        {
+          label: "Plan Ilimitado",
+          href: "#plan-ilimitado",
+          description: "Desde $6,99 + IVA / mes.",
+        },
+      ],
+    },
+    {
+      label: "Firmas electrónicas",
+      href: "#firmas",
+      children: [
+        {
+          label: "Personas naturales",
+          href: "#firma-natural",
+          description: "Trámites personales y facturación.",
+        },
+        {
+          label: "Personas jurídicas",
+          href: "#firma-juridica",
+          description: "Representantes legales de empresas.",
+        },
+      ],
+    },
+    { label: "Comunidad", href: "#comunidad", children: [] },
+    { label: "Contacto", href: "#contacto", children: [] },
   ],
   header: {
-    cta: "Pedir informes",
+    cta: "Ver planes",
+    ctaHref: "#planes",
     menuLabel: "Abrir menú de navegación",
   },
   hero: {
@@ -103,7 +179,7 @@ export const content = {
     description:
       "Emite facturas, notas de crédito, retenciones, liquidaciones de compras y guías de remisión desde el celular, la tablet o la computadora. Sin instalar nada.",
     primaryCta: "Pedir informes por WhatsApp",
-    secondaryCta: "Ver precios",
+    secondaryCta: "Ver planes",
     invoice: {
       placeholder: "Vista previa · se reemplazará por captura real",
       heading: "Emitir factura",
@@ -148,6 +224,25 @@ export const content = {
       "Firma electrónica en menos de 10 min",
       "Cumple con la normativa del SRI",
     ],
+  },
+  about: {
+    index: "Quiénes somos",
+    title: {
+      lead: "Somos de Pelileo y facturamos ",
+      highlight: "para todo el Ecuador.",
+    },
+    paragraphs: [
+      "OnlyFacturas es una empresa de software de Pelileo, Tungurahua. Creamos un sistema de facturación electrónica fácil de usar para que comerciantes, transportistas y pymes emitan sus comprobantes sin complicarse.",
+      "Emites desde el celular, la tablet o la computadora. Tus documentos quedan 100% en la nube, disponibles cuando los necesites, y tu negocio cumple con la normativa del SRI.",
+    ],
+    pills: [
+      "Hecho en Pelileo",
+      "100% en la nube",
+      "Cumple normativa del SRI",
+    ],
+    primaryCta: "Habla con nosotros",
+    secondaryCta: "Conoce los planes",
+    stat: { value: "707", label: "personas siguen a OnlyFacturas en Facebook" },
   },
   benefits: {
     index: "Todo en una sola app",
@@ -211,7 +306,7 @@ export const content = {
           value: "Cumple con la normativa del SRI.",
         },
       ],
-      cta: "Ver precios",
+      cta: "Ver planes",
     },
     devices: {
       label: "Elige tu pantalla",
@@ -245,114 +340,96 @@ export const content = {
       cta: "Cuéntanos qué vendes",
     },
   },
-  socialProof: {
-    index: "En números",
-    kicker: "Recomendación pública · Facebook",
-    quote: "Fácil y seguro para usar.",
-    author: "Cooperativa Transportes Flota Pelileo",
-    role: "Recomendación pública en Facebook",
-    date: "Octubre de 2024",
-    sourceLabel: "Ver recomendación en Facebook",
-    stats: [
-      {
-        value: 707,
-        label: "personas siguen a OnlyFacturas en Facebook",
-      },
-      {
-        value: 60,
-        label: "veces compartida la publicación más reciente",
-      },
-    ],
-    statNote:
-      "Datos públicos de la página de Facebook de OnlyFacturas al 17 de diciembre de 2026.",
-    communityLabel: "Para todo tipo de negocio",
-    community: [
-      "Comercios y tiendas",
-      "Camionetas y cooperativas",
-      "Profesionales independientes",
-      "Representantes legales",
-      "Pymes",
-    ],
-  },
   pricing: {
-    index: "Precios claros",
+    index: "Facturación electrónica",
     title: {
-      lead: "Dos precios. ",
+      lead: "Elige tu plan. ",
       italic: "Cero letra chica.",
     },
     description:
-      "El plan mensual arranca en $6,99 + IVA. La firma electrónica, en $21 + IVA al año. Si algo no queda claro, te lo decimos por WhatsApp antes de que pagues.",
-    monthly: {
-      anchor: "plan-facturacion",
-      label: "Plan mensual",
-      name: "Facturación electrónica ilimitada.",
-      summary:
-        "Para el negocio que factura todos los días y no quiere pelear con el sistema.",
-      pricePrefix: "Desde",
-      price: "$6,99",
-      priceSuffix: "+ IVA / mes",
-      features: [
-        "Facturación electrónica ilimitada",
-        "Facturas, notas de crédito, retenciones, liquidaciones de compras y guías de remisión",
-        "Android, iOS, Windows y web",
-        "Reportes de ventas e inventario",
-        "100% en la nube",
-        "Cumple con la normativa del SRI",
-        "Atención por WhatsApp",
-      ],
-      cta: "Pedir informes por WhatsApp",
-      footnote: "Todas las tarjetas. Sin formularios.",
-    },
-    signature: {
-      anchor: "plan-firma",
-      label: "Firma electrónica",
-      badge: "Lista en menos de 10 minutos",
-      name: "Firma electrónica certificada.",
-      summary:
-        "Para tus trámites y para firmar tus facturas. Persona natural o representante legal de empresa.",
-      pricePrefix: "Desde",
-      price: "$21,00",
-      priceSuffix: "+ IVA / 1 año",
-      termsLabel: "Elige tu vigencia",
-      termsNote: "Precios + IVA",
-      terms: [
-        {
-          years: "1 año",
-          price: "$21,00",
-          message:
-            "Hola, me interesa la Firma Electrónica Certificada por 1 año ($21,00 + IVA). ¿Me ayudan con información?",
-        },
-        {
-          years: "2 años",
-          price: "$32,00",
-          message:
-            "Hola, me interesa la Firma Electrónica Certificada por 2 años ($32,00 + IVA). ¿Me ayudan con información?",
-        },
-        {
-          years: "3 años",
-          price: "$45,00",
-          message:
-            "Hola, me interesa la Firma Electrónica Certificada por 3 años ($45,00 + IVA). ¿Me ayudan con información?",
-        },
-        {
-          years: "4 años",
-          price: "$58,50",
-          message:
-            "Hola, me interesa la Firma Electrónica Certificada por 4 años ($58,50 + IVA). ¿Me ayudan con información?",
-        },
-        {
-          years: "5 años",
-          price: "$68,00",
-          message:
-            "Hola, me interesa la Firma Electrónica Certificada por 5 años ($68,00 + IVA). ¿Me ayudan con información?",
-        },
-      ],
-      termsFootnote:
-        "Aplican para persona natural y representante legal de empresa.",
-      footnote:
-        "¿Son 5 personas o más? Hay descuento especial en firmas electrónicas.",
-      cta: "Solicitar mi firma",
-    },
+      "Facturación electrónica desde $6,99 + IVA al mes. Elige el plan que mejor se acomoda a tu negocio; si tienes dudas, te respondemos por WhatsApp antes de que pagues.",
+    // Los planes Uno, Dos y Tres se cotizan según el volumen de facturación.
+    // El Plan Ilimitado tiene precio público desde $6,99 + IVA / mes.
+    plans: [
+      {
+        id: "plan-uno",
+        name: "Plan Uno",
+        eyebrow: "Para empezar",
+        icon: "ph:rocket-launch-fill",
+        accent: "lima",
+        description:
+          "Para emprendimientos y negocios que quieren dar el primer paso y empezar a facturar electrónicamente.",
+        pricePrefix: "Precio",
+        price: "A medida",
+        priceSuffix: "según tu volumen de facturación",
+        priceNote: "Te lo confirmamos por WhatsApp.",
+        badge: null,
+        cta: "Consultar Plan Uno",
+        message: WHATSAPP_MESSAGES.planUno,
+        featured: false,
+      },
+      {
+        id: "plan-dos",
+        name: "Plan Dos",
+        eyebrow: "Para crecer",
+        icon: "ph:chart-bar-fill",
+        accent: "verde",
+        description:
+          "Para negocios en crecimiento que ya facturan seguido y quieren mantener sus ventas e inventario en orden.",
+        pricePrefix: "Precio",
+        price: "A medida",
+        priceSuffix: "según tu volumen de facturación",
+        priceNote: "Te lo confirmamos por WhatsApp.",
+        badge: null,
+        cta: "Consultar Plan Dos",
+        message: WHATSAPP_MESSAGES.planDos,
+        featured: false,
+      },
+      {
+        id: "plan-tres",
+        name: "Plan Tres",
+        eyebrow: "Para más movimiento",
+        icon: "ph:storefront-fill",
+        accent: "tomate",
+        description:
+          "Para negocios con mayor movimiento diario que necesitan una facturación ágil, ordenada y sin interrupciones.",
+        pricePrefix: "Precio",
+        price: "A medida",
+        priceSuffix: "según tu volumen de facturación",
+        priceNote: "Te lo confirmamos por WhatsApp.",
+        badge: null,
+        cta: "Consultar Plan Tres",
+        message: WHATSAPP_MESSAGES.planTres,
+        featured: false,
+      },
+      {
+        id: "plan-ilimitado",
+        name: "Plan Ilimitado",
+        eyebrow: "El más completo",
+        icon: "ph:lightning-fill",
+        accent: "lima",
+        description:
+          "Para el negocio que factura todos los días y no quiere pelear con el sistema.",
+        pricePrefix: "Desde",
+        price: "$6,99",
+        priceSuffix: "+ IVA / mes",
+        priceNote: "Todas las tarjetas. Sin formularios.",
+        badge: "Facturación ilimitada",
+        cta: "Pedir informes por WhatsApp",
+        message: WHATSAPP_MESSAGES.monthlyPlan,
+        featured: true,
+      },
+    ],
+    includedLabel: "El Plan Ilimitado incluye",
+    included: [
+      "Facturación electrónica ilimitada",
+      "Facturas, notas de crédito, retenciones, liquidaciones de compras y guías de remisión",
+      "Android, iOS, Windows y web",
+      "Reportes de ventas e inventario",
+      "100% en la nube",
+      "Cumple con la normativa del SRI",
+      "Atención por WhatsApp",
+    ],
     extras: [
       {
         title: "¿Cooperativa de transporte?",
@@ -384,6 +461,177 @@ export const content = {
     billingNote:
       "Precios de referencia en USD + IVA, según la información publicada por OnlyFacturas en Facebook. Confirma tarifas, alcance y condiciones vigentes por WhatsApp.",
   },
+  signature: {
+    index: "Firmas electrónicas",
+    title: {
+      lead: "Firmas para personas naturales ",
+      italic: "y personas jurídicas.",
+    },
+    description:
+      "Firma electrónica certificada lista en menos de 10 minutos, para tus trámites y para firmar tus facturas. Elige tu perfil y tu vigencia.",
+    badge: "Lista en menos de 10 minutos",
+    pricePrefix: "Desde",
+    price: "$21,00",
+    priceSuffix: "+ IVA / 1 año",
+    termsLabel: "Elige tu vigencia",
+    termsNote: "Precios + IVA",
+    terms: [
+      {
+        years: "1 año",
+        price: "$21,00",
+        messageNatural:
+          "Hola, me interesa la Firma Electrónica Certificada para persona natural por 1 año ($21,00 + IVA). ¿Me ayudan con información?",
+        messageJuridica:
+          "Hola, me interesa la Firma Electrónica Certificada para persona jurídica / representante legal por 1 año ($21,00 + IVA). ¿Me ayudan con información?",
+      },
+      {
+        years: "2 años",
+        price: "$32,00",
+        messageNatural:
+          "Hola, me interesa la Firma Electrónica Certificada para persona natural por 2 años ($32,00 + IVA). ¿Me ayudan con información?",
+        messageJuridica:
+          "Hola, me interesa la Firma Electrónica Certificada para persona jurídica / representante legal por 2 años ($32,00 + IVA). ¿Me ayudan con información?",
+      },
+      {
+        years: "3 años",
+        price: "$45,00",
+        messageNatural:
+          "Hola, me interesa la Firma Electrónica Certificada para persona natural por 3 años ($45,00 + IVA). ¿Me ayudan con información?",
+        messageJuridica:
+          "Hola, me interesa la Firma Electrónica Certificada para persona jurídica / representante legal por 3 años ($45,00 + IVA). ¿Me ayudan con información?",
+      },
+      {
+        years: "4 años",
+        price: "$58,50",
+        messageNatural:
+          "Hola, me interesa la Firma Electrónica Certificada para persona natural por 4 años ($58,50 + IVA). ¿Me ayudan con información?",
+        messageJuridica:
+          "Hola, me interesa la Firma Electrónica Certificada para persona jurídica / representante legal por 4 años ($58,50 + IVA). ¿Me ayudan con información?",
+      },
+      {
+        years: "5 años",
+        price: "$68,00",
+        messageNatural:
+          "Hola, me interesa la Firma Electrónica Certificada para persona natural por 5 años ($68,00 + IVA). ¿Me ayudan con información?",
+        messageJuridica:
+          "Hola, me interesa la Firma Electrónica Certificada para persona jurídica / representante legal por 5 años ($68,00 + IVA). ¿Me ayudan con información?",
+      },
+    ],
+    termsFootnote:
+      "Aplican para persona natural y representante legal de empresa.",
+    groups: [
+      {
+        id: "firma-natural",
+        title: "Personas naturales",
+        text: "Para tus trámites personales y para firmar tus facturas electrónicas estés donde estés.",
+        icon: "ph:user-circle-fill",
+        points: [
+          "Certificada y lista en menos de 10 minutos",
+          "Vigencias de 1 a 5 años",
+          "Uso en tus trámites y facturación electrónica",
+        ],
+        cta: "Solicitar firma personal",
+        message: WHATSAPP_MESSAGES.signatureNatural,
+      },
+      {
+        id: "firma-juridica",
+        title: "Personas jurídicas",
+        text: "Para representantes legales de empresas que firman documentos y facturas a nombre de la compañía.",
+        icon: "ph:briefcase-fill",
+        points: [
+          "Certificada y lista en menos de 10 minutos",
+          "Vigencias de 1 a 5 años",
+          "Para representantes legales de empresa",
+        ],
+        cta: "Solicitar firma para empresa",
+        message: WHATSAPP_MESSAGES.signatureJuridica,
+      },
+    ],
+    footnote:
+      "¿Son 5 personas o más? Hay descuento especial en firmas electrónicas.",
+  },
+  socialProof: {
+    index: "En números",
+    kicker: "Recomendación pública · Facebook",
+    quote: "Fácil y seguro para usar.",
+    author: "Cooperativa Transportes Flota Pelileo",
+    role: "Recomendación pública en Facebook",
+    date: "Octubre de 2024",
+    sourceLabel: "Ver recomendación en Facebook",
+    stats: [
+      {
+        value: 707,
+        label: "personas siguen a OnlyFacturas en Facebook",
+      },
+      {
+        value: 60,
+        label: "veces compartida la publicación más reciente",
+      },
+    ],
+    statNote:
+      "Datos públicos de la página de Facebook de OnlyFacturas al 17 de diciembre de 2026.",
+    communityLabel: "Para todo tipo de negocio",
+    community: [
+      "Comercios y tiendas",
+      "Camionetas y cooperativas",
+      "Profesionales independientes",
+      "Representantes legales",
+      "Pymes",
+    ],
+  },
+  community: {
+    index: "Comunidad",
+    title: {
+      lead: "Más que un sistema: ",
+      highlight: "una comunidad que factura.",
+    },
+    description:
+      "Publicamos promociones, novedades y consejos en nuestras redes. Estas son piezas reales de nuestra página de Facebook; síguenos para estar al día.",
+    cta: "Ver página en Facebook",
+    handle: "@onlyfacturas",
+    posts: [
+      {
+        image: "post-navidad.jpg",
+        alt: "Flyer de OnlyFacturas: esta Navidad regálale a tu negocio más ventas y cero estrés con la facturación.",
+        date: "18 dic 2026",
+        title: "Navidad con cero estrés",
+        excerpt:
+          "¡Esta Navidad, regálale a tu negocio más ventas y cero estrés con la facturación!",
+        metric: "Novedad",
+        href: "https://www.facebook.com/onlyfacturas/posts/pfbid0meiTi7wCHAwsFys2xiT58m1rqrYUBpjaiu9kyvvZbNfBLm9btsW2tNDPyBvAo4zBl",
+      },
+      {
+        image: "post-ilimitada.jpg",
+        alt: "Flyer de OnlyFacturas: facturación electrónica ilimitada desde $6,99 + IVA.",
+        date: "16 dic 2026",
+        title: "Facturación electrónica ilimitada",
+        excerpt:
+          "¿Necesitas facturar al instante desde cualquier lugar y tener tus documentos respaldados en la nube?",
+        metric: "60 veces compartida",
+        href: "https://www.facebook.com/onlyfacturas/posts/pfbid02ii24v8PHos3xgKrBmDqaoYSNvRGd2GXTSnaeYMLLn9jKJCiW2RxVeX84w4kyavhYl",
+      },
+      {
+        image: "post-movil.jpg",
+        alt: "Flyer de OnlyFacturas: la nueva era de la facturación electrónica móvil.",
+        date: "23 sep 2026",
+        title: "La nueva era de la facturación móvil",
+        excerpt:
+          "¡La nueva era de la facturación electrónica móvil ya está aquí!",
+        metric: "10 me gusta",
+        href: "https://www.facebook.com/onlyfacturas/posts/pfbid04trzuNhPikuai5RzVoz9LrUyJHeUxNiaaCwgPcnSuv67X9K3TyvtwkTSFQBzgiZFl",
+      },
+      {
+        image: "post-firma.jpg",
+        alt: "Flyer de OnlyFacturas: firmas electrónicas certificadas al instante, con precios por 1 a 5 años.",
+        date: "27 nov 2025",
+        title: "Tu firma electrónica certificada",
+        excerpt:
+          "¡Tu firma electrónica certificada al alcance de un clic! Soluciones inmediatas para tus trámites y facturación.",
+        metric: "Firma electrónica",
+        href: "https://www.facebook.com/onlyfacturas/posts/pfbid02kY4ZcvETFnAmSsFuFJBdFK34so6n5zQJKqK3ZWdGRvz8fCpNT3xY3tesXBKVoNxYl",
+      },
+    ],
+  },
   faq: {
     index: "Preguntas frecuentes",
     title: {
@@ -398,6 +646,11 @@ export const content = {
         question: "¿Qué puedo emitir exactamente?",
         answer:
           "Facturas, notas de crédito, retenciones, liquidaciones de compras y guías de remisión. La facturación electrónica es ilimitada y se hace desde el mismo sistema.",
+      },
+      {
+        question: "¿Qué plan me conviene?",
+        answer:
+          "Escríbenos por WhatsApp y te recomendamos según lo que factura tu negocio. El Plan Ilimitado parte de $6,99 + IVA al mes y permite facturación electrónica ilimitada. Para los planes Uno, Dos y Tres te confirmamos disponibilidad, alcance y precio según tu volumen de facturación.",
       },
       {
         question: "¿Cuánto cuesta y qué debo confirmar?",
@@ -436,13 +689,13 @@ export const content = {
     ],
   },
   finalCta: {
-    index: "Empieza hoy",
+    index: "Contacto",
     title: {
       lead: "Deja de perseguir facturas. ",
       italic: "Empieza a emitirlas.",
     },
     description:
-      "Escríbenos por WhatsApp y pregunta lo que quieras: precios, firma electrónica, si sirve para tu tipo de negocio. Te responde una persona de OnlyFacturas, no un formulario.",
+      "Escríbenos y pregunta lo que quieras: precios, firma electrónica, si sirve para tu tipo de negocio. Te responde una persona de OnlyFacturas, no un formulario.",
     primaryCta: "Escribir por WhatsApp",
     secondaryCta: `Llamar al ${WHATSAPP_DISPLAY}`,
     phoneHref: `tel:+${WHATSAPP_NUMBER}`,
@@ -453,16 +706,48 @@ export const content = {
       "Todas las tarjetas",
     ],
   },
+  contactForm: {
+    title: "Cuéntanos qué necesitas",
+    description:
+      "Completa tus datos y enviaremos tu consulta directo a nuestro WhatsApp para que te atienda una persona de OnlyFacturas.",
+    nameLabel: "Nombre completo",
+    namePlaceholder: "Ej.: María Torres",
+    phoneLabel: "Teléfono o WhatsApp",
+    phonePlaceholder: "098 000 0000",
+    emailLabel: "Correo electrónico",
+    emailPlaceholder: "tunegocio@correo.com",
+    interestLabel: "¿En qué te podemos ayudar?",
+    interestOptions: [
+      "Plan Uno de facturación electrónica",
+      "Plan Dos de facturación electrónica",
+      "Plan Tres de facturación electrónica",
+      "Plan Ilimitado de facturación electrónica",
+      "Firma electrónica para persona natural",
+      "Firma electrónica para persona jurídica",
+      "Descuento para cooperativa de transporte",
+      "Descuento para grupo de 5 firmas",
+      "Otra consulta",
+    ],
+    messageLabel: "Mensaje",
+    messagePlaceholder:
+      "Cuéntanos qué vendes o qué necesitas facturar para ayudarte mejor.",
+    consentLabel:
+      "Acepto que OnlyFacturas me contacte por WhatsApp o teléfono para responder mi consulta.",
+    submitLabel: "Enviar por WhatsApp",
+    hint: "Al enviar se abrirá WhatsApp con tu mensaje listo. No se guardan tus datos en esta página.",
+    successText:
+      "¡Listo! Abrimos WhatsApp con tu mensaje. Si no se abrió, escríbenos al",
+  },
   footer: {
     tagline:
       "Facturación electrónica fácil, 100% en la nube. Desde Pelileo, Tungurahua, para tu negocio.",
-    navTitle: "Explora",
-    plansTitle: "Planes",
+    navTitle: "Navegación",
+    plansTitle: "Planes y servicios",
     contactTitle: "Contacto",
     plans: [
-      { label: "Facturación Electrónica", href: "#plan-facturacion" },
-      { label: "Firma Electrónica Certificada", href: "#plan-firma" },
-      { label: "Descuento para cooperativas", href: "#planes" },
+      { label: "Facturación electrónica", href: "#planes" },
+      { label: "Plan Ilimitado", href: "#plan-ilimitado" },
+      { label: "Firmas electrónicas", href: "#firmas" },
       { label: "Preguntas frecuentes", href: "#faq" },
     ],
     copyright: "© 2026 OnlyFacturas. Todos los derechos reservados.",

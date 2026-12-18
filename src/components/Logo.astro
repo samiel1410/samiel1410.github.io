@@ -1,45 +1,28 @@
 ---
+import { Image } from "astro:assets";
+import logoOnlyFacturas from "../assets/logo-onlyfacturas.png";
+
 interface Props {
   class?: string;
-  tone?: "ink" | "light";
+  priority?: boolean;
 }
 
-const { class: className = "", tone = "ink" } = Astro.props;
+const { class: className = "", priority = false } = Astro.props;
 ---
 
 <a
   href="#inicio"
-  class:list={["group inline-flex items-center gap-2.5", className]}
+  class="inline-flex shrink-0 items-center rounded-xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
   aria-label="OnlyFacturas — ir al inicio"
 >
-  <span
-    class="grid h-10 w-10 shrink-0 place-items-center rounded-[0.9rem] bg-gradient-to-br from-[#15A66F] to-[#0B7A50] text-white shadow-[0_10px_20px_-9px_rgba(11,61,46,0.65)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-3 group-hover:scale-105"
-  >
-    <svg viewBox="0 0 40 40" class="h-9 w-9" aria-hidden="true" fill="none">
-      <path
-        d="M3.2 16.2 11 8.2M3.2 23.4 14.3 12M9.2 28.6 18.2 19.4"
-        stroke="#B9F2D8"
-        stroke-width="3"
-        stroke-linecap="round"
-      ></path>
-      <circle cx="25" cy="20" r="11.4" fill="#0B3D2E"></circle>
-      <text
-        x="25"
-        y="26.4"
-        text-anchor="middle"
-        font-family="Plus Jakarta Sans Variable, sans-serif"
-        font-size="17.5"
-        font-weight="800"
-        fill="#FFFFFF">$</text>
-    </svg>
-  </span>
-  <span
-    class:list={[
-      "font-display text-[1.55rem] font-extrabold leading-none tracking-[-0.045em]",
-    ]}
-  >
-    <span class={tone === "light" ? "text-white" : "text-verde-oscuro"}>Only</span><span
-      class={tone === "light" ? "text-[#FF8A6E]" : "text-tomate"}>Facturas</span
-    >
-  </span>
+  <Image
+    src={logoOnlyFacturas}
+    alt="OnlyFacturas — Optimiza tu tiempo"
+    widths={[120, 180, 240, 320]}
+    sizes="(min-width: 1024px) 130px, 108px"
+    format="webp"
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : "auto"}
+    class:list={["h-14 w-auto sm:h-[3.9rem]", className]}
+  />
 </a>

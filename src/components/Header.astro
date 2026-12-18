@@ -1,150 +1,299 @@
 ---
 import { Icon } from "astro-icon/components";
 import Logo from "./Logo.astro";
-import {
-  WHATSAPP_MESSAGES,
-  business,
-  content,
-  whatsappUrl,
-} from "../data/site";
+import { business, content } from "../data/site";
 
-const heroWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.hero);
+const childIcons: Record<string, string> = {
+  "#plan-uno": "ph:rocket-launch-fill",
+  "#plan-dos": "ph:chart-bar-fill",
+  "#plan-tres": "ph:storefront-fill",
+  "#plan-ilimitado": "ph:lightning-fill",
+  "#firma-natural": "ph:user-circle-fill",
+  "#firma-juridica": "ph:briefcase-fill",
+};
+
+const childTones: Record<string, string> = {
+  "#plan-uno": "bg-lima-suave text-[#3F7A00]",
+  "#plan-dos": "bg-verde-suave text-verde-medio",
+  "#plan-tres": "bg-tomate-suave text-tomate-texto",
+  "#plan-ilimitado": "bg-tomate text-[#10231b]",
+  "#firma-natural": "bg-verde-suave text-verde-medio",
+  "#firma-juridica": "bg-lima-suave text-[#3F7A00]",
+};
+
+const simpleLinks = content.nav.filter((item) => item.children.length === 0);
+const topLinks = simpleLinks.slice(0, 2);
+const endLinks = simpleLinks.slice(2);
+const groups = content.nav.filter((item) => item.children.length > 0);
 ---
 
-<header class="sticky top-0 z-50 bg-white shadow-[0_8px_28px_-22px_rgba(11,61,46,0.45)]">
-  <div class="container-site">
-    <div class="flex h-[4.75rem] items-center justify-between gap-3 sm:gap-5">
-      <Logo />
-
-      <nav
-        aria-label="Navegación principal"
-        class="hidden items-center gap-1 lg:flex xl:gap-2"
-      >
-        {
-          content.nav.map((item) => (
-            <a
-              href={item.href}
-              class="rounded-full px-4 py-2 text-[0.95rem] font-semibold text-texto-suave transition-colors duration-200 hover:bg-verde-suave hover:text-verde-oscuro"
-            >
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
-
-      <div class="flex items-center gap-2 sm:gap-3">
+<header class="sticky top-0 z-50">
+  <!-- Barra superior de contacto y redes -->
+  <div class="hidden bg-verde-oscuro text-white md:block">
+    <div
+      class="container-site flex h-9 items-center justify-between gap-4 text-[0.78rem]"
+    >
+      <div class="flex min-w-0 items-center gap-4">
         <a
-          href={heroWhatsApp}
+          href={business.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-tomate btn-tomate--sm hidden md:inline-flex"
+          class="inline-flex items-center gap-1.5 font-semibold text-white/85 transition-colors hover:text-lima"
         >
-          <Icon name="ph:whatsapp-logo-fill" size={20} aria-hidden="true" />
-          {content.header.cta}
+          <Icon name="ph:map-pin-fill" size={14} class="text-lima" aria-hidden="true" />
+          {content.topbar.location}
         </a>
+        <span class="hidden items-center gap-1.5 text-white/70 lg:inline-flex">
+          <span class="h-1 w-1 rounded-full bg-lima"></span>
+          {content.topbar.note}
+        </span>
+      </div>
 
-        <details id="mobile-menu" class="lg:hidden">
-          <summary
-            class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-full bg-verde-suave px-3.5 text-[0.92rem] font-bold text-verde-oscuro transition-colors duration-200 hover:bg-menta sm:px-4"
-            aria-label={content.header.menuLabel}
-          >
-            <span class="menu-icon-open hidden sm:inline">Menú</span>
-            <Icon
-              name="lucide:menu"
-              size={21}
-              class="menu-icon-open"
-              aria-hidden="true"
-            />
-            <span class="menu-icon-close hidden sm:inline">Cerrar</span>
-            <Icon
-              name="lucide:x"
-              size={21}
-              class="menu-icon-close"
-              aria-hidden="true"
-            />
-          </summary>
-
-          <div
-            class="fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto overscroll-contain bg-fondo px-4 pb-8 pt-3 sm:px-6 sm:pt-4 lg:hidden"
-            data-lenis-prevent
-          >
-            <div
-              class="mx-auto flex min-h-full max-w-md flex-col rounded-[2rem] bg-white p-5 shadow-lift sm:p-7"
-            >
-              <p
-                class="inline-flex w-fit items-center gap-2 rounded-full bg-verde-suave px-3.5 py-1.5 text-[0.78rem] font-bold text-verde-oscuro"
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4">
+          {
+            business.phones.map((phone) => (
+              <a
+                href={`tel:${phone.tel}`}
+                class="inline-flex items-center gap-1.5 font-bold text-white transition-colors hover:text-lima"
               >
-                <span class="h-2 w-2 rounded-full bg-verde"></span>
-                Navegación
-              </p>
+                <Icon name="ph:phone-fill" size={13} class="text-lima" aria-hidden="true" />
+                {phone.label}
+              </a>
+            ))
+          }
+        </div>
+        <span class="h-4 w-px bg-white/20" aria-hidden="true"></span>
+        <div class="flex items-center gap-1.5">
+          {
+            business.socials.map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`OnlyFacturas en ${social.label}`}
+                class="grid h-7 w-7 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-lima"
+              >
+                <Icon name={`ph:${social.id}-logo-fill`} size={15} aria-hidden="true" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
 
-              <nav aria-label="Navegación móvil" class="mt-5 flex flex-col gap-2.5">
+  <!-- Barra principal blanca -->
+  <div class="relative border-b border-verde-oscuro/10 bg-white shadow-[0_10px_30px_-24px_rgba(7,59,40,0.55)]">
+    <div class="container-site">
+      <div class="flex h-[4.75rem] items-center justify-between gap-3 lg:gap-4">
+        <Logo priority class="h-[3.5rem] sm:h-[3.8rem] lg:h-[4.1rem]" />
+
+        <nav
+          aria-label="Navegación principal"
+          class="hidden items-center gap-0.5 xl:flex"
+        >
+          {
+            content.nav.map((item) =>
+              item.children.length === 0 ? (
+                <a href={item.href} class="nav-link px-2.5 text-[0.86rem] xl:px-3.5 xl:text-[0.93rem]">
+                  {item.label}
+                </a>
+              ) : (
+                <details class="nav-dd relative">
+                  <summary class="nav-link px-2.5 text-[0.86rem] xl:px-3.5 xl:text-[0.93rem]">
+                    {item.label}
+                    <Icon
+                      name="ph:caret-down-bold"
+                      size={12}
+                      class="nav-chevron mt-px text-verde-medio"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div class="nav-panel absolute left-1/2 top-full z-50 w-[23rem] -translate-x-1/2 pt-2">
+                    <div class="rounded-[1.6rem] border border-borde bg-white p-2.5 shadow-lift">
+                      <p class="px-3 pb-1.5 pt-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-verde-medio">
+                        {item.label}
+                      </p>
+                      <ul class="space-y-1">
+                        {item.children.map((child) => (
+                          <li>
+                            <a
+                              href={child.href}
+                              class="group flex items-center gap-3 rounded-2xl p-3 transition-colors duration-200 hover:bg-verde-suave"
+                            >
+                              <span
+                                class:list={[
+                                  "grid h-10 w-10 shrink-0 place-items-center rounded-xl",
+                                  childTones[child.href] ?? "bg-verde-suave text-verde-medio",
+                                ]}
+                              >
+                                <Icon
+                                  name={childIcons[child.href] ?? "ph:receipt-fill"}
+                                  size={20}
+                                  aria-hidden="true"
+                                />
+                              </span>
+                              <span class="min-w-0 flex-1">
+                                <span class="block font-display text-[1.06rem] font-bold leading-tight tracking-[-0.02em] text-verde-oscuro">
+                                  {child.label}
+                                </span>
+                                <span class="mt-0.5 block text-[0.8rem] font-medium leading-snug text-texto-suave">
+                                  {child.description}
+                                </span>
+                              </span>
+                              <Icon
+                                name="ph:arrow-right-fill"
+                                size={15}
+                                class="shrink-0 text-verde-medio opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <a
+                        href={item.href}
+                        class="mt-1.5 flex items-center justify-between rounded-2xl bg-verde-oscuro px-4 py-3 text-[0.82rem] font-bold text-white transition-colors duration-200 hover:bg-verde-logo"
+                      >
+                        {item.label === "Facturación electrónica"
+                          ? "Ver todos los planes"
+                          : "Ver todas las firmas"}
+                        <Icon name="lucide:arrow-right" size={15} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </details>
+              ),
+            )
+          }
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            href={content.header.ctaHref}
+            class="btn-tomate btn-tomate--sm hidden md:inline-flex"
+          >
+            {content.header.cta}
+            <Icon name="ph:arrow-down-bold" size={15} aria-hidden="true" />
+          </a>
+
+          <details id="mobile-menu" class="xl:hidden">
+            <summary
+              class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full bg-verde-suave text-verde-oscuro transition-colors duration-200 hover:bg-menta"
+              aria-label={content.header.menuLabel}
+            >
+              <Icon name="lucide:menu" size={22} class="menu-icon-open" aria-hidden="true" />
+              <Icon name="lucide:x" size={22} class="menu-icon-close" aria-hidden="true" />
+            </summary>
+
+            <div
+              class="fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto overscroll-contain bg-fondo px-4 pb-8 pt-3 sm:px-6 sm:pt-4 md:top-[7.0625rem] xl:hidden"
+              data-lenis-prevent
+            >
+              <div
+                class="mx-auto flex min-h-full max-w-md flex-col rounded-[2rem] bg-white p-4 shadow-lift sm:p-6"
+              >
+                <div class="grid grid-cols-2 gap-2">
+                  {
+                    topLinks.map((item) => (
+                      <a
+                        href={item.href}
+                        class="flex items-center justify-between gap-2 rounded-2xl bg-fondo px-4 py-3.5 font-display text-[1.14rem] font-bold leading-none tracking-[-0.02em] text-verde-oscuro transition-colors hover:bg-verde-suave"
+                      >
+                        {item.label}
+                        <Icon name="ph:arrow-up-right-bold" size={16} class="text-verde-medio" aria-hidden="true" />
+                      </a>
+                    ))
+                  }
+                </div>
+
                 {
-                  content.nav.map((item) => (
-                    <a
-                      href={item.href}
-                      class="flex items-center justify-between rounded-2xl bg-fondo px-5 py-4 font-display text-[1.55rem] font-bold leading-none tracking-[-0.03em] text-verde-oscuro transition-colors duration-200 hover:bg-verde-suave"
-                    >
-                      {item.label}
-                      <span class="grid h-9 w-9 place-items-center rounded-full bg-white text-verde shadow-[0_6px_16px_-10px_rgba(11,61,46,0.4)]">
-                        <Icon
-                          name="lucide:arrow-up-right"
-                          size={18}
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </a>
+                  groups.map((item) => (
+                    <div class="mt-3 rounded-2xl bg-verde-suave/70 p-3">
+                      <a
+                        href={item.href}
+                        class="flex items-center justify-between gap-2 px-1.5 pb-2.5 font-display text-[1.12rem] font-bold leading-none tracking-[-0.02em] text-verde-oscuro"
+                      >
+                        {item.label}
+                        <Icon name="ph:arrow-up-right-bold" size={16} class="text-verde-medio" aria-hidden="true" />
+                      </a>
+                      <div class="grid grid-cols-2 gap-2">
+                        {item.children.map((child) => (
+                          <a
+                            href={child.href}
+                            class="flex min-h-[3.4rem] items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-[0.86rem] font-bold leading-tight text-verde-oscuro shadow-[0_8px_18px_-15px_rgba(7,59,40,0.5)] transition-colors hover:bg-lima-suave"
+                          >
+                            <span
+                              class:list={[
+                                "grid h-7 w-7 shrink-0 place-items-center rounded-lg",
+                                childTones[child.href] ?? "bg-verde-suave text-verde-medio",
+                              ]}
+                            >
+                              <Icon
+                                name={childIcons[child.href] ?? "ph:receipt-fill"}
+                                size={15}
+                                aria-hidden="true"
+                              />
+                            </span>
+                            {child.label}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
                   ))
                 }
-              </nav>
 
-              <div class="mt-auto pt-8">
-                <p class="text-[0.95rem] leading-relaxed text-texto-suave">
-                  ¿Preguntas? Escríbenos y te responde una persona de
-                  OnlyFacturas.
-                </p>
-                <a
-                  href={heroWhatsApp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-tomate mt-5 w-full"
-                >
-                  <Icon
-                    name="ph:whatsapp-logo-fill"
-                    size={21}
-                    aria-hidden="true"
-                  />
-                  Pedir informes por WhatsApp
-                </a>
-                <div
-                  class="mt-5 flex flex-wrap items-center justify-between gap-3 text-[0.86rem] font-semibold text-texto-suave"
-                >
-                  <a
-                    href={`tel:${business.phones[0].tel}`}
-                    class="inline-flex items-center gap-2 transition-colors hover:text-verde-oscuro"
-                  >
-                    <Icon
-                      name="lucide:phone"
-                      size={16}
-                      class="text-verde"
-                      aria-hidden="true"
-                    />
-                    {business.phones[0].label}
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  {
+                    endLinks.map((item) => (
+                      <a
+                        href={item.href}
+                        class="flex items-center justify-between gap-2 rounded-2xl bg-fondo px-4 py-3.5 font-display text-[1.14rem] font-bold leading-none tracking-[-0.02em] text-verde-oscuro transition-colors hover:bg-verde-suave"
+                      >
+                        {item.label}
+                        <Icon name="ph:arrow-up-right-bold" size={16} class="text-verde-medio" aria-hidden="true" />
+                      </a>
+                    ))
+                  }
+                </div>
+
+                <div class="mt-auto pt-5">
+                  <a href="#planes" class="btn-tomate w-full">
+                    {content.header.cta}
+                    <Icon name="ph:arrow-down-bold" size={16} aria-hidden="true" />
                   </a>
-                  <span class="inline-flex items-center gap-1.5">
-                    <Icon
-                      name="lucide:map-pin"
-                      size={15}
-                      class="text-tomate"
-                      aria-hidden="true"
-                    />
-                    Pelileo, Tungurahua
-                  </span>
+                  <div
+                    class="mt-4 flex flex-wrap items-center justify-between gap-3 text-[0.86rem] font-bold text-verde-oscuro"
+                  >
+                    <a
+                      href={`tel:${business.phones[0].tel}`}
+                      class="inline-flex items-center gap-2"
+                    >
+                      <Icon name="ph:phone-fill" size={15} class="text-verde-medio" aria-hidden="true" />
+                      {business.phones[0].label}
+                    </a>
+                    <div class="flex items-center gap-1">
+                      {
+                        business.socials.map((social) => (
+                          <a
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`OnlyFacturas en ${social.label}`}
+                            class="grid h-9 w-9 place-items-center rounded-full bg-fondo text-verde-medio transition-colors hover:bg-verde-suave"
+                          >
+                            <Icon name={`ph:${social.id}-logo-fill`} size={17} aria-hidden="true" />
+                          </a>
+                        ))
+                      }
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </details>
+          </details>
+        </div>
       </div>
     </div>
   </div>

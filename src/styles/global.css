@@ -31,25 +31,31 @@
 }
 
 /* ---------------------------------------------------------------------------
-   IDENTIDAD — un solo lugar para color, tipografía y sombras
-   Verde de marca + verde oscuro · tomate solo para acciones/precios/etiquetas
-   clave · fondo blanco verdoso y texto verde tinta.
+   IDENTIDAD — colores tomados del logo oficial de OnlyFacturas
+   Verde bosque #016431 · verde #0E8F5A · verde limón #7ACE0F ·
+   tomate #FD6A01 · fondo #F6FAF7 · texto #10231B.
+   El tomate se usa en acciones, precios y etiquetas clave; los botones
+   tomate llevan texto verde tinta para superar AA (5.66:1).
    --------------------------------------------------------------------------- */
 @theme {
   --font-display: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-verde: #0e8f5a;
-  --color-verde-oscuro: #0b3d2e;
-  --color-verde-medio: #0a6f4a;
-  --color-verde-suave: #e9f6ef;
-  --color-menta: #d3efe0;
-  --color-menta-clara: #f0faf5;
+  --color-verde-logo: #016431;
+  --color-verde-oscuro: #073b28;
+  --color-verde-abismo: #04281b;
+  --color-verde-medio: #0a7a4d;
+  --color-verde-suave: #e8f7ee;
+  --color-menta: #cdf0dc;
+  --color-limon: #7ace0f;
+  --color-lima: #c6f68d;
+  --color-lima-suave: #f1fce0;
 
-  --color-tomate: #f0502d;
-  --color-tomate-hover: #d94320;
-  --color-tomate-suave: #fff0ea;
-  --color-tomate-texto: #b93a1c;
+  --color-tomate: #fd6a01;
+  --color-tomate-hover: #ff7b1f;
+  --color-tomate-suave: #fff1e6;
+  --color-tomate-texto: #b8430e;
 
   --color-fondo: #f6faf7;
   --color-texto: #10231b;
@@ -57,12 +63,13 @@
   --color-borde: #dcebe2;
   --color-blanco: #ffffff;
 
-  --shadow-soft: 0 18px 45px -24px rgba(11, 61, 46, 0.22),
-    0 4px 14px -8px rgba(11, 61, 46, 0.08);
-  --shadow-lift: 0 30px 60px -26px rgba(11, 61, 46, 0.3),
-    0 10px 22px -12px rgba(11, 61, 46, 0.1);
-  --shadow-tomate: 0 16px 30px -12px rgba(240, 80, 45, 0.55);
-  --shadow-verde: 0 16px 30px -14px rgba(11, 61, 46, 0.45);
+  --shadow-soft: 0 18px 45px -24px rgba(7, 59, 40, 0.22),
+    0 4px 14px -8px rgba(7, 59, 40, 0.08);
+  --shadow-lift: 0 30px 60px -26px rgba(7, 59, 40, 0.32),
+    0 10px 22px -12px rgba(7, 59, 40, 0.1);
+  --shadow-tomate: 0 16px 30px -12px rgba(253, 106, 1, 0.55);
+  --shadow-verde: 0 18px 34px -16px rgba(7, 59, 40, 0.55);
+  --shadow-lima: 0 16px 34px -16px rgba(122, 206, 15, 0.55);
 }
 
 @layer base {
@@ -85,7 +92,7 @@
   }
 
   ::selection {
-    background-color: var(--color-menta);
+    background-color: var(--color-limon);
     color: var(--color-verde-oscuro);
   }
 
@@ -114,8 +121,17 @@
   }
 
   section[id],
-  [id^="plan-"] {
+  [id^="plan-"],
+  [id^="firma-"] {
     scroll-margin-top: 5.75rem;
+  }
+
+  @media (min-width: 768px) {
+    section[id],
+    [id^="plan-"],
+    [id^="firma-"] {
+      scroll-margin-top: 7.6rem;
+    }
   }
 
   address {
@@ -126,7 +142,7 @@
 @layer components {
   .container-site {
     width: 100%;
-    max-width: 80rem;
+    max-width: 82rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -151,12 +167,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
+    gap: 0.6rem;
     min-height: 3.5rem;
-    padding: 0.9rem 1.4rem;
+    padding: 0.9rem 1.5rem;
     border-radius: 999px;
     font-family: var(--font-sans);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.15;
     text-align: center;
     text-decoration: none;
@@ -165,7 +181,8 @@
       transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.24s ease,
       background-color 0.2s ease,
-      border-color 0.2s ease;
+      border-color 0.2s ease,
+      color 0.2s ease;
   }
 
   .btn-tomate svg,
@@ -183,21 +200,20 @@
     transform: translateX(2px);
   }
 
-  /* El texto blanco de los botones tomate es grande y en negrita (19 px, 700)
-     para superar AA de texto grande (3.57:1) con el tomate de marca. */
+  /* Tomate de marca con texto verde tinta: 5.66:1 (AA). */
   .btn-tomate {
     background-color: var(--color-tomate);
-    color: #ffffff;
+    color: #10231b;
     border: 0;
     font-size: 1.1875rem;
-    font-weight: 700;
+    font-weight: 800;
     box-shadow: var(--shadow-tomate);
   }
 
   .btn-tomate:hover {
     background-color: var(--color-tomate-hover);
     transform: translateY(-2px);
-    box-shadow: 0 20px 36px -12px rgba(217, 67, 32, 0.55);
+    box-shadow: 0 22px 38px -12px rgba(253, 106, 1, 0.6);
   }
 
   .btn-tomate:active {
@@ -205,20 +221,23 @@
   }
 
   .btn-tomate--sm {
-    min-height: 2.9rem;
-    padding: 0.62rem 1.15rem;
-    font-size: 1.1875rem;
+    min-height: 2.95rem;
+    padding: 0.62rem 1.25rem;
+    font-size: 1rem;
   }
 
-  .btn-tomate--on-dark:focus-visible,
-  .btn-blanco:focus-visible {
+  .btn-tomate:focus-visible {
+    outline-color: var(--color-verde-oscuro);
+  }
+
+  .btn-tomate--on-dark:focus-visible {
     outline-color: #ffffff;
   }
 
   .btn-contorno {
     background-color: #ffffff;
     color: var(--color-verde-oscuro);
-    border: 1px solid var(--color-borde);
+    border: 1.5px solid var(--color-borde);
     font-size: 1rem;
     box-shadow: var(--shadow-soft);
   }
@@ -226,6 +245,22 @@
   .btn-contorno:hover {
     transform: translateY(-2px);
     border-color: var(--color-verde);
+  }
+
+  .btn-contorno--on-dark {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: none;
+  }
+
+  .btn-contorno--on-dark:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--color-lima);
+  }
+
+  .btn-contorno--on-dark:focus-visible {
+    outline-color: #ffffff;
   }
 
   .btn-verde {
@@ -237,7 +272,7 @@
   }
 
   .btn-verde:hover {
-    background-color: #0f523e;
+    background-color: var(--color-verde-logo);
     transform: translateY(-2px);
   }
 
@@ -251,7 +286,11 @@
 
   .btn-blanco:hover {
     transform: translateY(-2px);
-    background-color: var(--color-verde-suave);
+    background-color: var(--color-lima-suave);
+  }
+
+  .btn-blanco:focus-visible {
+    outline-color: #ffffff;
   }
 
   /* Tarjetas con elevación suave ------------------------------------------ */
@@ -267,6 +306,107 @@
       transform: translateY(-6px);
       box-shadow: var(--shadow-lift);
     }
+  }
+
+  /* Navegación con desplegables ------------------------------------------- */
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    padding: 0.55rem 0.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-dd[open] > .nav-link {
+    background-color: var(--color-verde-suave);
+    color: var(--color-verde-oscuro);
+  }
+
+  .nav-dd > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .nav-dd > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-chevron {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-dd[open] .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-panel {
+    animation: dd-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Campos de formulario --------------------------------------------------- */
+  .field-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-verde-oscuro);
+    margin-bottom: 0.4rem;
+  }
+
+  .field-input {
+    width: 100%;
+    min-height: 3.2rem;
+    border-radius: 1rem;
+    border: 1.5px solid var(--color-borde);
+    background-color: #ffffff;
+    padding: 0.8rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-texto);
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .field-input::placeholder {
+    color: #7b9185;
+  }
+
+  .field-input:hover {
+    border-color: #b9dcc8;
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-verde);
+    box-shadow: 0 0 0 4px rgba(14, 143, 90, 0.16);
+  }
+
+  .field-input:user-invalid {
+    border-color: #d04a1f;
+  }
+
+  textarea.field-input {
+    min-height: 7.5rem;
+    resize: vertical;
+  }
+
+  select.field-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23073b28' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.6rem;
   }
 
   /* Preguntas frecuentes (acordeón nativo) -------------------------------- */
@@ -292,7 +432,7 @@
 
   .faq-item[open] .faq-icon {
     transform: rotate(45deg);
-    background-color: var(--color-verde);
+    background-color: var(--color-verde-logo);
     color: #ffffff;
   }
 
@@ -318,8 +458,19 @@
   }
 }
 
+@keyframes dd-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* ---------------------------------------------------------------------------
-   MARQUEE SUAVE (tira de beneficios del hero)
+   MARQUEE SUAVE (tira de beneficios del hero y galería de publicaciones)
    --------------------------------------------------------------------------- */
 .marquee {
   display: flex;
@@ -338,6 +489,22 @@
   animation-play-state: paused;
 }
 
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee--cards .marquee__group {
+  align-items: stretch;
+}
+
 .marquee-fade {
   -webkit-mask-image: linear-gradient(
     to right,
@@ -353,18 +520,6 @@
     #000 calc(100% - 3rem),
     transparent
   );
-}
-
-.marquee__group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-}
-
-@keyframes marquee-scroll {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -403,6 +558,16 @@
   }
 }
 
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.06);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-in {
     animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -417,12 +582,18 @@
     animation: float-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--float-delay, 0.6s);
   }
+
+  .glow-drift {
+    animation: glow-drift 9s ease-in-out infinite;
+  }
 }
 
 /* ---------------------------------------------------------------------------
    BOTÓN FLOTANTE DE WHATSAPP Y MENÚ MÓVIL
    --------------------------------------------------------------------------- */
 .wa-float {
+  background-color: var(--color-tomate);
+  color: #10231b;
   box-shadow: var(--shadow-tomate);
   transition-property: transform, box-shadow, background-color, opacity;
   transition-duration: 0.24s;
@@ -431,7 +602,7 @@
 
 .wa-float:hover {
   background-color: var(--color-tomate-hover);
-  transform: translateY(-3px);
+  transform: translateY(-3px) rotate(-4deg);
 }
 
 .wa-float:active {
@@ -439,7 +610,7 @@
 }
 
 .wa-float:focus-visible {
-  outline-color: var(--color-tomate);
+  outline-color: #ffffff;
 }
 
 #mobile-menu[open] .menu-icon-open,
@@ -452,8 +623,7 @@ body:has(#mobile-menu[open]) .wa-float {
   pointer-events: none;
 }
 
-/* En pantallas pequeñas el botón flotante espera a que el CTA del hero
-   salga de cuadro para no taparlo (lo activa el script al hacer scroll). */
+/* En móvil el botón flotante aparece cuando el CTA del hero sale de cuadro. */
 @media (max-width: 767px) {
   .wa-float.is-tucked {
     opacity: 0;

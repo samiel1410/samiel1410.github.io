@@ -1,0 +1,174 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { business, content } from "../data/site";
+import postNavidad from "../assets/facebook/post-navidad.jpg";
+import postIlimitada from "../assets/facebook/post-ilimitada.jpg";
+import postMovil from "../assets/facebook/post-movil.jpg";
+import postFirma from "../assets/facebook/post-firma.jpg";
+
+const { community } = content;
+
+const imageMap = {
+  "post-navidad.jpg": postNavidad,
+  "post-ilimitada.jpg": postIlimitada,
+  "post-movil.jpg": postMovil,
+  "post-firma.jpg": postFirma,
+} as const;
+
+const socialIcons: Record<string, string> = {
+  facebook: "ph:facebook-logo-fill",
+  instagram: "ph:instagram-logo-fill",
+  tiktok: "ph:tiktok-logo-fill",
+};
+---
+
+<section id="comunidad" class="relative overflow-hidden bg-white py-20 sm:py-28">
+  <div class="container-site">
+    <div class="grid grid-cols-12 items-end gap-x-6 gap-y-6">
+      <div class="col-span-12 lg:col-span-7">
+        <p
+          data-reveal
+          class="inline-flex items-center gap-2 rounded-full bg-lima-suave px-4 py-2 text-[0.8rem] font-bold leading-none text-[#3F7A00]"
+        >
+          <Icon name="ph:megaphone-fill" size={16} aria-hidden="true" />
+          {community.index}
+        </p>
+        <h2
+          data-reveal
+          style="--reveal-delay: 0.06s"
+          class="mt-5 font-display text-[clamp(2.3rem,5.3vw,4.15rem)] font-extrabold leading-[1.01] tracking-[-0.047em] text-verde-oscuro"
+        >
+          {community.title.lead}<span class="text-verde">{community.title.highlight}</span>
+        </h2>
+      </div>
+      <div class="col-span-12 lg:col-span-5 lg:pb-1.5">
+        <p
+          data-reveal
+          style="--reveal-delay: 0.12s"
+          class="max-w-md text-[1rem] leading-[1.74] text-texto-suave lg:ml-auto"
+        >
+          {community.description}
+        </p>
+        <div class="mt-5 flex">
+          <a
+            href={business.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tomate w-full sm:w-auto lg:ml-auto"
+          >
+            <Icon name="ph:facebook-logo-fill" size={21} aria-hidden="true" />
+            {community.cta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Galería en movimiento con piezas reales de la página -->
+  <div
+    data-reveal
+    class="marquee marquee-fade marquee--cards relative mt-12 py-2 sm:mt-14"
+    style="--marquee-duration: 56s"
+    aria-label="Publicaciones recientes de OnlyFacturas en Facebook"
+  >
+    <div class="marquee__track items-stretch">
+      {
+        [0, 1].map((copy) => (
+          <div
+            class="marquee__group items-stretch"
+            aria-hidden={copy === 1 ? "true" : undefined}
+          >
+            {community.posts.map((post) => (
+              <a
+                href={post.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabindex={copy === 1 ? -1 : undefined}
+                aria-label={copy === 1 ? undefined : `${post.title} — ver publicación en Facebook`}
+                class="group mx-2.5 flex w-[16.5rem] shrink-0 flex-col overflow-hidden rounded-[1.9rem] bg-fondo text-texto shadow-soft ring-1 ring-borde transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 sm:mx-3 sm:w-[19.5rem]"
+              >
+                <div class="relative aspect-square overflow-hidden bg-verde-suave">
+                  <Image
+                    src={imageMap[post.image as keyof typeof imageMap]}
+                    alt={copy === 1 ? "" : post.alt}
+                    widths={[320, 480, 640]}
+                    sizes="(min-width: 640px) 312px, 264px"
+                    format="webp"
+                    quality={78}
+                    loading={copy === 1 ? "eager" : "lazy"}
+                    fetchpriority={copy === 1 ? "low" : undefined}
+                    class="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
+                  />
+                  <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.72rem] font-extrabold leading-none text-verde-oscuro shadow-soft backdrop-blur-sm">
+                    <span class="h-1.5 w-1.5 rounded-full bg-tomate"></span>
+                    {post.metric}
+                  </span>
+                </div>
+
+                <div class="flex flex-1 flex-col p-5">
+                  <div class="flex items-center justify-between gap-3 text-[0.78rem] font-bold leading-none text-verde-medio">
+                    <span>{post.date}</span>
+                    <Icon name="ph:facebook-logo-fill" size={18} class="text-verde-logo" aria-hidden="true" />
+                  </div>
+                  <h3 class="mt-3 font-display text-[1.32rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-verde-oscuro">
+                    {post.title}
+                  </h3>
+                  <p class="mt-2 text-[0.88rem] leading-[1.64] text-texto-suave">
+                    {post.excerpt}
+                  </p>
+                  <span class="mt-4 inline-flex items-center gap-1.5 text-[0.84rem] font-bold text-tomate-texto">
+                    Ver publicación
+                    <Icon
+                      name="ph:arrow-up-right-bold"
+                      size={15}
+                      class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="container-site">
+    <div
+      data-reveal
+      class="mt-10 flex flex-col items-center justify-between gap-5 rounded-[1.75rem] bg-verde-suave p-5 sm:flex-row sm:p-6"
+    >
+      <p class="flex items-center gap-3 text-left font-display text-[1.18rem] font-bold leading-tight tracking-[-0.025em] text-verde-oscuro sm:text-[1.22rem]">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-tomate text-[#10231b] shadow-tomate">
+          <Icon name="ph:heart-fill" size={22} aria-hidden="true" />
+        </span>
+        <span>Síguenos como <span class="text-verde">{community.handle}</span> en nuestras redes.</span>
+      </p>
+      <ul class="flex flex-wrap items-center justify-center gap-2.5">
+        {
+          business.socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[0.86rem] font-bold leading-none text-verde-oscuro shadow-soft ring-1 ring-verde-oscuro/[0.04] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-lima-suave"
+              >
+                <Icon
+                  name={socialIcons[social.id] ?? "ph:link-fill"}
+                  size={17}
+                  class="text-verde-medio"
+                  aria-hidden="true"
+                />
+                {social.label}
+                <span class="sr-only">de OnlyFacturas (se abre en una pestaña nueva)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

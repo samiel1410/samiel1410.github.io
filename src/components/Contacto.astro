@@ -1,0 +1,295 @@
+---
+import { Icon } from "astro-icon/components";
+import {
+  WHATSAPP_DISPLAY,
+  WHATSAPP_MESSAGES,
+  WHATSAPP_NUMBER,
+  business,
+  content,
+  whatsappUrl,
+} from "../data/site";
+
+const { finalCta, contactForm } = content;
+const contactWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.hero);
+const socialIcons: Record<string, string> = {
+  facebook: "ph:facebook-logo-fill",
+  instagram: "ph:instagram-logo-fill",
+  tiktok: "ph:tiktok-logo-fill",
+};
+---
+
+<section
+  id="contacto"
+  class="relative isolate overflow-hidden bg-[linear-gradient(150deg,#04281b_0%,#073b28_52%,#0a5238_100%)] py-20 text-white sm:py-28"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="glow-drift absolute -left-28 top-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(122,206,15,0.35),rgba(122,206,15,0)_68%)] sm:h-[38rem] sm:w-[38rem]"
+    >
+    </div>
+    <div
+      class="absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(253,106,1,0.22),rgba(253,106,1,0)_68%)] sm:h-[36rem] sm:w-[36rem]"
+    >
+    </div>
+    <div
+      class="absolute left-[46%] top-12 hidden h-14 w-14 rotate-12 rounded-2xl border-[7px] border-limon/60 lg:block"
+    >
+    </div>
+  </div>
+
+  <div class="container-site relative">
+    <div class="grid grid-cols-12 items-start gap-x-6 gap-y-12 lg:gap-x-10">
+      <!-- Información de contacto -->
+      <div class="col-span-12 lg:col-span-5">
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[0.8rem] font-bold leading-none text-lima ring-1 ring-white/15">
+          <Icon name="ph:chat-circle-dots-fill" size={16} class="text-tomate" aria-hidden="true" />
+          {finalCta.index}
+        </p>
+
+        <h2 class="mt-5 font-display text-[clamp(2.5rem,5.3vw,4.25rem)] font-extrabold leading-[1] tracking-[-0.048em] text-white">
+          {finalCta.title.lead}<span class="block text-lima">{finalCta.title.italic}</span>
+        </h2>
+
+        <p class="mt-5 max-w-lg text-[1rem] leading-[1.76] text-white/80">
+          {finalCta.description}
+        </p>
+
+        <ul class="mt-8 space-y-3">
+          <li>
+            <a
+              href={contactWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center gap-3.5 rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 transition-colors duration-200 hover:bg-white/15"
+            >
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-tomate text-[#10231b]">
+                <Icon name="ph:whatsapp-logo-fill" size={23} aria-hidden="true" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[0.76rem] font-bold uppercase tracking-[0.1em] text-lima">WhatsApp</span>
+                <span class="mt-1 block text-[0.95rem] font-semibold leading-snug text-white">{finalCta.primaryCta}</span>
+              </span>
+              <Icon name="ph:arrow-up-right-bold" size={18} class="shrink-0 text-white/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lima" aria-hidden="true" />
+            </a>
+          </li>
+          {
+            business.phones.map((phone, index) => (
+              <li>
+                <a
+                  href={`tel:${phone.tel}`}
+                  class="group flex items-center gap-3.5 rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 transition-colors duration-200 hover:bg-white/15"
+                >
+                  <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-limon">
+                    <Icon name="ph:phone-fill" size={22} aria-hidden="true" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-[0.76rem] font-bold uppercase tracking-[0.1em] text-lima">
+                      {index === 0 ? "Llámanos" : "Segunda línea"}
+                    </span>
+                    <span class="mt-1 block font-display text-[1.5rem] font-extrabold leading-none tracking-[-0.025em] text-white">
+                      {phone.label}
+                    </span>
+                  </span>
+                  <Icon name="ph:phone-fill" size={18} class="shrink-0 text-white/45 transition-colors group-hover:text-limon" aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href={`mailto:${business.email}`}
+              class="group flex items-center gap-3.5 rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 transition-colors duration-200 hover:bg-white/15"
+            >
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-limon">
+                <Icon name="ph:envelope-simple-fill" size={22} aria-hidden="true" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[0.76rem] font-bold uppercase tracking-[0.1em] text-lima">Correo</span>
+                <span class="mt-1 block break-all text-[0.95rem] font-semibold leading-snug text-white">{business.email}</span>
+              </span>
+              <Icon name="ph:arrow-up-right-bold" size={18} class="shrink-0 text-white/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lima" aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
+
+        <div class="mt-6 rounded-2xl border border-white/10 p-4">
+          <p class="flex items-start gap-3 text-[0.9rem] leading-[1.68] text-white/80">
+            <Icon name="ph:map-pin-fill" size={21} class="mt-0.5 shrink-0 text-tomate" aria-hidden="true" />
+            <span>
+              <strong class="font-bold text-white">Oficina:</strong> {business.address.street}, {business.address.reference}. {business.address.city}, {business.address.province} {business.address.postalCode}, {business.address.country}.
+              <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" class="mt-1.5 inline-flex items-center gap-1 font-bold text-lima underline decoration-lima/40 underline-offset-4 transition-colors hover:text-white">Ver en Google Maps <Icon name="ph:arrow-up-right-bold" size={13} aria-hidden="true" /></a>
+            </span>
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <ul class="flex flex-wrap gap-x-5 gap-y-2">
+            {
+              finalCta.meta.map((item) => (
+                <li class="inline-flex items-center gap-2 text-[0.82rem] font-semibold leading-snug text-white/80">
+                  <Icon name="ph:check-circle-fill" size={16} class="shrink-0 text-limon" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="flex items-center gap-2">
+            {
+              business.socials.map((social) => (
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`OnlyFacturas en ${social.label}`}
+                  class="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-colors duration-200 hover:bg-limon hover:text-verde-oscuro"
+                >
+                  <Icon name={socialIcons[social.id] ?? "ph:link-fill"} size={19} aria-hidden="true" />
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="col-span-12 lg:col-span-7">
+        <div
+          class="relative rounded-[2rem] bg-white p-6 text-texto shadow-lift sm:p-8 lg:p-10"
+        >
+          <div class="flex flex-col gap-3.5 sm:flex-row sm:items-start sm:gap-4">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-tomate-suave text-tomate-texto">
+              <Icon name="ph:chat-teardrop-text-fill" size={25} aria-hidden="true" />
+            </span>
+            <div>
+              <h3 class="font-display text-[clamp(1.65rem,2.6vw,2.15rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-verde-oscuro">
+                {contactForm.title}
+              </h3>
+              <p class="mt-2 max-w-xl text-[0.93rem] leading-[1.68] text-texto-suave">
+                {contactForm.description}
+              </p>
+            </div>
+          </div>
+
+          <form
+            id="contact-form"
+            class="mt-7"
+            data-whatsapp={WHATSAPP_NUMBER}
+            data-display={WHATSAPP_DISPLAY}
+            data-success={contactForm.successText}
+          >
+            <div class="grid gap-x-4 gap-y-4 sm:grid-cols-2">
+              <div>
+                <label class="field-label" for="contact-name">{contactForm.nameLabel} <span class="text-tomate-texto" aria-hidden="true">*</span></label>
+                <input class="field-input" id="contact-name" name="name" type="text" autocomplete="name" placeholder={contactForm.namePlaceholder} required minlength="2" />
+              </div>
+              <div>
+                <label class="field-label" for="contact-phone">{contactForm.phoneLabel} <span class="text-tomate-texto" aria-hidden="true">*</span></label>
+                <input class="field-input" id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder={contactForm.phonePlaceholder} required minlength="7" />
+              </div>
+              <div>
+                <label class="field-label" for="contact-email">{contactForm.emailLabel} <span class="text-tomate-texto" aria-hidden="true">*</span></label>
+                <input class="field-input" id="contact-email" name="email" type="email" autocomplete="email" placeholder={contactForm.emailPlaceholder} required />
+              </div>
+              <div>
+                <label class="field-label" for="contact-interest">{contactForm.interestLabel} <span class="text-tomate-texto" aria-hidden="true">*</span></label>
+                <select class="field-input" id="contact-interest" name="interest" required>
+                  <option value="" selected disabled>Selecciona una opción</option>
+                  {contactForm.interestOptions.map((option) => <option value={option}>{option}</option>)}
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="field-label" for="contact-message">{contactForm.messageLabel} <span class="text-tomate-texto" aria-hidden="true">*</span></label>
+                <textarea class="field-input" id="contact-message" name="message" rows="4" placeholder={contactForm.messagePlaceholder} required minlength="5"></textarea>
+              </div>
+            </div>
+
+            <label class="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl bg-fondo p-3.5 text-[0.84rem] leading-[1.6] text-texto-suave">
+              <input class="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded-[0.35rem] border-verde-oscuro/40 accent-[#0e8f5a]" type="checkbox" name="consent" required />
+              <span>{contactForm.consentLabel}</span>
+            </label>
+
+            <button type="submit" class="btn-tomate mt-5 w-full">
+              <Icon name="ph:whatsapp-logo-fill" size={23} aria-hidden="true" />
+              {contactForm.submitLabel}
+            </button>
+
+            <p class="mt-3.5 flex items-start gap-2 text-[0.78rem] leading-[1.62] text-texto-suave">
+              <Icon name="ph:lock-key-fill" size={15} class="mt-0.5 shrink-0 text-verde-medio" aria-hidden="true" />
+              {contactForm.hint}
+            </p>
+
+            <noscript>
+              <p class="mt-4 rounded-2xl bg-tomate-suave p-3.5 text-[0.84rem] font-semibold leading-relaxed text-tomate-texto">
+                Para enviar el formulario necesitas activar JavaScript. También puedes escribirnos directo por
+                <a class="underline" href={contactWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                o al correo <a class="underline" href={`mailto:${business.email}`}>{business.email}</a>.
+              </p>
+            </noscript>
+
+            <div
+              id="form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+              class="mt-5 rounded-2xl bg-verde-suave p-4 text-[0.88rem] font-semibold leading-relaxed text-verde-oscuro"
+            >
+              <p class="flex items-start gap-2.5">
+                <Icon name="ph:check-circle-fill" size={20} class="mt-0.5 shrink-0 text-verde-medio" aria-hidden="true" />
+                <span><span data-status-text></span> <a data-fallback href={contactWhatsApp} target="_blank" rel="noopener noreferrer" class="font-bold text-verde-medio underline underline-offset-4 hover:text-verde-oscuro">Reabrir WhatsApp</a>.</span>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const status = document.querySelector<HTMLElement>("#form-status");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const interest = String(data.get("interest") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const number = form.dataset.whatsapp ?? "";
+    const display = form.dataset.display ?? "";
+    const success = form.dataset.success ?? "";
+
+    const lines = [
+      "Hola, soy " + name + ".",
+      "Teléfono: " + phone,
+      "Correo: " + email,
+      "Me interesa: " + interest,
+      "Mensaje: " + message,
+    ];
+    const url = `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const opened = window.open(url, "_blank");
+    if (opened) opened.opener = null;
+
+    if (status) {
+      const text = status.querySelector<HTMLElement>("[data-status-text]");
+      const fallback = status.querySelector<HTMLAnchorElement>("[data-fallback]");
+      if (text) {
+        text.textContent = opened
+          ? `${success} ${display}.`
+          : `No pudimos abrir WhatsApp automáticamente. Escríbenos al ${display} o toca el enlace:`;
+      }
+      if (fallback) fallback.href = url;
+      status.hidden = false;
+      status.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    if (opened) form.reset();
+  });
+</script>

@@ -98,7 +98,7 @@ const jsonLd = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0B3D2E" />
+    <meta name="theme-color" content="#073B28" />
     <meta name="color-scheme" content="light" />
     <link
       rel="preload"
@@ -226,15 +226,67 @@ const jsonLd = [
         if (menu?.open) menu.open = false;
       };
 
+      // Menús desplegables del header: hover con ratón en escritorio, clic y
+      // teclado siempre. Se cierran al salir, con Escape, al hacer clic fuera
+      // o al elegir un enlace.
+      const navDds = Array.from(
+        document.querySelectorAll<HTMLDetailsElement>("details.nav-dd"),
+      );
+      const closeNavDds = (except?: HTMLDetailsElement | null) => {
+        navDds.forEach((dd) => {
+          if (dd !== except) dd.open = false;
+        });
+      };
+
+      navDds.forEach((dd) => {
+        let leaveTimer = 0;
+        dd.querySelector("summary")?.addEventListener("click", () => {
+          if (!dd.open) closeNavDds(dd);
+        });
+        dd.addEventListener("pointerenter", (event) => {
+          if (
+            event.pointerType === "mouse" &&
+            window.matchMedia("(min-width: 1280px)").matches
+          ) {
+            window.clearTimeout(leaveTimer);
+            closeNavDds(dd);
+            dd.open = true;
+          }
+        });
+        dd.addEventListener("pointerleave", (event) => {
+          if (event.pointerType !== "mouse") return;
+          leaveTimer = window.setTimeout(() => {
+            if (!dd.matches(":hover") && !dd.contains(document.activeElement)) {
+              dd.open = false;
+            }
+          }, 160);
+        });
+      });
+
       document.addEventListener("click", (event) => {
         const target = event.target;
         if (!(target instanceof Node)) return;
         if (menu?.open && !menu.contains(target)) closeMenu();
+        navDds.forEach((dd) => {
+          if (!dd.contains(target)) dd.open = false;
+        });
       });
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeMenu();
+        if (event.key === "Escape") {
+          closeMenu();
+          closeNavDds();
+        }
       });
+
+      document
+        .querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            closeMenu();
+            closeNavDds();
+          });
+        });
 
       async function initMotion() {
         const [{ gsap }, { ScrollTrigger }, { default: Lenis }] =

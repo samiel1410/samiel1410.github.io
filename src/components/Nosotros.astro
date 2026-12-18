@@ -1,0 +1,185 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { WHATSAPP_MESSAGES, content, whatsappUrl } from "../data/site";
+import postComercio from "../assets/facebook/post-comercio.jpg";
+import postCamionetas from "../assets/facebook/post-camionetas.jpg";
+
+const { about } = content;
+const aboutWhatsApp = whatsappUrl(WHATSAPP_MESSAGES.business);
+---
+
+<section
+  id="nosotros"
+  class="relative z-10 -mt-8 rounded-t-[2.5rem] bg-white pb-20 pt-16 text-texto sm:pb-28 sm:pt-24 lg:pb-32"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute left-0 top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle_at_center,rgba(122,206,15,0.16),rgba(122,206,15,0)_68%)]"
+  >
+  </div>
+
+  <div class="container-site relative">
+    <div
+      class="grid grid-cols-12 items-center gap-x-6 gap-y-16 lg:gap-x-10 xl:gap-x-16"
+    >
+      <!-- Collage con piezas reales de OnlyFacturas -->
+      <div class="col-span-12 lg:col-span-6">
+        <div
+          class="relative mx-auto w-full max-w-[29rem] pb-12 pl-1 pr-2 sm:pl-4 sm:pr-6 lg:max-w-none"
+        >
+          <div
+            aria-hidden="true"
+            class="absolute -left-2 top-10 h-48 w-48 rotate-12 rounded-[2.6rem] bg-limon/25 sm:-left-4 sm:h-60 sm:w-60"
+          >
+          </div>
+          <div
+            aria-hidden="true"
+            class="absolute -right-1 top-0 h-24 w-24 rounded-full border-[10px] border-tomate/30 sm:h-32 sm:w-32"
+          >
+          </div>
+
+          <figure
+            data-reveal
+            class="relative w-[80%] -rotate-[2.2deg] overflow-hidden rounded-[2rem] border-[5px] border-white bg-white shadow-lift transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-0"
+          >
+            <Image
+              src={postComercio}
+              alt="Publicación de OnlyFacturas: comerciante facturando desde su tablet en una tienda."
+              widths={[360, 540, 720]}
+              sizes="(min-width: 1024px) 420px, 78vw"
+              format="webp"
+              quality={80}
+              loading="lazy"
+              class="aspect-square h-auto w-full object-cover"
+            />
+            <figcaption class="sr-only">
+              Pieza publicada en la página oficial de Facebook de OnlyFacturas
+            </figcaption>
+          </figure>
+
+          <figure
+            data-reveal
+            style="--reveal-delay: 0.12s"
+            class="absolute bottom-2 right-0 w-[56%] rotate-[4deg] overflow-hidden rounded-[1.75rem] border-[5px] border-white bg-white shadow-lift transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-0"
+          >
+            <Image
+              src={postCamionetas}
+              alt="Publicación de OnlyFacturas: facturación electrónica para camionetas y cooperativas de transporte."
+              widths={[240, 360, 480]}
+              sizes="(min-width: 1024px) 290px, 54vw"
+              format="webp"
+              quality={80}
+              loading="lazy"
+              class="aspect-square h-auto w-full object-cover"
+            />
+          </figure>
+
+          <div
+            data-reveal
+            style="--reveal-delay: 0.2s"
+            class="absolute left-0 top-4 z-10 -rotate-[3deg] rounded-2xl bg-white px-4 py-3 shadow-lift ring-1 ring-borde sm:left-2"
+          >
+            <p class="flex items-center gap-2 font-display text-[0.98rem] font-bold leading-none tracking-[-0.02em] text-verde-oscuro">
+              <span class="grid h-8 w-8 place-items-center rounded-full bg-tomate text-[#10231b]">
+                <Icon name="ph:map-pin-fill" size={17} aria-hidden="true" />
+              </span>
+              Hecho en Pelileo
+            </p>
+          </div>
+
+          <div
+            data-reveal
+            style="--reveal-delay: 0.26s"
+            class="absolute bottom-24 left-0 z-10 max-w-[13.5rem] -rotate-[1.5deg] rounded-[1.4rem] bg-verde-oscuro p-4 text-white shadow-verde sm:left-2"
+          >
+            <p class="flex items-center gap-2 font-display text-[1.9rem] font-extrabold leading-none tracking-[-0.04em] text-lima">
+              <Icon name="ph:users-three-fill" size={26} class="text-limon" aria-hidden="true" />
+              {about.stat.value}
+            </p>
+            <p class="mt-1.5 text-[0.78rem] font-medium leading-snug text-white/85">
+              {about.stat.label}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div class="col-span-12 lg:col-span-6">
+        <p
+          data-reveal
+          class="inline-flex items-center gap-2 rounded-full bg-tomate-suave px-4 py-2 text-[0.8rem] font-bold leading-none text-tomate-texto"
+        >
+          <Icon name="ph:storefront-fill" size={16} aria-hidden="true" />
+          {about.index}
+        </p>
+
+        <h2
+          data-reveal
+          style="--reveal-delay: 0.06s"
+          class="mt-5 font-display text-[clamp(2.3rem,5.3vw,4.1rem)] font-extrabold leading-[1.01] tracking-[-0.047em] text-verde-oscuro"
+        >
+          {about.title.lead}<span class="text-verde">{about.title.highlight}</span>
+        </h2>
+
+        <div class="mt-6 space-y-4">
+          {
+            about.paragraphs.map((paragraph, index) => (
+              <p
+                data-reveal
+                style={`--reveal-delay: ${0.1 + index * 0.06}s`}
+                class="max-w-[36rem] text-[1rem] leading-[1.78] text-texto-suave"
+              >
+                {paragraph}
+              </p>
+            ))
+          }
+        </div>
+
+        <ul
+          data-reveal
+          style="--reveal-delay: 0.2s"
+          class="mt-6 flex flex-wrap gap-2"
+        >
+          {
+            about.pills.map((pill) => (
+              <li class="inline-flex items-center gap-1.5 rounded-full bg-verde-suave px-3.5 py-2 text-[0.82rem] font-bold leading-none text-verde-oscuro">
+                <Icon name="ph:check-circle-fill" size={16} class="text-verde-medio" aria-hidden="true" />
+                {pill}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div
+          data-reveal
+          style="--reveal-delay: 0.26s"
+          class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+        >
+          <a
+            href={aboutWhatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tomate"
+          >
+            <Icon name="ph:whatsapp-logo-fill" size={21} aria-hidden="true" />
+            {about.primaryCta}
+          </a>
+          <a href="#planes" class="btn-contorno">
+            <Icon name="ph:arrow-down-bold" size={17} class="text-verde-medio" aria-hidden="true" />
+            {about.secondaryCta}
+          </a>
+        </div>
+
+        <p
+          data-reveal
+          style="--reveal-delay: 0.3s"
+          class="mt-7 flex items-start gap-2.5 text-[0.86rem] font-semibold leading-snug text-texto-suave"
+        >
+          <Icon name="ph:medal-fill" size={21} class="mt-0.5 shrink-0 text-tomate" aria-hidden="true" />
+          Recomendados públicamente por la Cooperativa Transportes Flota Pelileo en Facebook.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

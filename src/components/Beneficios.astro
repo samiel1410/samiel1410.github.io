@@ -17,11 +17,11 @@ const cardIcons = [
 
 const cardBubbles = [
   "bg-white text-verde-medio",
-  "bg-[#EAF4FF] text-[#2470B3]",
-  "bg-[#FFF5D6] text-[#996300]",
+  "bg-lima-suave text-[#3F7A00]",
+  "bg-tomate-suave text-tomate-texto",
   "bg-menta text-verde-oscuro",
-  "bg-[#EAF4FF] text-[#2470B3]",
-  "bg-white/10 text-[#9BE7C4]",
+  "bg-verde-suave text-verde-medio",
+  "bg-white/10 text-lima",
 ];
 
 const factIcons = [
@@ -46,8 +46,8 @@ const audienceIcons = [
 
 const audienceBubbles = [
   "bg-verde-suave text-verde-medio",
-  "bg-[#EAF4FF] text-[#2470B3]",
-  "bg-[#FFF5D6] text-[#996300]",
+  "bg-lima-suave text-[#3F7A00]",
+  "bg-tomate-suave text-tomate-texto",
 ];
 ---
 
@@ -184,7 +184,7 @@ const audienceBubbles = [
                       class:list={[
                         "inline-flex items-center rounded-full px-3 py-1.5 text-[0.72rem] font-bold leading-none",
                         isDark
-                          ? "bg-white/10 text-[#B9F2D8]"
+                          ? "bg-white/10 text-lima"
                           : "bg-verde-suave text-verde-medio",
                       ]}
                     >
@@ -228,11 +228,11 @@ const audienceBubbles = [
 
       <div class="relative grid grid-cols-1 gap-9 lg:grid-cols-12 lg:gap-10">
         <div class="lg:col-span-5">
-          <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[0.78rem] font-bold leading-none text-[#B9F2D8]">
+          <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[0.78rem] font-bold leading-none text-lima">
             <Icon
               name="ph:check-circle-fill"
               size={15}
-              class="text-[#7FE3BC]"
+              class="text-limon"
               aria-hidden="true"
             />
             {aside.label}
@@ -240,7 +240,7 @@ const audienceBubbles = [
 
           <div class="mt-6 flex items-end gap-4">
             <span
-              class="font-display text-[6.5rem] font-black leading-[0.72] tracking-[-0.06em] text-[#FF8F74] sm:text-[7.5rem]"
+              class="font-display text-[6.5rem] font-black leading-[0.72] tracking-[-0.06em] text-[#FFA45C] sm:text-[7.5rem]"
               >{aside.bigNumber}</span
             >
             <p
@@ -261,7 +261,7 @@ const audienceBubbles = [
                     <Icon
                       name={deviceIcons[word] ?? "ph:globe-fill"}
                       size={15}
-                      class="text-[#7FE3BC]"
+                      class="text-limon"
                       aria-hidden="true"
                     />
                     {word}
@@ -288,7 +288,7 @@ const audienceBubbles = [
           <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {
               aside.facts.map((fact, index) => (
-                <li class="flex gap-3.5 rounded-2xl bg-[#104838] p-4 ring-1 ring-white/10 sm:p-5">
+                <li class="flex gap-3.5 rounded-2xl bg-white/[0.08] p-4 ring-1 ring-white/10 sm:p-5">
                   <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-verde text-white">
                     <Icon
                       name={factIcons[index] ?? "ph:check-circle-fill"}
@@ -297,7 +297,7 @@ const audienceBubbles = [
                     />
                   </span>
                   <div>
-                    <p class="text-[0.78rem] font-bold leading-none text-[#B9F2D8]">
+                    <p class="text-[0.78rem] font-bold leading-none text-lima">
                       {fact.label}
                     </p>
                     <p class="mt-2 text-[0.88rem] leading-[1.6] text-white/85">

@@ -1,16 +1,15 @@
 ---
 import { Icon } from "astro-icon/components";
-import {
-  WHATSAPP_MESSAGES,
-  content,
-  whatsappUrl,
-} from "../data/site";
+import { content, whatsappUrl } from "../data/site";
 
 const { pricing } = content;
-const { monthly, signature, extras } = pricing;
+const { extras } = pricing;
 
-const monthlyLink = whatsappUrl(WHATSAPP_MESSAGES.monthlyPlan);
-const signatureLink = whatsappUrl(WHATSAPP_MESSAGES.signaturePlan);
+const accentIcon: Record<string, string> = {
+  lima: "bg-lima-suave text-[#3F7A00]",
+  verde: "bg-verde-suave text-verde-medio",
+  tomate: "bg-tomate-suave text-tomate-texto",
+};
 
 const extraIcons = [
   "ph:truck-fill",
@@ -19,14 +18,20 @@ const extraIcons = [
 ];
 
 const extraBubbles = [
-  "bg-[#EAF4FF] text-[#2470B3]",
-  "bg-[#FFF5D6] text-[#996300]",
+  "bg-lima-suave text-[#3F7A00]",
+  "bg-tomate-suave text-tomate-texto",
   "bg-verde-suave text-verde-medio",
 ];
 ---
 
 <section id="planes" class="relative bg-white py-20 sm:py-28 lg:py-32">
-  <div class="container-site">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute right-0 top-20 h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(122,206,15,0.14),rgba(122,206,15,0)_68%)]"
+  >
+  </div>
+
+  <div class="container-site relative">
     <!-- Cabecera -->
     <div class="grid grid-cols-12 items-end gap-x-6 gap-y-6">
       <div class="col-span-12 lg:col-span-7">
@@ -34,11 +39,7 @@ const extraBubbles = [
           data-reveal
           class="inline-flex items-center gap-2 rounded-full bg-tomate-suave px-4 py-2 text-[0.8rem] font-bold leading-none text-tomate-texto"
         >
-          <Icon
-            name="ph:wallet-fill"
-            size={16}
-            aria-hidden="true"
-          />
+          <Icon name="ph:wallet-fill" size={16} aria-hidden="true" />
           {pricing.index}
         </p>
         <h2
@@ -62,86 +63,158 @@ const extraBubbles = [
       </div>
     </div>
 
-    <!-- Planes -->
-    <div
-      class="mt-12 grid grid-cols-1 items-stretch gap-5 lg:mt-16 lg:grid-cols-2 lg:gap-6"
+    <!-- Cuatro planes -->
+    <ul
+      class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-16 xl:grid-cols-4 xl:gap-5"
     >
-      <!-- Plan mensual -->
-      <article
-        id={monthly.anchor}
-        data-reveal
-        class="flex h-full flex-col rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-borde sm:p-8"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <span
-            class="inline-flex items-center gap-2 rounded-full bg-verde-suave px-3.5 py-1.5 text-[0.8rem] font-bold leading-none text-verde-oscuro"
+      {
+        pricing.plans.map((plan) => (
+          <li
+            id={plan.id}
+            class:list={[
+              "lift relative flex h-full flex-col rounded-[2rem] p-6",
+              plan.featured
+                ? "bg-[linear-gradient(160deg,#073b28_0%,#0a4d36_100%)] text-white shadow-verde ring-1 ring-verde-oscuro/20"
+                : "bg-white text-texto ring-1 ring-borde",
+            ]}
           >
-            <span class="h-2 w-2 rounded-full bg-verde"></span>
-            {monthly.label}
-          </span>
-          <span
-            class="grid h-11 w-11 place-items-center rounded-2xl bg-verde-suave text-verde-medio"
-          >
-            <Icon name="ph:receipt-fill" size={22} aria-hidden="true" />
-          </span>
-        </div>
+            {plan.featured && plan.badge && (
+              <span class="absolute -top-3.5 right-5 inline-flex items-center gap-1.5 rounded-full bg-tomate px-3.5 py-2 text-[0.72rem] font-extrabold leading-none text-[#10231b] shadow-tomate">
+                <Icon name="ph:lightning-fill" size={13} aria-hidden="true" />
+                {plan.badge}
+              </span>
+            )}
 
-        <h3
-          class="mt-5 font-display text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-verde-oscuro"
-        >
-          {monthly.name}
-        </h3>
-        <p class="mt-3 max-w-lg text-[0.95rem] leading-[1.7] text-texto-suave">
-          {monthly.summary}
-        </p>
+            <div class="flex items-center justify-between gap-3">
+              <span
+                class:list={[
+                  "grid h-12 w-12 shrink-0 place-items-center rounded-2xl",
+                  plan.featured
+                    ? "bg-limon text-verde-oscuro"
+                    : accentIcon[plan.accent] ?? accentIcon.verde,
+                ]}
+              >
+                <Icon name={plan.icon} size={24} aria-hidden="true" />
+              </span>
+              <span
+                class:list={[
+                  "text-[0.74rem] font-extrabold uppercase leading-none tracking-[0.1em]",
+                  plan.featured ? "text-lima" : "text-texto-suave",
+                ]}
+              >
+                {plan.eyebrow}
+              </span>
+            </div>
 
-        <div class="mt-6 flex flex-wrap items-end gap-x-2.5 gap-y-1">
-          <span class="mb-2 text-[0.84rem] font-bold leading-none text-texto-suave"
-            >{monthly.pricePrefix}</span
-          >
-          <span
-            class="font-display text-[clamp(3.7rem,6.4vw,5rem)] font-black leading-[0.8] tracking-[-0.055em] text-tomate"
-            >{monthly.price}</span
-          >
-          <span class="mb-2 text-[0.88rem] font-bold leading-none text-texto-suave"
-            >{monthly.priceSuffix}</span
-          >
-        </div>
+            <h3
+              class:list={[
+                "mt-5 font-display text-[1.95rem] font-extrabold leading-none tracking-[-0.04em]",
+                plan.featured ? "text-white" : "text-verde-oscuro",
+              ]}
+            >
+              {plan.name}
+            </h3>
+            <p
+              class:list={[
+                "mt-3 text-[0.92rem] leading-[1.68]",
+                plan.featured ? "text-white/82" : "text-texto-suave",
+              ]}
+            >
+              {plan.description}
+            </p>
 
-        <a
-          href={monthlyLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-tomate mt-7 w-full"
-        >
-          <Icon
-            name="ph:whatsapp-logo-fill"
-            size={22}
-            aria-hidden="true"
-          />
-          {monthly.cta}
-        </a>
-        <p
-          class="mt-4 flex items-center justify-center gap-2 text-[0.84rem] font-semibold text-texto-suave"
-        >
-          <Icon
-            name="ph:credit-card-fill"
-            size={18}
-            class="text-verde-medio"
-            aria-hidden="true"
-          />
-          {monthly.footnote}
-        </p>
+            <div
+              class:list={[
+                "mt-6 border-t pt-5",
+                plan.featured ? "border-white/15" : "border-borde",
+              ]}
+            >
+              <p
+                class:list={[
+                  "text-[0.76rem] font-bold uppercase leading-none tracking-[0.1em]",
+                  plan.featured ? "text-lima" : "text-verde-medio",
+                ]}
+              >
+                {plan.pricePrefix}
+              </p>
+              {plan.featured ? (
+                <div class="mt-2 flex flex-wrap items-end gap-x-2 gap-y-1">
+                  <span class="font-display text-[3.85rem] font-black leading-[0.8] tracking-[-0.055em] text-[#FFA45C]">
+                    {plan.price}
+                  </span>
+                  <span class="pb-1 text-[0.86rem] font-bold leading-none text-white">
+                    {plan.priceSuffix}
+                  </span>
+                </div>
+              ) : (
+                <div class="mt-2">
+                  <span class="block font-display text-[2.35rem] font-extrabold leading-[0.9] tracking-[-0.045em] text-verde-oscuro">
+                    {plan.price}
+                  </span>
+                  <span class="mt-2 block text-[0.82rem] font-semibold leading-snug text-texto-suave">
+                    {plan.priceSuffix}
+                  </span>
+                </div>
+              )}
+              <p
+                class:list={[
+                  "mt-3 text-[0.8rem] leading-snug",
+                  plan.featured ? "text-white/78" : "text-texto-suave",
+                ]}
+              >
+                {plan.priceNote}
+              </p>
+            </div>
 
-        <div class="mt-7 border-t border-borde pt-6">
-          <p class="text-[0.8rem] font-bold leading-none text-verde-medio">
-            Incluye
+            <div class="mt-auto pt-6">
+              <a
+                href={whatsappUrl(plan.message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                  "w-full",
+                  plan.featured ? "btn-tomate" : "btn-contorno",
+                ]}
+              >
+                <Icon
+                  name="ph:whatsapp-logo-fill"
+                  size={plan.featured ? 22 : 19}
+                  class={plan.featured ? "" : "text-verde-medio"}
+                  aria-hidden="true"
+                />
+                {plan.cta}
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Lo que incluye el Plan Ilimitado -->
+    <div
+      data-reveal
+      class="mt-6 rounded-[2rem] bg-verde-suave p-6 sm:p-8 lg:mt-7"
+    >
+      <div class="grid grid-cols-12 gap-x-6 gap-y-6">
+        <div class="col-span-12 lg:col-span-4">
+          <p class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[0.78rem] font-bold leading-none text-verde-medio shadow-soft">
+            <Icon name="ph:check-circle-fill" size={15} aria-hidden="true" />
+            Plan Ilimitado
           </p>
-          <ul class="mt-4 space-y-2.5">
+          <h3 class="mt-4 font-display text-[clamp(1.8rem,3vw,2.35rem)] font-extrabold leading-[1.03] tracking-[-0.038em] text-verde-oscuro">
+            {pricing.includedLabel}
+          </h3>
+          <p class="mt-3 max-w-sm text-[0.9rem] leading-[1.68] text-texto-suave">
+            Todo lo que tu negocio necesita para facturar sin límites, desde
+            cualquier dispositivo y 100% en la nube.
+          </p>
+        </div>
+        <div class="col-span-12 lg:col-span-8">
+          <ul class="grid gap-x-8 sm:grid-cols-2">
             {
-              monthly.features.map((feature) => (
-                <li class="flex items-start gap-2.5 text-[0.93rem] leading-[1.55] text-texto">
-                  <span class="mt-[0.12rem] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-verde text-white">
+              pricing.included.map((feature) => (
+                <li class="flex items-start gap-2.5 border-b border-verde-oscuro/10 py-3 text-[0.93rem] font-medium leading-[1.55] text-texto last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0">
+                  <span class="mt-[0.1rem] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-verde-logo text-white">
                     <Icon name="ph:check-bold" size={11} aria-hidden="true" />
                   </span>
                   <span>{feature}</span>
@@ -150,119 +223,7 @@ const extraBubbles = [
             }
           </ul>
         </div>
-      </article>
-
-      <!-- Firma electrónica -->
-      <article
-        id={signature.anchor}
-        data-reveal
-        style="--reveal-delay: 0.1s"
-        class="flex h-full flex-col rounded-[2rem] bg-verde-suave p-6 shadow-soft ring-1 ring-verde/20 sm:p-8"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <span
-            class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.8rem] font-bold leading-none text-verde-oscuro shadow-soft"
-          >
-            <span class="h-2 w-2 rounded-full bg-tomate"></span>
-            {signature.label}
-          </span>
-          <span
-            class="inline-flex items-center gap-1.5 rounded-full bg-tomate px-3 py-1.5 text-[0.74rem] font-bold leading-none text-texto"
-          >
-            <Icon name="ph:timer-fill" size={14} aria-hidden="true" />
-            {signature.badge}
-          </span>
-        </div>
-
-        <h3
-          class="mt-5 font-display text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-verde-oscuro"
-        >
-          {signature.name}
-        </h3>
-        <p class="mt-3 max-w-lg text-[0.95rem] leading-[1.7] text-texto-suave">
-          {signature.summary}
-        </p>
-
-        <div class="mt-6 flex flex-wrap items-end gap-x-2.5 gap-y-1">
-          <span class="mb-2 text-[0.84rem] font-bold leading-none text-texto-suave"
-            >{signature.pricePrefix}</span
-          >
-          <span
-            class="font-display text-[clamp(3.7rem,6.4vw,5rem)] font-black leading-[0.8] tracking-[-0.055em] text-tomate"
-            >{signature.price}</span
-          >
-          <span class="mb-2 text-[0.88rem] font-bold leading-none text-texto-suave"
-            >{signature.priceSuffix}</span
-          >
-        </div>
-
-        <div class="mt-7 rounded-[1.5rem] bg-white p-4 shadow-soft sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <p class="font-display text-[1.04rem] font-bold leading-none text-verde-oscuro">
-              {signature.termsLabel}
-            </p>
-            <span
-              class="rounded-full bg-tomate-suave px-2.5 py-1 text-[0.7rem] font-bold leading-none text-tomate-texto"
-              >{signature.termsNote}</span
-            >
-          </div>
-
-          <ul class="mt-3.5 space-y-2">
-            {
-              signature.terms.map((term) => (
-                <li>
-                  <a
-                    href={whatsappUrl(term.message)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Consultar por WhatsApp la firma electrónica por ${term.years}: ${term.price} + IVA`}
-                    class="group flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-fondo px-3.5 py-2.5 transition-colors duration-200 hover:bg-verde-suave"
-                  >
-                    <span class="flex items-center gap-2.5 text-[0.9rem] font-bold text-verde-oscuro">
-                      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-verde-medio shadow-[0_5px_12px_-7px_rgba(11,61,46,0.4)]">
-                        <Icon name="ph:clock-fill" size={16} aria-hidden="true" />
-                      </span>
-                      {term.years}
-                    </span>
-                    <span class="flex items-center gap-1.5 font-display text-[1.28rem] font-extrabold leading-none tracking-[-0.03em] text-tomate">
-                      {term.price}
-                      <Icon
-                        name="ph:arrow-up-right-fill"
-                        size={16}
-                        class="text-verde-medio transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-
-          <p class="mt-3.5 text-[0.78rem] leading-[1.6] text-texto-suave">
-            {signature.termsFootnote}
-          </p>
-        </div>
-
-        <div class="mt-auto pt-6">
-          <a
-            href={signatureLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-tomate w-full"
-          >
-            <Icon
-              name="ph:whatsapp-logo-fill"
-              size={22}
-              aria-hidden="true"
-            />
-            {signature.cta}
-          </a>
-          <p class="mt-3.5 text-center text-[0.83rem] leading-[1.6] text-texto-suave">
-            {signature.footnote}
-          </p>
-        </div>
-      </article>
+      </div>
     </div>
 
     <!-- Extras -->
@@ -272,21 +233,19 @@ const extraBubbles = [
           <article
             data-reveal
             style={`--reveal-delay: ${0.08 + index * 0.06}s`}
-            class="lift flex h-full flex-col rounded-[2rem] bg-fondo p-6 sm:p-7"
+            class="lift flex h-full flex-col rounded-[2rem] bg-fondo p-6 ring-1 ring-borde/70 sm:p-7"
           >
-            <div class="flex items-center justify-between gap-3">
-              <span
-                class:list={[
-                  "grid h-12 w-12 shrink-0 place-items-center rounded-2xl",
-                  extraBubbles[index % extraBubbles.length],
-                ]}
-              >
-                <Icon
-                  name={extraIcons[index] ?? "ph:receipt-fill"}
-                  size={24}
-                  aria-hidden="true"
-                />
-              </span>
+            <div
+              class:list={[
+                "grid h-12 w-12 shrink-0 place-items-center rounded-2xl",
+                extraBubbles[index % extraBubbles.length],
+              ]}
+            >
+              <Icon
+                name={extraIcons[index] ?? "ph:receipt-fill"}
+                size={24}
+                aria-hidden="true"
+              />
             </div>
 
             <h3 class="mt-5 font-display text-[1.4rem] font-extrabold leading-[1.1] tracking-[-0.032em] text-verde-oscuro">
@@ -323,7 +282,7 @@ const extraBubbles = [
                   class="group mt-5 inline-flex w-fit items-center gap-2.5 text-[0.9rem] font-bold text-verde-medio transition-colors duration-200 hover:text-verde-oscuro"
                 >
                   {extra.cta}
-                  <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-verde-medio shadow-soft transition-transform duration-300 group-hover:translate-x-0.5">
+                  <span class="grid h-8 w-8 place-items-center rounded-full bg-tomate text-[#10231b] transition-transform duration-300 group-hover:translate-x-0.5">
                     <Icon
                       name="ph:arrow-right-fill"
                       size={15}

@@ -5,130 +5,93 @@ import { business, content } from "../data/site";
 const { socialProof } = content;
 ---
 
-<section
-  id="confianza"
-  class="relative isolate overflow-hidden bg-verde-oscuro py-20 text-white sm:py-28"
->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-    <div
-      class="absolute -right-28 -top-32 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(14,143,90,0.55),rgba(14,143,90,0)_68%)] sm:h-[40rem] sm:w-[40rem]"
-    >
-    </div>
-    <div
-      class="absolute -bottom-40 -left-28 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(240,80,45,0.18),rgba(240,80,45,0)_68%)]"
-    >
-    </div>
-  </div>
-
-  <div class="container-site relative">
-    <div
-      class="grid grid-cols-12 items-center gap-x-6 gap-y-10 lg:gap-x-8"
-    >
-      <!-- Recomendación -->
+<section id="confianza" class="relative bg-verde-suave py-20 sm:py-24 lg:py-28">
+  <div class="container-site">
+    <div class="grid grid-cols-12 items-stretch gap-5 lg:gap-6">
+      <!-- Recomendación real -->
       <div class="col-span-12 lg:col-span-7">
-        <p
-          data-reveal
-          class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[0.8rem] font-bold leading-none text-[#B9F2D8]"
-        >
-          <Icon
-            name="ph:star-fill"
-            size={15}
-            class="text-[#7FE3BC]"
-            aria-hidden="true"
-          />
-          {socialProof.kicker}
-        </p>
-
         <figure
           data-reveal
-          style="--reveal-delay: 0.08s"
-          class="mt-6 rounded-[2rem] bg-white p-6 text-verde-oscuro shadow-lift sm:p-8 lg:p-10"
+          class="lift relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-verde-oscuro/[0.04] sm:p-9 lg:p-10"
         >
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <Icon
-              name="ph:quotes-fill"
-              size={38}
-              class="text-verde"
-              aria-hidden="true"
-            />
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-lima-suave"
+          >
+          </div>
+
+          <div class="relative flex flex-wrap items-center justify-between gap-3">
+            <p class="inline-flex items-center gap-2 rounded-full bg-tomate-suave px-4 py-2 text-[0.8rem] font-bold leading-none text-tomate-texto">
+              <Icon name="ph:star-fill" size={15} aria-hidden="true" />
+              {socialProof.kicker}
+            </p>
+            <Icon name="ph:quotes-fill" size={42} class="text-verde/25" aria-hidden="true" />
+          </div>
+
+          <blockquote
+            class="relative mt-5 font-display text-[clamp(2.2rem,4.5vw,3.65rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-verde-oscuro"
+          >
+            {socialProof.quote}
+          </blockquote>
+
+          <figcaption class="relative mt-8 flex flex-wrap items-center gap-x-4 gap-y-4 border-t border-borde pt-6">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-verde-suave text-verde-medio">
+              <Icon name="ph:truck-fill" size={24} aria-hidden="true" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-display text-[1.16rem] font-bold leading-tight tracking-[-0.02em] text-verde-oscuro">
+                {socialProof.author}
+              </span>
+              <span class="mt-1 block text-[0.82rem] font-medium leading-snug text-texto-suave">
+                {socialProof.role} · {socialProof.date}
+              </span>
+            </span>
             <a
               href={business.facebookReviews}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 rounded-full bg-verde-suave px-3.5 py-2 text-[0.82rem] font-bold leading-none text-verde-medio transition-colors duration-200 hover:bg-menta hover:text-verde-oscuro"
             >
-              <Icon
-                name="ph:facebook-logo-fill"
-                size={17}
-                aria-hidden="true"
-              />
+              <Icon name="ph:facebook-logo-fill" size={17} aria-hidden="true" />
               {socialProof.sourceLabel}
             </a>
-          </div>
-          <blockquote
-            class="mt-3 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.042em] text-verde-oscuro"
-          >
-            {socialProof.quote}
-          </blockquote>
-
-          <figcaption class="mt-7 flex items-center gap-4">
-            <span
-              class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-verde-suave text-verde-medio"
-            >
-              <Icon
-                name="ph:truck-fill"
-                size={24}
-                aria-hidden="true"
-              />
-            </span>
-            <span class="min-w-0">
-              <span
-                class="block font-display text-[1.16rem] font-bold leading-tight tracking-[-0.02em] text-verde-oscuro"
-                >{socialProof.author}</span
-              >
-              <span
-                class="mt-1 block text-[0.82rem] font-medium leading-snug text-texto-suave"
-                >{socialProof.role} · {socialProof.date}</span
-              >
-            </span>
           </figcaption>
         </figure>
       </div>
 
-      <!-- Cifras -->
+      <!-- Cifras reales -->
       <div class="col-span-12 lg:col-span-5">
         <div
           data-reveal
-          style="--reveal-delay: 0.16s"
-          class="relative overflow-hidden rounded-[2rem] bg-[#104838] p-6 shadow-verde ring-1 ring-white/10 sm:p-8"
+          style="--reveal-delay: 0.1s"
+          class="lift relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-[linear-gradient(155deg,#073b28_0%,#0a4d36_100%)] p-6 text-white shadow-verde sm:p-8"
         >
-          <p
-            class="inline-flex items-center gap-2 text-[0.8rem] font-bold leading-none text-[#B9F2D8]"
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle_at_center,rgba(122,206,15,0.45),rgba(122,206,15,0)_68%)]"
           >
-            <span
-              class="grid h-8 w-8 place-items-center rounded-xl bg-verde text-white"
-            >
-              <Icon
-                name="ph:chart-bar-fill"
-                size={17}
-                aria-hidden="true"
-              />
-            </span>
+          </div>
+
+          <p class="relative inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-[0.78rem] font-bold leading-none text-lima">
+            <Icon name="ph:chart-bar-fill" size={16} class="text-limon" aria-hidden="true" />
             {socialProof.index}
           </p>
 
-          <ul class="mt-6 grid grid-cols-2 gap-x-5 gap-y-8">
+          <ul class="relative mt-7 grid grid-cols-2 gap-x-5 gap-y-7">
             {
-              socialProof.stats.map((stat) => (
+              socialProof.stats.map((stat, index) => (
                 <li>
                   <p
                     data-count={stat.value}
                     aria-label={String(stat.value)}
-                    class="font-display text-[3.4rem] font-black leading-[0.78] tracking-[-0.06em] text-white tabular-nums sm:text-[clamp(4rem,7vw,5.4rem)]"
+                    class:list={[
+                      "font-display text-[3.4rem] font-black leading-[0.78] tracking-[-0.06em] tabular-nums sm:text-[clamp(4rem,6.4vw,5.2rem)]",
+                      index === 0 ? "text-lima" : "text-[#FFA45C]",
+                    ]}
                   >
                     {stat.value}
                   </p>
-                  <p class="mt-3 text-[0.84rem] font-medium leading-snug text-white/80">
+                  <p class="mt-3 text-[0.84rem] font-medium leading-snug text-white/85">
                     {stat.label}
                   </p>
                 </li>
@@ -136,18 +99,13 @@ const { socialProof } = content;
             }
           </ul>
 
-          <div
-            class="mt-7 flex items-start gap-2.5 rounded-2xl bg-white/[0.06] p-3.5"
-          >
-            <Icon
-              name="ph:info-fill"
-              size={17}
-              class="mt-0.5 shrink-0 text-[#7FE3BC]"
-              aria-hidden="true"
-            />
-            <p class="text-[0.78rem] leading-[1.65] text-white/75">
-              {socialProof.statNote}
-            </p>
+          <div class="relative mt-auto pt-7">
+            <div class="flex items-start gap-2.5 rounded-2xl bg-white/[0.08] p-3.5">
+              <Icon name="ph:info-fill" size={17} class="mt-0.5 shrink-0 text-limon" aria-hidden="true" />
+              <p class="text-[0.78rem] leading-[1.65] text-white/80">
+                {socialProof.statNote}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -156,16 +114,16 @@ const { socialProof } = content;
     <!-- Colectivos -->
     <div
       data-reveal
-      style="--reveal-delay: 0.22s"
-      class="mt-10 flex flex-col gap-4 sm:mt-12 lg:flex-row lg:items-center lg:gap-6"
+      style="--reveal-delay: 0.16s"
+      class="mt-8 flex flex-col gap-4 sm:mt-10 lg:flex-row lg:items-center lg:gap-6"
     >
-      <p class="shrink-0 text-[0.82rem] font-bold leading-none text-[#B9F2D8]">
+      <p class="shrink-0 text-[0.82rem] font-extrabold leading-none text-verde-oscuro">
         {socialProof.communityLabel}
       </p>
       <ul class="flex flex-wrap gap-2.5">
         {
           socialProof.community.map((item) => (
-            <li class="rounded-full bg-white/[0.08] px-4 py-2 text-[0.84rem] font-semibold leading-none text-white/85 ring-1 ring-white/10">
+            <li class="rounded-full bg-white px-4 py-2 text-[0.84rem] font-bold leading-none text-verde-oscuro shadow-[0_10px_20px_-16px_rgba(7,59,40,0.55)] ring-1 ring-verde-oscuro/[0.04]">
               {item}
             </li>
           ))
