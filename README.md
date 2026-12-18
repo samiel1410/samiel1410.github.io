@@ -229,7 +229,7 @@ Capturados el **17–18 de diciembre de 2026** desde la página pública de Face
 - **Playwright:** sin errores de consola; **0 overflow horizontal** entre 320 y 1920 px (15 anchos); header completo desde 1280 px y menú compacto + CTA en 768–1279 px; anclas `#planes`, `#plan-ilimitado` y `#firma-natural` aterrizan debajo del header; desplegables abren por hover, teclado y toque, cierran con Escape/clic fuera; menú móvil con scroll interno a 320×568 y cierre al navegar; FAQ exclusivo; hover `.lift` −6 px; contadores 707/60.
 - **Formulario:** vacío → inválido; completo → válido, arma el mensaje de WhatsApp con los campos y lo abre, muestra estado de éxito y limpia el formulario.
 - **Movimiento reducido:** 66/66 elementos `data-reveal` visibles, 0 peticiones a GSAP/Lenis, marquesina estática. **Sin JavaScript:** H1, secciones, FAQ y contadores finales visibles; el formulario muestra el aviso con enlaces directos.
-- **Despliegue:** el workflow de GitHub Pages debe quedar en `success` tras el push final; la verificación en vivo se repite contra https://samiel1410.github.io/.
+- **Despliegue:** workflow *Deploy to GitHub Pages* completado en `success`; verificación en vivo con Playwright contra https://samiel1410.github.io/ en escritorio (1440 px) y móvil (390 px): HTTP 200, fuentes Outfit/Jakarta cargadas, logo oficial visible, 9 secciones, 66/66 revelados, contadores 707/60, sin overflow, sin errores de consola ni recursos fallidos; desplegable abre al hover y menú móvil a pantalla completa con el botón flotante oculto.
 
 Los valores de Lighthouse son de laboratorio local; conviene repetirlos con el dominio definitivo.
 
